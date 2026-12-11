@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://ceonvbl53341y"]
+
+[ext_resource type="Resource" uid="uid://c2xf30w0w3d2v" path="res://items/honeydrop.tres" id="1_2kjnl"]
+[ext_resource type="Script" uid="uid://cwj33nvjoq8s3" path="res://script/crop_data.gd" id="1_jrp2c"]
+[ext_resource type="Shader" uid="uid://du0h8xxbsfigv" path="res://shader/crop_fade2.gdshader" id="3_2kjnl"]
+[ext_resource type="Texture2D" uid="uid://diqqnh21er7w0" path="res://aset/crops/seed.png" id="4_7wk1v"]
+[ext_resource type="Texture2D" uid="uid://bkuwlnvksndk6" path="res://aset/crops/Honeydrop/honeydrop0.png" id="5_58sll"]
+[ext_resource type="Texture2D" uid="uid://bh2hqq84nrh8s" path="res://aset/crops/Honeydrop/honeydrop1.png" id="6_kqx5a"]
+[ext_resource type="Texture2D" uid="uid://b2ip3dlwfb10e" path="res://aset/crops/Honeydrop/honeydrop2.png" id="7_4oe1u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3yy8j"]
+shader = ExtResource("3_2kjnl")
+shader_parameter/push_radius = 30.0
+shader_parameter/push_strength = 30.0
+shader_parameter/foot_offset = Vector2(0, 0)
+shader_parameter/sway_strength = 2.0
+shader_parameter/sway_speed = 2.0
+shader_parameter/sway_phase_scale = 0.02
+shader_parameter/fade_start = 0.2000000095
+shader_parameter/fade_end = 0.210000009975
+shader_parameter/top_alpha = 0.800000038
+shader_parameter/mid_center = 0.5
+shader_parameter/mid_width = 0.25
+shader_parameter/mid_alpha = 0.800000038
+
+[resource]
+script = ExtResource("1_jrp2c")
+stage_textures = Array[Texture2D]([ExtResource("4_7wk1v"), ExtResource("5_58sll"), ExtResource("6_kqx5a"), ExtResource("7_4oe1u")])
+harvest_item = ExtResource("1_2kjnl")
+shader_material = SubResource("ShaderMaterial_3yy8j")
+metadata/_custom_type_script = "uid://cwj33nvjoq8s3"

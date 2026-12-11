@@ -1,0 +1,472 @@
+[gd_scene format=3 uid="uid://bb4yx5iyfkuwq"]
+
+[ext_resource type="Script" uid="uid://bervrub7qt6kl" path="res://script/map_4.gd" id="1_wvrsm"]
+[ext_resource type="Texture2D" uid="uid://ci6gyb6rdiedw" path="res://aset/map/map4/map4.png" id="2_hxp0g"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="2_p0gfj"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_p0gfj"]
+[ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="5_3ee3j"]
+[ext_resource type="PackedScene" uid="uid://boxhxksmctr7u" path="res://scene/fog.tscn" id="5_jep7y"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="6_ek3qn"]
+[ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="6_gkcqe"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="6_jxf2b"]
+[ext_resource type="Texture2D" uid="uid://cyfrubtug1bvs" path="res://aset/NPC/dino/dino3.png" id="7_0buwg"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="7_bhs3t"]
+[ext_resource type="Script" uid="uid://by5o8xpkq57ow" path="res://script/farm_field.gd" id="8_g3o15"]
+[ext_resource type="PackedScene" uid="uid://djg2o4siryvlk" path="res://scene/farm_plot.tscn" id="9_al7sh"]
+[ext_resource type="PackedScene" uid="uid://daqgs0ry4ms2w" path="res://scene/itembox.tscn" id="10_jho1s"]
+[ext_resource type="Script" uid="uid://cxvwylalaoqo8" path="res://script/loot_entry.gd" id="11_gkcqe"]
+[ext_resource type="Resource" uid="uid://b82n5a0nyhb7m" path="res://items/seed_booberry.tres" id="12_jf6wc"]
+[ext_resource type="Resource" uid="uid://d38ruaesebxsx" path="res://items/seed_tomato.tres" id="13_4g1kj"]
+[ext_resource type="Resource" uid="uid://s2yrs3ilvyrv" path="res://items/seed_jellybud.tres" id="14_hxp0g"]
+[ext_resource type="Resource" uid="uid://dl2nretbac4fk" path="res://shops/shop_seed.tres" id="16_jf6wc"]
+[ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="17_i2gdj"]
+[ext_resource type="PackedScene" uid="uid://bk7qhkf2d6m2t" path="res://scene/glow.tscn" id="20_0buwg"]
+[ext_resource type="Texture2D" uid="uid://i0u7ay8dqrlp" path="res://aset/NPC/dino/dino2.png" id="20_1lds1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ttrcm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_0buwg")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s3y66"]
+shader = ExtResource("17_i2gdj")
+shader_parameter/foot_y = 16.0
+shader_parameter/breath_amount = 0.03
+shader_parameter/breath_speed = 2.0
+shader_parameter/phase = 0.0
+shader_parameter/x_squash = 0.5
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 0.0
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(20, -40)
+shader_parameter/shadow_radius = Vector2(100, 25)
+shader_parameter/shadow_softness = 0.5
+
+[sub_resource type="Resource" id="Resource_oavli"]
+script = ExtResource("11_gkcqe")
+item = ExtResource("12_jf6wc")
+amount = 10
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_rlp6h"]
+script = ExtResource("11_gkcqe")
+item = ExtResource("13_4g1kj")
+amount = 10
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_0ve7j"]
+script = ExtResource("11_gkcqe")
+item = ExtResource("14_hxp0g")
+amount = 10
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_pmgud"]
+script = ExtResource("6_jxf2b")
+teks = "have you met my friend ? he is hungry"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_0buwg"]
+script = ExtResource("7_bhs3t")
+baris = Array[ExtResource("6_jxf2b")]([SubResource("Resource_pmgud")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_1lds1"]
+script = ExtResource("6_jxf2b")
+teks = "you can plant many crops on south laboratory field"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_i2gdj"]
+script = ExtResource("7_bhs3t")
+baris = Array[ExtResource("6_jxf2b")]([SubResource("Resource_1lds1")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_va8hv"]
+script = ExtResource("6_jxf2b")
+teks = "Let's trade"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_8odqh"]
+script = ExtResource("7_bhs3t")
+baris = Array[ExtResource("6_jxf2b")]([SubResource("Resource_va8hv")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_14d3t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_1lds1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pmgud"]
+shader = ExtResource("17_i2gdj")
+shader_parameter/foot_y = 64.0
+shader_parameter/breath_amount = 0.030000001425
+shader_parameter/breath_speed = 2.0
+shader_parameter/phase = 0.0
+shader_parameter/x_squash = 0.30000001425
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 0.0
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, -40)
+shader_parameter/shadow_radius = Vector2(100, 25)
+shader_parameter/shadow_softness = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52e6d"]
+size = Vector2(159, 20)
+
+[node name="map4" type="Node2D" unique_id=1665269517]
+script = ExtResource("1_wvrsm")
+override_camera_limit = true
+map_rect = Rect2i(-650, -370, 1300, 740)
+map_title = "Crash Site"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=202425296]
+z_index = -2
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_hxp0g")
+
+[node name="world" type="Node2D" parent="." unique_id=530514687]
+y_sort_enabled = true
+
+[node name="glowing" parent="world" unique_id=1126595334 instance=ExtResource("20_0buwg")]
+position = Vector2(282.4387, -82.77655)
+scale = Vector2(0.2, 0.2)
+
+[node name="glowing6" parent="world" unique_id=1706079157 instance=ExtResource("20_0buwg")]
+position = Vector2(293.4652, -62.043503)
+scale = Vector2(0.1, 0.1)
+
+[node name="glowing5" parent="world" unique_id=379943428 instance=ExtResource("20_0buwg")]
+position = Vector2(73.66215, -104.87736)
+scale = Vector2(0.1, 0.1)
+
+[node name="glowing2" parent="world" unique_id=386715302 instance=ExtResource("20_0buwg")]
+position = Vector2(377.43652, 109.68327)
+scale = Vector2(0.1, 0.1)
+
+[node name="glowing3" parent="world" unique_id=1166753327 instance=ExtResource("20_0buwg")]
+position = Vector2(419.84625, 85.50971)
+scale = Vector2(0.2, 0.2)
+
+[node name="glowing4" parent="world" unique_id=279550871 instance=ExtResource("20_0buwg")]
+position = Vector2(420.2704, 111.37966)
+scale = Vector2(0.2, 0.2)
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_p0gfj")]
+position = Vector2(284.2523, 38.847256)
+scale = Vector2(0.1, 0.1)
+
+[node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("5_3ee3j")]
+position = Vector2(-262, 154)
+scale = Vector2(0.25, 0.25)
+quest = ExtResource("6_gkcqe")
+frames = SubResource("SpriteFrames_ttrcm")
+flip_h = true
+material_sprite = SubResource("ShaderMaterial_s3y66")
+
+[node name="farm" type="Node2D" parent="world" unique_id=985568486]
+y_sort_enabled = true
+position = Vector2(-498.12308, 49.728363)
+script = ExtResource("8_g3o15")
+plot_scene = ExtResource("9_al7sh")
+columns = 1
+rows = 1
+
+[node name="itembox" parent="world" unique_id=1274618115 instance=ExtResource("10_jho1s")]
+position = Vector2(56.257263, 224.42534)
+slot_count = 5
+initial_items = Array[ExtResource("11_gkcqe")]([SubResource("Resource_oavli"), SubResource("Resource_rlp6h"), SubResource("Resource_0ve7j")])
+
+[node name="tesmerchant" parent="world" unique_id=673197415 instance=ExtResource("5_3ee3j")]
+position = Vector2(393, -16)
+scale = Vector2(0.25, 0.25)
+dialog = SubResource("Resource_0buwg")
+shop = ExtResource("16_jf6wc")
+dialog_setelah_shop = SubResource("Resource_i2gdj")
+dialog_toko_terbuka = SubResource("Resource_8odqh")
+frames = SubResource("SpriteFrames_14d3t")
+material_sprite = SubResource("ShaderMaterial_pmgud")
+
+[node name="border" type="StaticBody2D" parent="." unique_id=1897921646]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border" unique_id=1309172379]
+position = Vector2(157, -235)
+polygon = PackedVector2Array(-476, -15, 483, 46, 534, 284, 303, 216, 166, 140, 121, 85, -261, 78, -116, 152, -120, 223, -31, 285, 75, 386, 6, 406, -412, 271, -408, 338, -457, 351, -625, 222, -826, 262, -826, 399, -567, 599, 117, 603, 271, 535, 408, 440, 257, 408, 285, 338, 524, 302, 523, 613, -571, 621, -839, 403, -836, 242)
+
+[node name="Portal" type="Area2D" parent="." unique_id=2073155873]
+position = Vector2(188.46204, -132.63269)
+script = ExtResource("2_p0gfj")
+target_scene = "uid://2sj1gggvkkdc"
+target_spawn = "From_Map_4"
+target_name = "Warehouse Entrance"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=2092502026]
+position = Vector2(-0.63653564, -1.5725403)
+shape = SubResource("RectangleShape2D_52e6d")
+
+[node name="Portal2" type="Area2D" parent="." unique_id=982438413]
+position = Vector2(-165.26346, 349.1644)
+script = ExtResource("2_p0gfj")
+target_scene = "uid://cm22rspfls0x7"
+target_spawn = "From_Map_4"
+target_name = "Factory"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal2" unique_id=1827243465]
+position = Vector2(5.5, 4)
+shape = SubResource("RectangleShape2D_52e6d")
+
+[node name="From_Map_1" type="Marker2D" parent="." unique_id=898749577]
+position = Vector2(205.11292, -102.100525)
+
+[node name="From_Map_5" type="Marker2D" parent="." unique_id=1743435416]
+position = Vector2(-140.29498, 331.88632)
+
+[node name="glow" type="Node2D" parent="." unique_id=192686247]
+
+[node name="glowing" parent="glow" unique_id=1496104611 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(132.63606, -136.874)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing42" parent="glow" unique_id=2147181441 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(20.346342, -205.81256)
+scale = Vector2(0.4, 0.4)
+
+[node name="glowing43" parent="glow" unique_id=20332315 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(6.7752223, -220.23189)
+scale = Vector2(0.4, 0.4)
+
+[node name="glowing44" parent="glow" unique_id=947333357 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(8.895705, -182.0631)
+scale = Vector2(0.4, 0.4)
+
+[node name="glowing45" parent="glow" unique_id=443418004 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(246.39032, -134.56416)
+scale = Vector2(0.4, 0.4)
+
+[node name="glowing46" parent="glow" unique_id=1041490670 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(223.06497, -224.694)
+scale = Vector2(0.4, 0.4)
+
+[node name="glowing2" parent="glow" unique_id=253096265 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(238.57208, -262.13965)
+scale = Vector2(0.5, 0.5)
+
+[node name="glowing3" parent="glow" unique_id=1279053376 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(259.46448, -227.10138)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing4" parent="glow" unique_id=1939475641 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(554.26294, 256.11722)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing7" parent="glow" unique_id=539339425 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(566.4733, 282.787)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing35" parent="glow" unique_id=724635692 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(387.50418, 152.70546)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing36" parent="glow" unique_id=392892582 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(372.23666, 125.98731)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing37" parent="glow" unique_id=1242705251 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(269.60504, -36.45417)
+scale = Vector2(0.1, 0.1)
+
+[node name="glowing38" parent="glow" unique_id=301071629 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(448.99835, 27.312878)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing39" parent="glow" unique_id=218184611 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(434.579, 17.558628)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing40" parent="glow" unique_id=95727011 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(339.15704, -83.11985)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing5" parent="glow" unique_id=1198987741 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(527.21564, 277.15402)
+scale = Vector2(0.2, 0.2)
+
+[node name="glowing6" parent="glow" unique_id=725083257 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(522.6736, 294.43423)
+scale = Vector2(0.2, 0.2)
+
+[node name="glowing8" parent="glow" unique_id=206524969 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-524.5954, 121.63185)
+scale = Vector2(0.7, 0.7)
+
+[node name="glowing9" parent="glow" unique_id=2093540137 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-552.39404, 267.3869)
+scale = Vector2(0.7, 0.7)
+
+[node name="glowing11" parent="glow" unique_id=1489850278 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-577.00073, 295.18558)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing12" parent="glow" unique_id=765541749 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-459.79562, 301.1961)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing23" parent="glow" unique_id=1416354061 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-523.28174, 283.65088)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing24" parent="glow" unique_id=920450891 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-541.7149, 293.1308)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing14" parent="glow" unique_id=1321821761 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-472.9265, 287.9073)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing27" parent="glow" unique_id=491598963 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-470.46976, 321.89557)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing28" parent="glow" unique_id=1180843324 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-483.69904, 309.7068)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing29" parent="glow" unique_id=1432745156 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-483.9963, 293.6533)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing30" parent="glow" unique_id=496592724 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-497.37424, 280.1267)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing31" parent="glow" unique_id=1519522030 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-491.27985, 289.49127)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing32" parent="glow" unique_id=414037365 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-489.19885, 269.8703)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing33" parent="glow" unique_id=234884775 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-450.8488, 305.84204)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing34" parent="glow" unique_id=396340044 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-435.83582, 331.40875)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing15" parent="glow" unique_id=1965814986 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-453.29886, 238.13718)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing41" parent="glow" unique_id=2116136860 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-542.5419, 27.84134)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing16" parent="glow" unique_id=1102241390 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-469.42157, 232.17877)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing25" parent="glow" unique_id=1831360056 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-453.67303, 224.30563)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing26" parent="glow" unique_id=118670379 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-469.87518, 218.80582)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing17" parent="glow" unique_id=1603088074 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-406.33267, 240.59062)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing13" parent="glow" unique_id=200598459 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(62.67, 346.27496)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing18" parent="glow" unique_id=1831496437 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(155.50887, 349.59424)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing19" parent="glow" unique_id=1674048430 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(193.71269, 336.27545)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing20" parent="glow" unique_id=1258802429 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(45.80429, 354.85162)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing21" parent="glow" unique_id=465017897 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(52.11319, 338.72894)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing22" parent="glow" unique_id=2075151891 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(100.48134, 359.40808)
+scale = Vector2(0.3, 0.3)
+
+[node name="glowing10" parent="glow" unique_id=1980650549 instance=ExtResource("20_0buwg")]
+modulate = Color(0.6156863, 1, 1, 0.39215687)
+position = Vector2(-508.8178, 144.92259)
+scale = Vector2(0.2, 0.2)
+
+[node name="Fog" parent="." unique_id=1839471231 instance=ExtResource("5_jep7y")]
+fog_color = Color(1, 1, 1, 1)
+speed_a = Vector2(0.07, 0.004)
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("6_ek3qn")]

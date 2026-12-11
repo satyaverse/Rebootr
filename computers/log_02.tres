@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LogData" format=3 uid="uid://d23j4sefxc84c"]
+
+[ext_resource type="Script" uid="uid://1q2gfxd83yc8" path="res://script/log_data.gd" id="1_3ovwh"]
+
+[resource]
+script = ExtResource("1_3ovwh")
+id = "log_2"
+judul = "Log 02 : need more power"
+pengirim = "doc"
+tanggal = "jan 3, 2033"
+isi = "sky so dark, charging so slow, we don't have much time
+
+Where is all this haze coming from?"
+metadata/_custom_type_script = "uid://1q2gfxd83yc8"

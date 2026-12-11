@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://byjnaf24lgc6w"]
+
+[ext_resource type="Script" uid="uid://cdwill7kcbqxm" path="res://script/map_2.gd" id="1_3gmdo"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="2_2vu4k"]
+[ext_resource type="Texture2D" uid="uid://ds7gxtifuco0r" path="res://aset/map/map2/background.png" id="2_x6071"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="4_67ifn"]
+[ext_resource type="PackedScene" uid="uid://dsnwjmpo0e16m" path="res://scene/charging.tscn" id="4_x6071"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_ttrcm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_csvrm"]
+size = Vector2(278, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_algn5"]
+size = Vector2(17.372742, 244)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
+radius = 31.023361
+
+[node name="map_2" type="Node2D" unique_id=1197983159]
+script = ExtResource("1_3gmdo")
+override_camera_limit = true
+map_rect = Rect2i(-400, -400, 800, 800)
+map_title = "Lab Entrance"
+
+[node name="background" type="Sprite2D" parent="." unique_id=319621978]
+modulate = Color(1, 1, 0.9019608, 1)
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("2_x6071")
+flip_h = true
+
+[node name="Border" type="StaticBody2D" parent="." unique_id=369124784]
+position = Vector2(-288.2397, 118.471115)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Border" unique_id=1135508133]
+position = Vector2(-96.760315, 27.528885)
+polygon = PackedVector2Array(-30, 271, 802, 267, 785, -251, 781, 72, 748, 73, 735.5668, 113.70056, 601, 176, 588, 261, 162, 258, -27, 144, -35, -26)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Border" unique_id=875584216]
+polygon = PackedVector2Array(333.2397, -87.471115, 499.2397, -186.47112, 708.2397, -177.47112, 641.2397, -138.47112, 582.2397, -157.47112, 533.2397, -129.47112, 503.2397, -144.47112, 480.2397, -136.47112, 454.2397, -143.47112, 373.2397, -99.471115, 338.2397, -69.471115, 339.2397, -15.471115, 230.23969, 42.528885, 204.23969, 38.528885, 110.239685, 91.528885, -134.76031, 19.528885, 221.23969, -38.471115)
+
+[node name="world" type="Node2D" parent="." unique_id=1219928262]
+y_sort_enabled = true
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("2_2vu4k")]
+position = Vector2(40.999996, 176.49863)
+scale = Vector2(0.1, 0.1)
+
+[node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("4_x6071")]
+visible = false
+position = Vector2(-59, 81)
+scale = Vector2(0.3, 0.3)
+
+[node name="From_Map_3" type="Marker2D" parent="." unique_id=915159251]
+position = Vector2(-17.522125, 366.41412)
+
+[node name="From_Map_2a" type="Marker2D" parent="." unique_id=655328659]
+position = Vector2(163.26074, 20.620285)
+
+[node name="From_Map_7" type="Marker2D" parent="." unique_id=1293005956]
+position = Vector2(362.951, 69.541626)
+
+[node name="Portal2" type="Area2D" parent="." unique_id=935118753]
+position = Vector2(17, 386)
+script = ExtResource("4_67ifn")
+target_scene = "uid://xf21y83nw8gh"
+target_spawn = "From_Map_2"
+target_name = "Research Field"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal2" unique_id=1421058042]
+position = Vector2(-10.927124, 0.28359985)
+shape = SubResource("RectangleShape2D_csvrm")
+
+[node name="Portal3" type="Area2D" parent="." unique_id=1551863625]
+position = Vector2(387.88492, 53.825237)
+script = ExtResource("4_67ifn")
+target_scene = "uid://cpahmhf6pblkw"
+target_spawn = "From_Map_2"
+target_name = "Camp Site"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal3" unique_id=2006998233]
+position = Vector2(0.21166992, -4.3809967)
+shape = SubResource("RectangleShape2D_algn5")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=968964025]
+position = Vector2(131.15912, -6.700241)
+script = ExtResource("4_67ifn")
+target_scene = "uid://bjrlosevnp6a7"
+target_spawn = "From_Map_2"
+target_name = "Data Center"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1143293670]
+shape = SubResource("CircleShape2D_2oftn")
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_ttrcm")]

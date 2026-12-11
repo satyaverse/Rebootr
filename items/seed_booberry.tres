@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b82n5a0nyhb7m"]
+
+[ext_resource type="Resource" uid="uid://566u1g5yhjke" path="res://crops/crop_booberry.tres" id="1_kds8s"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_tamjw"]
+
+[resource]
+script = ExtResource("1_tamjw")
+id = &"seed_booberry"
+display_name = "Booberry seed"
+max_stack = 99
+item_type = &"seed"
+buy_price = 10
+crop = ExtResource("1_kds8s")
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

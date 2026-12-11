@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b34ggylaq0ox2"]
+
+[ext_resource type="Script" uid="uid://e050lmds7qrd" path="res://script/checkpoint.gd" id="1_twgsb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
+radius = 51.088158
+
+[node name="checkpoint" type="Area2D" unique_id=1037626282]
+script = ExtResource("1_twgsb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1640519031]
+shape = SubResource("CircleShape2D_2oftn")

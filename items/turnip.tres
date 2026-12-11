@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bjbgooqo7nwji"]
+
+[ext_resource type="Texture2D" uid="uid://04v6cs11bifd" path="res://aset/crops/turnip/turnip.png" id="1_1c0mx"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_ilh4a"]
+
+[resource]
+script = ExtResource("1_ilh4a")
+id = &"turnip"
+display_name = "Irradiated Turnip"
+icon = ExtResource("1_1c0mx")
+description = "Genetic Modified, Large and fast growing. small recharge energy."
+max_stack = 10
+item_type = &"crop"
+orb_refill = 10.0
+sell_price = 15
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

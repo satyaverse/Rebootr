@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LogData" format=3 uid="uid://cnhisev6wvg07"]
+
+[ext_resource type="Script" uid="uid://1q2gfxd83yc8" path="res://script/log_data.gd" id="1_lj1dc"]
+
+[resource]
+script = ExtResource("1_lj1dc")
+judul = "Flamin Hot !"
+pengirim = "Zeni"
+tanggal = "May 13, 2031"
+isi = "I found that mixing turnips with chili peppers boosts energy recovery!"
+metadata/_custom_type_script = "uid://1q2gfxd83yc8"

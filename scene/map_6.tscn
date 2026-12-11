@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://r6c87rfsgqao"]
+
+[ext_resource type="Script" uid="uid://bervrub7qt6kl" path="res://script/map_4.gd" id="1_aeoad"]
+[ext_resource type="Texture2D" uid="uid://bi24fmdpf1scl" path="res://aset/map/map6/bg.jpeg" id="2_kpoan"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_5l638"]
+[ext_resource type="PackedScene" uid="uid://dsnwjmpo0e16m" path="res://scene/charging.tscn" id="4_sg6l5"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="5_kpoan"]
+[ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="5_sg6l5"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="6_kpoan"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_37bvx"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="7_ybfuq"]
+[ext_resource type="Texture2D" uid="uid://bopkysc6qsnsm" path="res://aset/NPC/dino/dino1.png" id="8_37bvx"]
+[ext_resource type="Resource" uid="uid://dp0qj765d23gm" path="res://quest/quest_drone.tres" id="8_ybfuq"]
+[ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="9_kpoan"]
+
+[sub_resource type="Resource" id="Resource_xjtmb"]
+script = ExtResource("6_kpoan")
+teks = "what u need ?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_2oftn"]
+script = ExtResource("7_ybfuq")
+baris = Array[ExtResource("6_kpoan")]([SubResource("Resource_xjtmb")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_52e6d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_37bvx")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6sexs"]
+shader = ExtResource("9_kpoan")
+shader_parameter/foot_y = 16.0
+shader_parameter/breath_amount = 0.03
+shader_parameter/breath_speed = 2.0
+shader_parameter/phase = 0.0
+shader_parameter/x_squash = 0.5
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 0.0
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, -40)
+shader_parameter/shadow_radius = Vector2(100, 25)
+shader_parameter/shadow_softness = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52e6d"]
+size = Vector2(159, 20)
+
+[node name="map6" type="Node2D" unique_id=1665269517]
+script = ExtResource("1_aeoad")
+override_camera_limit = true
+map_rect = Rect2i(-350, -350, 700, 700)
+map_title = "Crash Site"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=202425296]
+modulate = Color(1, 1, 0.8235294, 1)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_kpoan")
+offset = Vector2(0.075, 0)
+
+[node name="world" type="Node2D" parent="." unique_id=530514687]
+y_sort_enabled = true
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_5l638")]
+position = Vector2(190.92793, -31.950743)
+scale = Vector2(0.1, 0.1)
+
+[node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("4_sg6l5")]
+position = Vector2(290, -85)
+scale = Vector2(0.3, 0.3)
+
+[node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("5_sg6l5")]
+position = Vector2(57.147644, -127.34683)
+scale = Vector2(0.25, 0.25)
+dialog = SubResource("Resource_2oftn")
+quest = ExtResource("8_ybfuq")
+frames = SubResource("SpriteFrames_52e6d")
+material_sprite = SubResource("ShaderMaterial_6sexs")
+
+[node name="border" type="StaticBody2D" parent="." unique_id=1897921646]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border" unique_id=610125791]
+position = Vector2(-186.89996, -378.00006)
+polygon = PackedVector2Array(581.89996, 238.00006, 191.89996, 21.000061, -168.10004, 27.000061, -171.10004, 731.00006, 545.89996, 737.00006, 536.89996, 420.00006, 409.89996, 456.00006, 437.89996, 514.00006, 495.89996, 545.00006, 284.89996, 715.00006, -10.100037, 708.00006, -53.100037, 625.00006, -153.10004, 532.00006, -130.10004, 193.00006, -69.10004, 79.00006, 101.89996, 77.00006, 122.89996, 154.00006, 182.89996, 173.00006, 226.89996, 202.00006, 227.89996, 224.00006, 199.89996, 237.00006, 199.89996, 257.00006, 235.89996, 285.00006, 286.89996, 278.00006, 337.89996, 247.00006, 374.89996, 257.00006, 355.89996, 270.00006, 342.89996, 308.00006, 420.89996, 303.00006, 542.89996, 327.00006, 539.89996, 392.00006)
+
+[node name="Portal" type="Area2D" parent="." unique_id=2073155873]
+position = Vector2(-177, -289)
+script = ExtResource("5_kpoan")
+target_scene = "uid://xf21y83nw8gh"
+target_spawn = "From_Map_6"
+target_name = "Research Field"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=2092502026]
+position = Vector2(5.5, 4)
+shape = SubResource("RectangleShape2D_52e6d")
+
+[node name="Portal2" type="Area2D" parent="." unique_id=2060362520]
+position = Vector2(-32.48517, 316.18134)
+script = ExtResource("5_kpoan")
+target_scene = "uid://ci7hjxpw21aww"
+target_spawn = "From_Map_6"
+target_name = "Beach"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal2" unique_id=1272229476]
+position = Vector2(5.5, 4)
+shape = SubResource("RectangleShape2D_52e6d")
+
+[node name="From_Map_3" type="Marker2D" parent="." unique_id=898749577]
+position = Vector2(-162, -274)
+
+[node name="From_Map_10" type="Marker2D" parent="." unique_id=41794568]
+position = Vector2(-3.395996, 294.3757)
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_37bvx")]

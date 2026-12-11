@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bk7qhkf2d6m2t"]
+
+[ext_resource type="Script" uid="uid://cbt81681bgfk2" path="res://script/glow.gd" id="1_jdtjf"]
+
+[node name="glowing" type="Node2D" unique_id=1126595334]
+script = ExtResource("1_jdtjf")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=650464836]
+
+[node name="Core" type="Sprite2D" parent="." unique_id=608997196]

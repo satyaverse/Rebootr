@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://boxhxksmctr7u"]
+
+[ext_resource type="Script" uid="uid://drj6uxj3cqvmi" path="res://script/fog.gd" id="1_sj1sy"]
+[ext_resource type="Shader" uid="uid://des8wgea4ah2i" path="res://shader/fog.gdshader" id="1_xoonx"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_52e6d"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xjtmb"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_52e6d")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q01ev"]
+seed = 7
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xsq07"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_q01ev")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2oftn"]
+shader = ExtResource("1_xoonx")
+shader_parameter/noise_a = SubResource("NoiseTexture2D_xjtmb")
+shader_parameter/noise_b = SubResource("NoiseTexture2D_xsq07")
+shader_parameter/fog_color = Color(0.85, 0.87, 0.9, 1)
+shader_parameter/density = 0.5
+shader_parameter/threshold = 0.35
+shader_parameter/softness = 0.4
+shader_parameter/scale_a = 1.0
+shader_parameter/scale_b = 1.7
+shader_parameter/speed_a = Vector2(0.05, 0.01)
+shader_parameter/speed_b = Vector2(-0.01, 0.01)
+shader_parameter/wave_strength = 0.02
+shader_parameter/wave_speed = 0.3
+shader_parameter/tile_size = 1024.0
+shader_parameter/cam_pos = Vector2(0, 0)
+shader_parameter/cam_zoom = 1.0
+shader_parameter/view_size = Vector2(640, 360)
+
+[node name="Fog" type="CanvasLayer" unique_id=1839471231]
+script = ExtResource("1_sj1sy")
+
+[node name="FogRect" type="ColorRect" parent="." unique_id=360676631]
+material = SubResource("ShaderMaterial_2oftn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

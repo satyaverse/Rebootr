@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://bydp1iabkmyr"]
+
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="1_nypeo"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="2_lx0st"]
+[ext_resource type="Resource" uid="uid://riseu3wons1y" path="res://items/quest_seed_turnip.tres" id="3_bhkwy"]
+[ext_resource type="Resource" uid="uid://bh52v5f78mtj0" path="res://items/quest_turnip.tres" id="4_yy2gg"]
+[ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="5_lx0st"]
+[ext_resource type="Script" uid="uid://dm5j8igtilxgq" path="res://script/quest_data.gd" id="5_q3ij7"]
+
+[sub_resource type="Resource" id="Resource_gwjtv"]
+script = ExtResource("1_nypeo")
+nama = "Bobo"
+teks = "where is my turnip ?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_nhfxi"]
+script = ExtResource("2_lx0st")
+baris = Array[ExtResource("1_nypeo")]([SubResource("Resource_gwjtv")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_h40p6"]
+script = ExtResource("1_nypeo")
+nama = "{nama}"
+teks = "Here your turnip"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_e8o80"]
+script = ExtResource("1_nypeo")
+nama = "Bobo"
+teks = "thank you, here some for your trouble"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_oavli"]
+script = ExtResource("1_nypeo")
+nama = "{nama}"
+teks = "you so stingy"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_lx0st"]
+script = ExtResource("1_nypeo")
+nama = "Bob"
+teks = "i will tell my friend you are nice"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_mfjwt"]
+script = ExtResource("2_lx0st")
+baris = Array[ExtResource("1_nypeo")]([SubResource("Resource_h40p6"), SubResource("Resource_e8o80"), SubResource("Resource_oavli"), SubResource("Resource_lx0st")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_rlp6h"]
+script = ExtResource("1_nypeo")
+nama = "Bobo"
+teks = "Have you met my friend? He wants to trade with you."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_y8rih"]
+script = ExtResource("2_lx0st")
+baris = Array[ExtResource("1_nypeo")]([SubResource("Resource_rlp6h")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_330vy"]
+script = ExtResource("1_nypeo")
+nama = "Bobo"
+teks = "I'm hungry"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_mraol"]
+script = ExtResource("1_nypeo")
+nama = "{nama}"
+teks = "hi hungry, i'm {nama}."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_mcrhy"]
+script = ExtResource("1_nypeo")
+nama = "Bobo"
+teks = "err. i wan't turnip, can you give some for me ?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_050tc"]
+script = ExtResource("1_nypeo")
+nama = "{nama}"
+teks = "i don't have turnip"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_van8y"]
+script = ExtResource("1_nypeo")
+nama = "Bobo"
+teks = "here turnip seed, you can plant on the research field"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_wgorc"]
+script = ExtResource("1_nypeo")
+nama = "{nama}"
+teks = "ok"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_3c1ni"]
+script = ExtResource("2_lx0st")
+baris = Array[ExtResource("1_nypeo")]([SubResource("Resource_330vy"), SubResource("Resource_mraol"), SubResource("Resource_mcrhy"), SubResource("Resource_050tc"), SubResource("Resource_van8y"), SubResource("Resource_wgorc")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[resource]
+script = ExtResource("5_q3ij7")
+id = &"first_plant"
+item_diberi = ExtResource("3_bhkwy")
+item_diminta = ExtResource("4_yy2gg")
+item_reward = ExtResource("5_lx0st")
+jumlah_reward = 20
+dialog_tawaran = SubResource("Resource_3c1ni")
+dialog_berjalan = SubResource("Resource_nhfxi")
+dialog_selesai = SubResource("Resource_mfjwt")
+dialog_sesudah = SubResource("Resource_y8rih")
+metadata/_custom_type_script = "uid://dm5j8igtilxgq"

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="DialogData" format=3 uid="uid://diy2a5ii5q02t"]
+
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="1_8lm8b"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="2_oj3h8"]
+
+[sub_resource type="Resource" id="Resource_x2nqy"]
+script = ExtResource("1_8lm8b")
+teks = "Finally, you're awake."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_18win"]
+script = ExtResource("1_8lm8b")
+teks = "talking cat ?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_jsti8"]
+script = ExtResource("1_8lm8b")
+nama = "Cink"
+teks = "you can call me Cink, what should i call you ?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_7unvb"]
+script = ExtResource("1_8lm8b")
+teks = "I don't know, i can't remember"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_i868h"]
+script = ExtResource("1_8lm8b")
+nama = "Cink"
+teks = "you look weak, are you running out of juice ?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_32nbw"]
+script = ExtResource("1_8lm8b")
+teks = "Juice ? i just need to recharge"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_olo3k"]
+script = ExtResource("1_8lm8b")
+nama = "Cink"
+teks = "Go to wall panel over there, press W, A, S, D to move. and E to interact"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_47xef"]
+script = ExtResource("1_8lm8b")
+nama = "Cink"
+teks = "You can press Tab to open Inventory"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_j01oc"]
+script = ExtResource("1_8lm8b")
+nama = "Cink"
+teks = "The haze is gone. The sky is so clear now. Feel free to recharge as long as you like."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[resource]
+script = ExtResource("2_oj3h8")
+baris = Array[ExtResource("1_8lm8b")]([SubResource("Resource_x2nqy"), SubResource("Resource_18win"), SubResource("Resource_jsti8"), SubResource("Resource_7unvb"), SubResource("Resource_i868h"), SubResource("Resource_32nbw"), SubResource("Resource_olo3k"), SubResource("Resource_47xef"), SubResource("Resource_j01oc")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"

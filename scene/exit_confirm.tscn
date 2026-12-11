@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b58mglw8ytg03"]
+
+[ext_resource type="Script" uid="uid://dkjljjxpoh66g" path="res://script/exit_confirm.gd" id="1_4yygo"]
+
+[node name="ExitConfirm" type="CanvasLayer" unique_id=573748642]
+layer = 100
+script = ExtResource("1_4yygo")
+
+[node name="ExitDialog" type="ConfirmationDialog" parent="." unique_id=656425423]
+transparent_bg = true
+oversampling_override = 1.0
+title = ""
+size = Vector2i(200, 80)
+borderless = true
+transparent = true
+ok_button_text = "Yes"
+dialog_text = "Exit ?"
+cancel_button_text = "No"

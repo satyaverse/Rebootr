@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://vifex57jxtkp"]
+
+[ext_resource type="Resource" uid="uid://bh52v5f78mtj0" path="res://items/quest_turnip.tres" id="1_e8o80"]
+[ext_resource type="Script" uid="uid://cwj33nvjoq8s3" path="res://script/crop_data.gd" id="2_oavli"]
+[ext_resource type="Shader" uid="uid://dqudx2n2k5fb4" path="res://shader/crop_glow.gdshader" id="3_y8rih"]
+[ext_resource type="Texture2D" uid="uid://diqqnh21er7w0" path="res://aset/crops/seed.png" id="4_rlp6h"]
+[ext_resource type="Texture2D" uid="uid://i0rm7tdxkmtv" path="res://aset/crops/turnip/turnip0.png" id="5_0ve7j"]
+[ext_resource type="Texture2D" uid="uid://1y3k0ws20iu4" path="res://aset/crops/turnip/turnip1.png" id="6_1gfjk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c10rq"]
+shader = ExtResource("3_y8rih")
+shader_parameter/push_radius = 20.0
+shader_parameter/push_strength = 20.0
+shader_parameter/glow_color = Color(0.33009243, 0.9860211, 0.83004135, 1)
+shader_parameter/glow_intensity = 0.6
+shader_parameter/glow_speed = 2.0
+shader_parameter/glow_pulse = 0.2
+shader_parameter/foot_offset = Vector2(0, 0)
+shader_parameter/sway_strength = 2.0
+shader_parameter/sway_speed = 2.0
+shader_parameter/sway_phase_scale = 0.02
+
+[resource]
+script = ExtResource("2_oavli")
+grow_minutes = 0.1
+stage_textures = Array[Texture2D]([ExtResource("4_rlp6h"), ExtResource("5_0ve7j"), ExtResource("6_1gfjk")])
+harvest_item = ExtResource("1_e8o80")
+shader_material = SubResource("ShaderMaterial_c10rq")
+allowed_maps = Array[String](["uid://xf21y83nw8gh"])
+metadata/_custom_type_script = "uid://cwj33nvjoq8s3"

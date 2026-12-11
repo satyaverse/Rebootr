@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LogData" format=3 uid="uid://denjgbniqx17s"]
+
+[ext_resource type="Script" uid="uid://1q2gfxd83yc8" path="res://script/log_data.gd" id="1_21a1w"]
+
+[resource]
+script = ExtResource("1_21a1w")
+judul = "Log 6 : Where is the seed ?"
+pengirim = "Zeni"
+tanggal = "17 Dec, 2032"
+isi = "Where are all the seeds?! Who stole them?! Thank God I hid some in the crates near the warehouse."
+metadata/_custom_type_script = "uid://1q2gfxd83yc8"

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ci7hjxpw21aww"]
+
+[ext_resource type="Texture2D" uid="uid://bu2cray4nhgrg" path="res://aset/map/map10/map10.png" id="1_qgyxb"]
+[ext_resource type="Script" uid="uid://bervrub7qt6kl" path="res://script/map_4.gd" id="1_s83pw"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="2_w5rkr"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="3_crj18"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="3_s83pw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjtmb"]
+size = Vector2(103, 20)
+
+[node name="map10" type="Node2D" unique_id=653240497]
+script = ExtResource("1_s83pw")
+override_camera_limit = true
+map_rect = Rect2i(-420, -420, 840, 840)
+map_title = "Beach"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1122068641]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_qgyxb")
+
+[node name="From_Map_6" type="Marker2D" parent="." unique_id=2078931436]
+position = Vector2(16.095215, -335.74603)
+
+[node name="Portal" type="Area2D" parent="." unique_id=1431649371]
+position = Vector2(14.53717, -351.22308)
+script = ExtResource("3_crj18")
+target_scene = "uid://r6c87rfsgqao"
+target_spawn = "From_Map_10"
+target_name = "Workshop"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=1106669022]
+position = Vector2(-0.03717041, 0)
+shape = SubResource("RectangleShape2D_xjtmb")
+
+[node name="world" type="Node2D" parent="." unique_id=1561223731]
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("2_w5rkr")]
+position = Vector2(-139.0136, -102.7235)
+scale = Vector2(0.1, 0.1)
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("3_s83pw")]

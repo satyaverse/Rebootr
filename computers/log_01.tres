@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LogData" format=3 uid="uid://c5pi8t72ueyma"]
+
+[ext_resource type="Script" uid="uid://1q2gfxd83yc8" path="res://script/log_data.gd" id="1_2188i"]
+
+[resource]
+script = ExtResource("1_2188i")
+id = "log_01"
+judul = "Log 01 : My lovely bot"
+pengirim = "doc"
+tanggal = "jan 2, 2033"
+isi = "something wrong with the sky, we are evacuating, i wish all my bot can fully rechage soon. 
+
+i will leave {nama} for a while here, she need very large power."
+metadata/_custom_type_script = "uid://1q2gfxd83yc8"

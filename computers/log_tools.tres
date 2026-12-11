@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LogData" format=3 uid="uid://diry5x1sc6ijx"]
+
+[ext_resource type="Script" uid="uid://1q2gfxd83yc8" path="res://script/log_data.gd" id="1_f7iug"]
+
+[resource]
+script = ExtResource("1_f7iug")
+judul = "Requirements"
+pengirim = "Bosco"
+tanggal = "Okt 21, 2030"
+isi = "Of course, you'll need some tools for farming! If you're feeling lazy, you can always use a drone.
+
+And don't forget your seeds! What are you going to plant if you don't have any?"
+metadata/_custom_type_script = "uid://1q2gfxd83yc8"

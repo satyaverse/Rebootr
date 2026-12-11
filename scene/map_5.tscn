@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cm22rspfls0x7"]
+
+[ext_resource type="Script" uid="uid://bervrub7qt6kl" path="res://script/map_4.gd" id="1_bpq5q"]
+[ext_resource type="Texture2D" uid="uid://c2cxkps7yvs2u" path="res://aset/map/map5/b.png" id="2_bpq5q"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_8k25w"]
+[ext_resource type="PackedScene" uid="uid://dsnwjmpo0e16m" path="res://scene/charging.tscn" id="4_o4hay"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="5_0osp5"]
+[ext_resource type="PackedScene" uid="uid://boxhxksmctr7u" path="res://scene/fog.tscn" id="6_1fsgr"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_dl236"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52e6d"]
+size = Vector2(159, 20)
+
+[node name="map5" type="Node2D" unique_id=1665269517]
+script = ExtResource("1_bpq5q")
+override_camera_limit = true
+map_rect = Rect2i(-400, -400, 800, 800)
+map_title = "Crash Site"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=202425296]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("2_bpq5q")
+
+[node name="world" type="Node2D" parent="." unique_id=530514687]
+y_sort_enabled = true
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_8k25w")]
+position = Vector2(284.2523, 38.847256)
+scale = Vector2(0.1, 0.1)
+
+[node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("4_o4hay")]
+position = Vector2(347, -32)
+scale = Vector2(0.3, 0.3)
+
+[node name="border" type="StaticBody2D" parent="." unique_id=1897921646]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border" unique_id=1309172379]
+position = Vector2(-22, -490)
+polygon = PackedVector2Array(-385, 87, 435, 79, 424, 470, 327, 332, 367, 132, -19, 123, -17, 298, 118, 415, 98, 437, 26, 484, 85, 514, 54, 538, 9, 494, -41, 426, -125, 470, -136, 571, -231, 587, -331, 575, -348, 693, -271, 793, -127, 772, -18, 835, 158, 844, 353, 745, 365, 551, 427, 511, 419, 890, -380, 895)
+
+[node name="Portal" type="Area2D" parent="." unique_id=2073155873]
+position = Vector2(138.20135, -319.33984)
+script = ExtResource("5_0osp5")
+target_scene = "uid://bb4yx5iyfkuwq"
+target_spawn = "From_Map_5"
+target_name = "Crash Site"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=2092502026]
+position = Vector2(5.5, 4)
+shape = SubResource("RectangleShape2D_52e6d")
+
+[node name="From_Map_4" type="Marker2D" parent="." unique_id=898749577]
+position = Vector2(184.2619, -312.2536)
+
+[node name="Fog" parent="." unique_id=1839471231 instance=ExtResource("6_1fsgr")]
+speed_a = Vector2(0.05, 0.004)
+
+[node name="Fog2" parent="." unique_id=1583794444 instance=ExtResource("6_1fsgr")]
+fog_color = Color(0.32941177, 0.87058824, 0.35686275, 1)
+speed_a = Vector2(0.05, 0.004)
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_dl236")]

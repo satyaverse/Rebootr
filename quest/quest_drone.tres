@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://dp0qj765d23gm"]
+
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="1_4slef"]
+[ext_resource type="Script" uid="uid://dm5j8igtilxgq" path="res://script/quest_data.gd" id="1_y84mb"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="2_hv652"]
+[ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="3_cby67"]
+[ext_resource type="Resource" uid="uid://bd4j73e10hchg" path="res://items/broken_drone.tres" id="4_eirv7"]
+
+[sub_resource type="Resource" id="Resource_xxxwf"]
+script = ExtResource("1_4slef")
+teks = "Bring it to me, i'll fix it just for 50 Aurums !"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_eirv7"]
+script = ExtResource("2_hv652")
+baris = Array[ExtResource("1_4slef")]([SubResource("Resource_xxxwf")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_v46v3"]
+script = ExtResource("1_4slef")
+nama = "{nama}"
+teks = "Here, can u fix it ?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_vhvy4"]
+script = ExtResource("1_4slef")
+nama = "Armaz"
+teks = "Sure! Here you go! Come back anytime if you have something that needs fixing."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_8v32h"]
+script = ExtResource("2_hv652")
+baris = Array[ExtResource("1_4slef")]([SubResource("Resource_v46v3"), SubResource("Resource_vhvy4")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_hcnm3"]
+script = ExtResource("1_4slef")
+nama = "Armaz"
+teks = "need something to fix ? "
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_vb2dk"]
+script = ExtResource("1_4slef")
+nama = "{nama}"
+teks = "Nope"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_7t23r"]
+script = ExtResource("2_hv652")
+baris = Array[ExtResource("1_4slef")]([SubResource("Resource_hcnm3"), SubResource("Resource_vb2dk")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_4slef"]
+script = ExtResource("1_4slef")
+nama = "Armaz"
+teks = "i can fix your tool just for 50 Aurum"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_hv652"]
+script = ExtResource("1_4slef")
+nama = "Armaz"
+teks = "Expensive? It's an investment! Don't be so stingy dude."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_cby67"]
+script = ExtResource("1_4slef")
+nama = "{nama}"
+teks = "i'm not dude !"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_m73nn"]
+script = ExtResource("2_hv652")
+baris = Array[ExtResource("1_4slef")]([SubResource("Resource_4slef"), SubResource("Resource_hv652"), SubResource("Resource_cby67")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[resource]
+script = ExtResource("1_y84mb")
+id = &"quest_drone"
+item_diminta = ExtResource("4_eirv7")
+dialog_tawaran = SubResource("Resource_m73nn")
+dialog_berjalan = SubResource("Resource_eirv7")
+dialog_selesai = SubResource("Resource_8v32h")
+dialog_sesudah = SubResource("Resource_7t23r")
+item_biaya = ExtResource("3_cby67")
+jumlah_biaya = 50
+metadata/_custom_type_script = "uid://dm5j8igtilxgq"

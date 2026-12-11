@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://qpkrtmtoxnr6"]
+
+[ext_resource type="Script" uid="uid://0o63sya3qjd0" path="res://script/inventory_ui.gd" id="1_ia0un"]
+[ext_resource type="Script" uid="uid://d1nrjmcw6vhop" path="res://script/inventory.gd" id="2_liqm2"]
+[ext_resource type="PackedScene" uid="uid://2m30ul5hyaw7" path="res://scene/slot.tscn" id="3_dp107"]
+
+[sub_resource type="Resource" id="Resource_ia0un"]
+script = ExtResource("2_liqm2")
+metadata/_custom_type_script = "uid://d1nrjmcw6vhop"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dp107"]
+
+[node name="InventoryUI" type="CanvasLayer" unique_id=1119070590]
+script = ExtResource("1_ia0un")
+inventory = SubResource("Resource_ia0un")
+slot_scene = ExtResource("3_dp107")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1109226661]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -150.0
+offset_right = -24.0
+offset_bottom = 160.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dp107")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1162776464]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="Panel/MarginContainer" unique_id=1151606996]
+layout_mode = 2
+columns = 5

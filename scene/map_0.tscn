@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://baet1s28p2elt"]
+
+[ext_resource type="Script" uid="uid://bxgc53u18elhe" path="res://script/map_0.gd" id="1_cowo5"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="1_kxanr"]
+[ext_resource type="Texture2D" uid="uid://b4bghshq5hcq1" path="res://aset/map/map0/bg.png" id="2_7unvb"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_cowo5"]
+[ext_resource type="PackedScene" uid="uid://b34ggylaq0ox2" path="res://scene/checkpoint.tscn" id="4_i8sn6"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="6_nhj85"]
+[ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="7_wehia"]
+[ext_resource type="Resource" uid="uid://diy2a5ii5q02t" path="res://Dialog/neko.tres" id="8_47xef"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="8_v6x5v"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="9_nk0jk"]
+[ext_resource type="PackedScene" uid="uid://daqgs0ry4ms2w" path="res://scene/itembox.tscn" id="11_s3y66"]
+[ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="11_wnu0g"]
+[ext_resource type="PackedScene" uid="uid://bmc4uhh4fhgy7" path="res://scene/computer.tscn" id="12_l2ite"]
+[ext_resource type="Script" uid="uid://cxvwylalaoqo8" path="res://script/loot_entry.gd" id="12_wnu0g"]
+[ext_resource type="Texture2D" uid="uid://dggc2qgwvst3k" path="res://aset/map/map0/layers.png" id="13_7unvb"]
+[ext_resource type="Resource" uid="uid://lf4ypn1222sr" path="res://computers/warehouse_com.tres" id="13_jsti8"]
+[ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="13_l2ite"]
+
+[sub_resource type="Resource" id="Resource_5pjno"]
+script = ExtResource("8_v6x5v")
+teks = "i think i need to check the PC first"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_o4p8y"]
+script = ExtResource("9_nk0jk")
+baris = Array[ExtResource("8_v6x5v")]([SubResource("Resource_5pjno")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
+radius = 17.029387
+
+[sub_resource type="Resource" id="Resource_usow8"]
+script = ExtResource("8_v6x5v")
+teks = "press W, A, S, D to move. and E to interact. "
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_81x4b"]
+script = ExtResource("8_v6x5v")
+nama = "Cink"
+teks = "press Tab to open Inventory"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_nxo20"]
+script = ExtResource("8_v6x5v")
+nama = "Cink"
+teks = "Maybe you can find something on that PC."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_47xef"]
+script = ExtResource("9_nk0jk")
+baris = Array[ExtResource("8_v6x5v")]([SubResource("Resource_usow8"), SubResource("Resource_81x4b"), SubResource("Resource_nxo20")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hxp0g"]
+shader = ExtResource("11_wnu0g")
+shader_parameter/foot_y = 16.0
+shader_parameter/breath_amount = 0.03
+shader_parameter/breath_speed = 2.0
+shader_parameter/phase = 0.0
+shader_parameter/x_squash = 0.5
+shader_parameter/outline_color = Color(0, 0, 0, 0.39215687)
+shader_parameter/outline_width = 8.0
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(30, 0)
+shader_parameter/shadow_radius = Vector2(250, 80)
+shader_parameter/shadow_softness = 0.5
+
+[sub_resource type="Resource" id="Resource_cqn4v"]
+script = ExtResource("8_v6x5v")
+nama = "{nama}"
+teks = "So, they called me {nama}. I should check the other computer."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_2188i"]
+script = ExtResource("9_nk0jk")
+baris = Array[ExtResource("8_v6x5v")]([SubResource("Resource_cqn4v")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_2oftn"]
+script = ExtResource("12_wnu0g")
+item = ExtResource("13_l2ite")
+amount = 5
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_52e6d"]
+script = ExtResource("12_wnu0g")
+item = ExtResource("13_l2ite")
+amount = 10
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[node name="map0" type="Node2D" unique_id=1902151931]
+script = ExtResource("1_cowo5")
+override_camera_limit = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=756239995]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_7unvb")
+
+[node name="checkpoint" parent="." unique_id=1037626282 instance=ExtResource("4_i8sn6")]
+position = Vector2(46, -65)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=714593859]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1666055766]
+position = Vector2(-154.27628, 196.331)
+polygon = PackedVector2Array(154.27628, -12.330994, 376.27628, -118.33099, 376.27628, -142.331, 159.27628, -229.331, 367.27628, -132.331, 191.27628, -42.330994, 63.276276, -102.33099, 33.276276, -85.33099, -56.723724, -130.331, -8.723724, -156.331, -69.723724, -141.331, -68.723724, -120.33099)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1201649457]
+position = Vector2(0, 35)
+polygon = PackedVector2Array(0, -66, 25, -60, -153, 30, -173, 22)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1870235656]
+position = Vector2(187, 19)
+polygon = PackedVector2Array(21, 30, -8, 57, -50, 37, -35, 19, -12, 9)
+
+[node name="Portal" type="Area2D" parent="." unique_id=1809616968]
+position = Vector2(-59, 2)
+script = ExtResource("6_nhj85")
+target_scene = "uid://xf21y83nw8gh"
+target_spawn = "From_Map_0"
+target_name = "Research Field"
+flag_syarat = "warehouse_com"
+dialog_terkunci = SubResource("Resource_o4p8y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=260509561]
+position = Vector2(172.42673, 110.038445)
+shape = SubResource("CircleShape2D_2oftn")
+
+[node name="world" type="Node2D" parent="." unique_id=1099426902]
+y_sort_enabled = true
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_cowo5")]
+position = Vector2(57, 40.999996)
+scale = Vector2(0.1, 0.1)
+
+[node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("7_wehia")]
+position = Vector2(-188, 55.999996)
+scale = Vector2(0.1, 0.1)
+dialog = ExtResource("8_47xef")
+dialog_setelah_intro = SubResource("Resource_47xef")
+material_sprite = SubResource("ShaderMaterial_hxp0g")
+
+[node name="Computer" parent="world" unique_id=79234764 instance=ExtResource("12_l2ite")]
+position = Vector2(-91, 95)
+data = ExtResource("13_jsti8")
+dialog_sesudah = SubResource("Resource_2188i")
+
+[node name="layer" type="Sprite2D" parent="." unique_id=1739658497]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("13_7unvb")
+
+[node name="From_Map_3" type="Marker2D" parent="." unique_id=1605455293]
+position = Vector2(96, 92)
+
+[node name="itembox" parent="." unique_id=1274618115 instance=ExtResource("11_s3y66")]
+position = Vector2(3.161377, 132.0867)
+scale = Vector2(0.5, 0.5)
+slot_count = 2
+crate_title = "Box"
+initial_items = Array[ExtResource("12_wnu0g")]([SubResource("Resource_2oftn")])
+
+[node name="itembox2" parent="." unique_id=253116656 instance=ExtResource("11_s3y66")]
+position = Vector2(163, 55)
+scale = Vector2(0.5, 0.5)
+slot_count = 3
+crate_title = "Box"
+initial_items = Array[ExtResource("12_wnu0g")]([SubResource("Resource_52e6d")])
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("1_kxanr")]

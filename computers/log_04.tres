@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LogData" format=3 uid="uid://b05vu4yeo7edy"]
+
+[ext_resource type="Script" uid="uid://1q2gfxd83yc8" path="res://script/log_data.gd" id="1_ne3p2"]
+
+[resource]
+script = ExtResource("1_ne3p2")
+judul = "Log 4 : Rare Seed"
+pengirim = "Bosco"
+tanggal = "Dec 2, 2030"
+isi = "While exploring this area, we discovered many unusual plants. I wonder what effects they might have. How fascinating !"
+metadata/_custom_type_script = "uid://1q2gfxd83yc8"

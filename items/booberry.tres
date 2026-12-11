@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://hymi1l7rxynd"]
+
+[ext_resource type="Texture2D" uid="uid://d13blibx43fr5" path="res://aset/crops/booberry/booberry.png" id="1_1mk1m"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_4n6x3"]
+
+[resource]
+script = ExtResource("1_4n6x3")
+id = &"boo_berry"
+display_name = "Boo Berry"
+icon = ExtResource("1_1mk1m")
+max_stack = 50
+item_type = &"crop"
+sell_price = 5
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

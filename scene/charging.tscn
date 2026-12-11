@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dsnwjmpo0e16m"]
+
+[ext_resource type="Shader" uid="uid://dypt8lxc6d583" path="res://shader/player.gdshader" id="1_6k4ts"]
+[ext_resource type="Texture2D" uid="uid://cpnln5yy6unne" path="res://aset/objek/cas0.png" id="1_rbhwd"]
+[ext_resource type="Script" uid="uid://e050lmds7qrd" path="res://script/checkpoint.gd" id="1_rkdik"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tx8u5"]
+shader = ExtResource("1_6k4ts")
+shader_parameter/outline_color = Color(0, 0, 0, 0.39215687)
+shader_parameter/outline_width = 2.000000095
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, 14)
+shader_parameter/shadow_radius = Vector2(10, 4)
+shader_parameter/shadow_softness = 0.5
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2oftn"]
+radius = 248.0
+height = 496.0
+
+[node name="charging" type="Node2D" unique_id=1149643443]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=450283820]
+material = SubResource("ShaderMaterial_tx8u5")
+position = Vector2(0, 225)
+texture = ExtResource("1_rbhwd")
+offset = Vector2(0, -225)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1324197969]
+visible = false
+script = ExtResource("1_rkdik")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1175144666]
+shape = SubResource("CapsuleShape2D_2oftn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=598992332]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=379647417]
+position = Vector2(40, 270)
+polygon = PackedVector2Array(33, -48, -173, -150, -80, -205, 144, -110)

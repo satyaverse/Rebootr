@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ShopData" format=3 uid="uid://dl2nretbac4fk"]
+
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_bgrxj"]
+[ext_resource type="Resource" uid="uid://dbsyt3lwffm45" path="res://items/seed_honeydrop.tres" id="2_hhp8s"]
+[ext_resource type="Script" uid="uid://du5g0e7aeanjp" path="res://script/shop_data.gd" id="2_jymak"]
+[ext_resource type="Resource" uid="uid://d38ruaesebxsx" path="res://items/seed_tomato.tres" id="3_60i1t"]
+[ext_resource type="Resource" uid="uid://rwasp1vi1mso" path="res://items/seed_Noodleaf.tres" id="4_o7jdk"]
+[ext_resource type="Resource" uid="uid://b8nvti6og3iyn" path="res://items/seed_turnip.tres" id="5_w27ig"]
+[ext_resource type="Resource" uid="uid://s2yrs3ilvyrv" path="res://items/seed_jellybud.tres" id="7_8iooa"]
+[ext_resource type="Script" uid="uid://rbmw3tabx5gk" path="res://script/shop_unlock.gd" id="7_o7jdk"]
+[ext_resource type="Resource" uid="uid://hymi1l7rxynd" path="res://items/booberry.tres" id="8_w27ig"]
+[ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="9_8mk6f"]
+[ext_resource type="Resource" uid="uid://b2ly8usp0gemy" path="res://quest/questes.tres" id="9_w27ig"]
+
+[sub_resource type="Resource" id="Resource_rcs5h"]
+script = ExtResource("7_o7jdk")
+item = ExtResource("8_w27ig")
+quest = ExtResource("9_w27ig")
+metadata/_custom_type_script = "uid://rbmw3tabx5gk"
+
+[resource]
+script = ExtResource("2_jymak")
+shop_name = "Seed Shop"
+items = Array[ExtResource("1_bgrxj")]([ExtResource("2_hhp8s"), ExtResource("3_60i1t"), ExtResource("4_o7jdk"), ExtResource("5_w27ig"), ExtResource("7_8iooa")])
+items_terkunci = Array[ExtResource("7_o7jdk")]([SubResource("Resource_rcs5h")])
+quest_buka_toko = ExtResource("9_8mk6f")
+metadata/_custom_type_script = "uid://du5g0e7aeanjp"

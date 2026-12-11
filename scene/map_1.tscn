@@ -1,0 +1,388 @@
+[gd_scene format=3 uid="uid://2sj1gggvkkdc"]
+
+[ext_resource type="Texture2D" uid="uid://c67gg87aglq0w" path="res://aset/map/map1/background.png" id="2_2qnt8"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="2_ex4iw"]
+[ext_resource type="Script" uid="uid://bvrov0qdw76ni" path="res://script/map_1.gd" id="3_ex4iw"]
+[ext_resource type="PackedScene" uid="uid://dsnwjmpo0e16m" path="res://scene/charging.tscn" id="3_hsxey"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="4_svl23"]
+[ext_resource type="Shader" uid="uid://7v34rhvfpaja" path="res://shader/bushright.gdshader" id="5_03ll8"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="5_b8bfm"]
+[ext_resource type="Texture2D" uid="uid://bgulbtcnjuwtb" path="res://aset/map/map1/bush2.png" id="6_2qnt8"]
+[ext_resource type="Shader" uid="uid://cpnuxyyi70ydp" path="res://shader/bush.gdshader" id="6_03ll8"]
+[ext_resource type="Texture2D" uid="uid://bkcn0eg8xde1j" path="res://aset/map/map1/bush.png" id="8_hywp1"]
+[ext_resource type="Texture2D" uid="uid://d3qi7ofu7t0e0" path="res://aset/map/map1/graz.png" id="9_uhgn7"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="10_rhls6"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="11_14d3t"]
+[ext_resource type="Texture2D" uid="uid://bopkysc6qsnsm" path="res://aset/NPC/dino/dino1.png" id="11_n48sn"]
+[ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="12_n48sn"]
+[ext_resource type="Script" uid="uid://cx81rnbogwy13" path="res://script/shade.gd" id="13_kj6gs"]
+[ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="14_2qnt8"]
+[ext_resource type="Texture2D" uid="uid://gtud2uix4s4h" path="res://aset/map/map1/layer1.png" id="14_p27i1"]
+[ext_resource type="Resource" uid="uid://b8xy17m0da5wq" path="res://Dialog/neko0.tres" id="15_hywp1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xsq07"]
+shader = ExtResource("6_03ll8")
+shader_parameter/push_radius = 10.0
+shader_parameter/spread_amount = 0.15
+shader_parameter/center = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xjtmb"]
+shader = ExtResource("6_03ll8")
+shader_parameter/push_radius = 10.0
+shader_parameter/spread_amount = 0.15
+shader_parameter/center = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_52e6d"]
+shader = ExtResource("5_03ll8")
+shader_parameter/push_radius = 10.0
+shader_parameter/spread_amount = 0.15
+shader_parameter/left_edge = -32.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nxo20"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_n48sn")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0buwg"]
+shader = ExtResource("12_n48sn")
+shader_parameter/foot_y = 16.0
+shader_parameter/breath_amount = 0.03
+shader_parameter/breath_speed = 2.0
+shader_parameter/phase = 0.0
+shader_parameter/x_squash = 0.5
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 0.0
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(20, -40)
+shader_parameter/shadow_radius = Vector2(100, 25)
+shader_parameter/shadow_softness = 0.5
+
+[sub_resource type="Resource" id="Resource_oj3h8"]
+script = ExtResource("10_rhls6")
+nama = "Pom"
+teks = "This is charging station, you can recharge here."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_n48sn"]
+script = ExtResource("10_rhls6")
+nama = "{nama}"
+teks = "I know, I'm not that stupid"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_8lm8b"]
+script = ExtResource("11_14d3t")
+baris = Array[ExtResource("10_rhls6")]([SubResource("Resource_oj3h8"), SubResource("Resource_n48sn")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wnu0g"]
+shader = ExtResource("12_n48sn")
+shader_parameter/foot_y = 16.0
+shader_parameter/breath_amount = 0.03
+shader_parameter/breath_speed = 1.5
+shader_parameter/phase = 0.0
+shader_parameter/x_squash = 0.5
+shader_parameter/outline_color = Color(0, 0, 0, 0.39215687)
+shader_parameter/outline_width = 8.0
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(-30, 0)
+shader_parameter/shadow_radius = Vector2(250, 80)
+shader_parameter/shadow_softness = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2oftn"]
+shader = ExtResource("6_03ll8")
+shader_parameter/push_radius = 20.0
+shader_parameter/spread_amount = 0.15
+shader_parameter/center = Vector2(0, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
+radius = 15.033297
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2oftn"]
+size = Vector2(141, 14.982178)
+
+[node name="map1" type="Node2D" unique_id=2071206601]
+script = ExtResource("3_ex4iw")
+override_camera_limit = true
+map_rect = Rect2i(-400, -400, 800, 800)
+
+[node name="shade" type="Area2D" parent="." unique_id=1152001467]
+script = ExtResource("13_kj6gs")
+dark_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="shade" unique_id=1048351422]
+position = Vector2(-89, 269)
+polygon = PackedVector2Array(-45, -36, 85, 38, 240, 68, 308, 129, -40, 118, -101, -14)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="shade" unique_id=761072066]
+position = Vector2(102, -140)
+polygon = PackedVector2Array(-5, -15, 90, -10, 321, 162, 312, 185, 157, 141, 93, 66, -15, 26)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="shade" unique_id=1528635510]
+position = Vector2(-176, 45)
+polygon = PackedVector2Array(-5, -15, 59, 8, 61, 33, -29, 19)
+
+[node name="background" type="Sprite2D" parent="." unique_id=690926029]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_2qnt8")
+
+[node name="From_Map_0" type="Marker2D" parent="." unique_id=2017086011]
+position = Vector2(23, 40)
+scale = Vector2(0.8, 0.8)
+
+[node name="From_Map_2" type="Marker2D" parent="." unique_id=1143628474]
+position = Vector2(358.99997, 64)
+scale = Vector2(0.8, 0.8)
+
+[node name="From_Map_4" type="Marker2D" parent="." unique_id=957702813]
+position = Vector2(129.49995, 376.34213)
+scale = Vector2(0.8, 0.8)
+
+[node name="world" type="Node2D" parent="." unique_id=1606836425]
+y_sort_enabled = true
+
+[node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("3_hsxey")]
+position = Vector2(136, 181)
+scale = Vector2(0.3, 0.3)
+
+[node name="bush1" type="Sprite2D" parent="world" unique_id=1504522741]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_xsq07")
+position = Vector2(214, -16.000002)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_hywp1")
+offset = Vector2(-1.25, 1.9073486e-06)
+
+[node name="bush4" type="Sprite2D" parent="world" unique_id=113373144]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_xsq07")
+position = Vector2(343, 83)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_hywp1")
+offset = Vector2(-1.25, 22.5)
+
+[node name="bush5" type="Sprite2D" parent="world" unique_id=2046911259]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_xsq07")
+position = Vector2(260, 122)
+scale = Vector2(0.43597683, 0.5093566)
+texture = ExtResource("8_hywp1")
+offset = Vector2(-1.25, 22.5)
+
+[node name="bush3" type="Sprite2D" parent="world" unique_id=384097089]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_xjtmb")
+position = Vector2(239, -28)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_hywp1")
+offset = Vector2(-2, 5.999996)
+
+[node name="bush2" type="Sprite2D" parent="world" unique_id=129058472]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_52e6d")
+position = Vector2(89, -25)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_2qnt8")
+offset = Vector2(3.75, -26.249992)
+
+[node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("14_2qnt8")]
+position = Vector2(-179.26195, 57.6969)
+scale = Vector2(0.25, 0.25)
+dialog = ExtResource("15_hywp1")
+frames = SubResource("SpriteFrames_nxo20")
+flip_h = true
+material_sprite = SubResource("ShaderMaterial_0buwg")
+
+[node name="Neko" parent="world" unique_id=186086678 instance=ExtResource("14_2qnt8")]
+position = Vector2(277.84558, 191.2603)
+scale = Vector2(0.1, 0.1)
+dialog = SubResource("Resource_8lm8b")
+flip_h = true
+material_sprite = SubResource("ShaderMaterial_wnu0g")
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("2_ex4iw")]
+position = Vector2(78, 124)
+scale = Vector2(0.10000001, 0.10000001)
+
+[node name="grass" type="Node2D" parent="world" unique_id=716729994]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_2oftn")
+
+[node name="Sprite2D" type="Sprite2D" parent="world/grass" unique_id=1193339506]
+modulate = Color(1.2742168, 1.2742168, 1.2742168, 1)
+use_parent_material = true
+position = Vector2(-139, 246)
+scale = Vector2(1.2187504, 1)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+flip_h = true
+
+[node name="Sprite2D15" type="Sprite2D" parent="world/grass" unique_id=707884562]
+modulate = Color(1.2742168, 1.2742168, 1.2742168, 1)
+use_parent_material = true
+position = Vector2(-116.00001, 232)
+scale = Vector2(0.79086626, 0.59375)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+flip_h = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="world/grass" unique_id=1317503090]
+use_parent_material = true
+position = Vector2(-147, 265.36328)
+scale = Vector2(1.0937506, 0.7832031)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+flip_h = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="world/grass" unique_id=86639722]
+use_parent_material = true
+position = Vector2(-160.77515, 285.86328)
+scale = Vector2(0.93269277, 0.5332033)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+flip_h = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="world/grass" unique_id=409320108]
+use_parent_material = true
+position = Vector2(-136, 276)
+scale = Vector2(0.7834694, 0.5332033)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+
+[node name="Sprite2D7" type="Sprite2D" parent="world/grass" unique_id=814863277]
+use_parent_material = true
+position = Vector2(-110.00001, 299)
+scale = Vector2(0.7834694, 0.5332033)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+
+[node name="Sprite2D12" type="Sprite2D" parent="world/grass" unique_id=699887383]
+use_parent_material = true
+position = Vector2(-132.53835, 311.22437)
+scale = Vector2(0.98436874, 0.66247576)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+flip_h = true
+
+[node name="Sprite2D10" type="Sprite2D" parent="world/grass" unique_id=243152025]
+use_parent_material = true
+position = Vector2(-112, 267)
+scale = Vector2(0.46754488, 0.3812257)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+
+[node name="Sprite2D11" type="Sprite2D" parent="world/grass" unique_id=1515999601]
+use_parent_material = true
+position = Vector2(-95, 261)
+scale = Vector2(0.6892551, 0.3812257)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+
+[node name="Sprite2D8" type="Sprite2D" parent="world/grass" unique_id=1341162109]
+use_parent_material = true
+position = Vector2(-151.07681, 303)
+scale = Vector2(0.5468685, 0.5332033)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+
+[node name="Sprite2D13" type="Sprite2D" parent="world/grass" unique_id=1884461373]
+use_parent_material = true
+position = Vector2(-112, 317)
+scale = Vector2(0.5468685, 0.34997568)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+flip_h = true
+
+[node name="Sprite2D14" type="Sprite2D" parent="world/grass" unique_id=2019204103]
+use_parent_material = true
+position = Vector2(-148, 317)
+scale = Vector2(0.5468685, 0.25622618)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+flip_h = true
+
+[node name="Sprite2D9" type="Sprite2D" parent="world/grass" unique_id=651781602]
+use_parent_material = true
+position = Vector2(-172, 262)
+scale = Vector2(0.5468685, 0.5332033)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+
+[node name="Sprite2D6" type="Sprite2D" parent="world/grass" unique_id=1766097362]
+use_parent_material = true
+position = Vector2(-128, 291)
+scale = Vector2(1.078119, 0.65155804)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(-1.2307816, -10)
+
+[node name="Sprite2D2" type="Sprite2D" parent="world/grass" unique_id=881554957]
+use_parent_material = true
+position = Vector2(-124, 257)
+scale = Vector2(0.5625, 0.5625007)
+texture = ExtResource("9_uhgn7")
+offset = Vector2(0, -8.888855)
+flip_h = true
+
+[node name="uplayer" type="Node2D" parent="." unique_id=117196398]
+
+[node name="Sprite2D2" type="Sprite2D" parent="uplayer" unique_id=963206455]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("14_p27i1")
+
+[node name="Sprite2D" type="Sprite2D" parent="uplayer" unique_id=749580870]
+position = Vector2(230.00002, 156.00002)
+rotation = -0.18675023
+scale = Vector2(0.6492461, 0.5512119)
+skew = 0.116937056
+texture = ExtResource("8_hywp1")
+
+[node name="Portal" type="Area2D" parent="." unique_id=770636916]
+script = ExtResource("5_b8bfm")
+target_scene = "uid://baet1s28p2elt"
+target_spawn = "From_Map_1"
+target_name = "Warehouse"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=1384515006]
+position = Vector2(-11, 14)
+shape = SubResource("CircleShape2D_2oftn")
+
+[node name="Portal2" type="Area2D" parent="." unique_id=1212004518]
+position = Vector2(376, 56)
+script = ExtResource("5_b8bfm")
+target_scene = "uid://byjnaf24lgc6w"
+target_spawn = "From_Map_1"
+target_name = "Lab Entrance"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal2" unique_id=1777082279]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_2oftn")
+
+[node name="Portal3" type="Area2D" parent="." unique_id=1142759972]
+position = Vector2(112.95361, 381.01782)
+script = ExtResource("5_b8bfm")
+target_scene = "uid://bb4yx5iyfkuwq"
+target_spawn = "From_Map_1"
+target_name = "Crash Site"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal3" unique_id=758920632]
+position = Vector2(33.046387, -0.017822266)
+shape = SubResource("RectangleShape2D_2oftn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1133070322]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2042715189]
+position = Vector2(35, -156)
+polygon = PackedVector2Array(41, -59, -293, 128, -392, 256, -171, 563, 197, 558, 53, 548, -37, 508, -136.49626, 521.4053, -165, 537, -188, 493, -201, 459, -230, 407, -174, 382, -267, 308, -246, 225, -213, 186, -150, 208, -109, 206, -93, 183, 37, 117, 38, 49, 56, 12, 159.59247, -0.2583313, 243, 135, 382, 164, 234, -5)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1089790400]
+position = Vector2(257, 157)
+polygon = PackedVector2Array(155, -61, 19, 209, -45, 254, 25, 150, 49, 72, -20, 39, -58, 60, -120, 16, -68, -10, 17, -12, 94, -34, 133, -52, 132, -143)
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("4_svl23")]

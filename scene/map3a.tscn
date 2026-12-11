@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://bunsl2fb3sg36"]
+
+[ext_resource type="Script" uid="uid://bvrov0qdw76ni" path="res://script/map_1.gd" id="1_407ju"]
+[ext_resource type="Texture2D" uid="uid://cch1l4isimim7" path="res://aset/map/map3/3a.png" id="2_407ju"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="2_mmx6c"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_407ju"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="4_d7j1y"]
+[ext_resource type="Texture2D" uid="uid://dfy8mdhruw3xn" path="res://aset/map/map3/u.png" id="4_yk1k3"]
+[ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="5_d7j1y"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="5_mc02o"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="6_xfecx"]
+[ext_resource type="Texture2D" uid="uid://cyfrubtug1bvs" path="res://aset/NPC/dino/dino3.png" id="7_xfecx"]
+[ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="8_hgh1o"]
+[ext_resource type="Texture2D" uid="uid://bopkysc6qsnsm" path="res://aset/NPC/dino/dino1.png" id="9_rmy4m"]
+[ext_resource type="PackedScene" uid="uid://bmc4uhh4fhgy7" path="res://scene/computer.tscn" id="10_r8e7k"]
+[ext_resource type="Script" uid="uid://1q2gfxd83yc8" path="res://script/log_data.gd" id="11_r2hr6"]
+[ext_resource type="Texture2D" uid="uid://chhprcrqkab1i" path="res://aset/map/map3/uu.png" id="11_v0o4y"]
+[ext_resource type="Script" uid="uid://dbtdkkx6bq8ro" path="res://script/computer_data.gd" id="12_4lde2"]
+[ext_resource type="Resource" uid="uid://bmwb6axtacibm" path="res://computers/log_planting.tres" id="12_r2hr6"]
+[ext_resource type="Resource" uid="uid://diry5x1sc6ijx" path="res://computers/log_tools.tres" id="13_4lde2"]
+[ext_resource type="Resource" uid="uid://ywpvgsvx3oa6" path="res://computers/log_03.tres" id="15_k0wbt"]
+[ext_resource type="Resource" uid="uid://b05vu4yeo7edy" path="res://computers/log_04.tres" id="16_8vnyr"]
+[ext_resource type="Resource" uid="uid://dsr7lo8abmapy" path="res://computers/log_05.tres" id="17_qo84e"]
+[ext_resource type="Resource" uid="uid://denjgbniqx17s" path="res://computers/log_06.tres" id="18_qo84e"]
+[ext_resource type="PackedScene" uid="uid://daqgs0ry4ms2w" path="res://scene/itembox.tscn" id="19_mni7r"]
+[ext_resource type="Script" uid="uid://cxvwylalaoqo8" path="res://script/loot_entry.gd" id="20_yk1k3"]
+[ext_resource type="Resource" uid="uid://bd4j73e10hchg" path="res://items/broken_drone.tres" id="21_v0o4y"]
+[ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="22_rmy4m"]
+[ext_resource type="Resource" uid="uid://cnhisev6wvg07" path="res://computers/log_flaminhot.tres" id="26_341d2"]
+[ext_resource type="Resource" uid="uid://dtvqxr65yggm3" path="res://computers/Yummy.tres" id="27_28nwk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
+radius = 30.570513
+
+[sub_resource type="Resource" id="Resource_03lre"]
+script = ExtResource("5_mc02o")
+nama = "Gen"
+teks = "My friends can fix many things, his workshop is southeast from here"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_e0wnb"]
+script = ExtResource("5_mc02o")
+nama = "Gen"
+teks = "just make sure you have some aurum"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_algn5"]
+script = ExtResource("6_xfecx")
+baris = Array[ExtResource("5_mc02o")]([SubResource("Resource_03lre"), SubResource("Resource_e0wnb")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hgh1o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_xfecx")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xfecx"]
+shader = ExtResource("8_hgh1o")
+shader_parameter/foot_y = 16.0
+shader_parameter/breath_amount = 0.03
+shader_parameter/breath_speed = 2.0
+shader_parameter/phase = 0.0
+shader_parameter/x_squash = 0.5
+shader_parameter/outline_color = Color(0, 0, 0, 0.67058825)
+shader_parameter/outline_width = 1.0000000475
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, -40)
+shader_parameter/shadow_radius = Vector2(100, 25)
+shader_parameter/shadow_softness = 0.5
+
+[sub_resource type="Resource" id="Resource_52e6d"]
+script = ExtResource("5_mc02o")
+nama = "elz"
+teks = "Do you know how to use the fuse machine?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_xsq07"]
+script = ExtResource("5_mc02o")
+nama = "elz"
+teks = "Just interact with it, and you can mix different crops together!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_12lbe"]
+script = ExtResource("5_mc02o")
+nama = "{nama}"
+teks = "thanks for the info"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_igcwj"]
+script = ExtResource("5_mc02o")
+nama = "elz"
+teks = "Try different combinations. You might discover something interesting!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_xjtmb"]
+script = ExtResource("6_xfecx")
+baris = Array[ExtResource("5_mc02o")]([SubResource("Resource_52e6d"), SubResource("Resource_xsq07"), SubResource("Resource_12lbe"), SubResource("Resource_igcwj")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2oftn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_rmy4m")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_2oftn"]
+script = ExtResource("12_4lde2")
+judul_komputer = "Growing Guide"
+logs = Array[ExtResource("11_r2hr6")]([ExtResource("12_r2hr6"), ExtResource("13_4lde2")])
+metadata/_custom_type_script = "uid://dbtdkkx6bq8ro"
+
+[sub_resource type="Resource" id="Resource_8j8wq"]
+script = ExtResource("5_mc02o")
+nama = "{nama}"
+teks = "ok, i'll find some seed"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_21a1w"]
+script = ExtResource("6_xfecx")
+baris = Array[ExtResource("5_mc02o")]([SubResource("Resource_8j8wq")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_b8owv"]
+script = ExtResource("12_4lde2")
+judul_komputer = "Lab Records"
+logs = Array[ExtResource("11_r2hr6")]([ExtResource("15_k0wbt"), ExtResource("16_8vnyr"), ExtResource("17_qo84e"), ExtResource("18_qo84e")])
+metadata/_custom_type_script = "uid://dbtdkkx6bq8ro"
+
+[sub_resource type="Resource" id="Resource_wxsyp"]
+script = ExtResource("5_mc02o")
+nama = "{nama}"
+teks = "I used to help Doc and the others with farming. Where are they now?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_blwr2"]
+script = ExtResource("6_xfecx")
+baris = Array[ExtResource("5_mc02o")]([SubResource("Resource_wxsyp")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_xg3vt"]
+script = ExtResource("20_yk1k3")
+item = ExtResource("21_v0o4y")
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_i7p8w"]
+script = ExtResource("20_yk1k3")
+item = ExtResource("22_rmy4m")
+amount = 15
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_sn5w6"]
+script = ExtResource("12_4lde2")
+judul_komputer = "Discovery"
+logs = Array[ExtResource("11_r2hr6")]([ExtResource("26_341d2"), ExtResource("27_28nwk")])
+metadata/_custom_type_script = "uid://dbtdkkx6bq8ro"
+
+[node name="Map3a" type="Node2D" unique_id=726779200]
+script = ExtResource("1_407ju")
+override_camera_limit = true
+map_rect = Rect2i(-380, -190, 760, 380)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=612149903]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("2_407ju")
+
+[node name="Portal" type="Area2D" parent="." unique_id=1885026426]
+position = Vector2(209.8219, -24.502365)
+script = ExtResource("2_mmx6c")
+target_scene = "uid://xf21y83nw8gh"
+target_spawn = "From_Map_3a"
+target_name = "Research Field"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=1467982173]
+position = Vector2(7.6337585, 4.665077)
+shape = SubResource("CircleShape2D_2oftn")
+
+[node name="From_Map_3" type="Marker2D" parent="." unique_id=2037026385]
+position = Vector2(190.09593, -11.841217)
+
+[node name="world" type="Node2D" parent="." unique_id=1638592056]
+
+[node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("5_d7j1y")]
+position = Vector2(343.5559, 55.84352)
+scale = Vector2(0.25, 0.25)
+dialog = SubResource("Resource_algn5")
+frames = SubResource("SpriteFrames_hgh1o")
+material_sprite = SubResource("ShaderMaterial_xfecx")
+
+[node name="NPC2" parent="world" unique_id=1609227325 instance=ExtResource("5_d7j1y")]
+position = Vector2(-322.10895, 91.951416)
+scale = Vector2(0.25, 0.25)
+dialog = SubResource("Resource_xjtmb")
+frames = SubResource("SpriteFrames_2oftn")
+flip_h = true
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_407ju")]
+position = Vector2(-51.150936, 22.118612)
+scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D" type="Sprite2D" parent="world" unique_id=24857052]
+y_sort_enabled = true
+position = Vector2(355, 175)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_yk1k3")
+
+[node name="Sprite2D2" type="Sprite2D" parent="world" unique_id=381627549]
+y_sort_enabled = true
+position = Vector2(-66, 181.99998)
+scale = Vector2(0.5342857, 0.5171429)
+texture = ExtResource("11_v0o4y")
+
+[node name="Computer" parent="world" unique_id=79234764 instance=ExtResource("10_r8e7k")]
+position = Vector2(36.26819, -74.08914)
+data = SubResource("Resource_2oftn")
+dialog_sesudah = SubResource("Resource_21a1w")
+
+[node name="Computer2" parent="world" unique_id=1588037734 instance=ExtResource("10_r8e7k")]
+position = Vector2(-210.91437, -26.756302)
+data = SubResource("Resource_b8owv")
+dialog_sesudah = SubResource("Resource_blwr2")
+
+[node name="itembox" parent="world" unique_id=1274618115 instance=ExtResource("19_mni7r")]
+position = Vector2(330.03223, -40.68927)
+slot_count = 2
+initial_items = Array[ExtResource("20_yk1k3")]([SubResource("Resource_xg3vt"), SubResource("Resource_i7p8w")])
+
+[node name="Computer3" parent="world" unique_id=508114472 instance=ExtResource("10_r8e7k")]
+position = Vector2(-211.6657, 64.90408)
+data = SubResource("Resource_sn5w6")
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("4_d7j1y")]
+
+[node name="border2" type="StaticBody2D" parent="." unique_id=1506862791]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border2" unique_id=1718174382]
+position = Vector2(-373.94968, 165.53549)
+polygon = PackedVector2Array(783.9497, 34.464508, -30.050323, 39.464508, -28.050323, -154.53549, 344.94968, -272.5355, 768.9497, -175.53549, 755.9497, -138.53549, 637.9497, -168.53549, 634.282, -179.31606, 572.9497, -199.53549, 541.9497, -192.53549, 468.94968, -215.53549, 442.94968, -215.53549, 333.94968, -222.53549, 146.94968, -171.53549, 146.94968, -157.53549, 133.94968, -153.53549, 117.94968, -160.53549, 99.94968, -158.53549, 81.94968, -162.53549, -19.050323, -136.53549, -8.0503235, -17.535492, 46.949677, 30.464508, 243.94968, 25.464508, 360.94968, -7.535492, 367.3888, 25.98175, 672.9497, 22.464508, 768.9497, -18.535492, 763.9497, -163.53549)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="border2" unique_id=465639074]
+position = Vector2(31, 125)
+polygon = PackedVector2Array(178, -30, -30, 39, -169, 0, -115, -11, -56, 5, 116, -47)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="border2" unique_id=1066419435]
+position = Vector2(247.38763, 59.644897)
+polygon = PackedVector2Array(150.61237, 46.355103, -7.3876343, 15.355103, 132.61237, -34.644897)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="border2" unique_id=1838233620]
+position = Vector2(-320, 36)
+polygon = PackedVector2Array(134, 38, -86, 98, -15, 27, 18, 10, 92, 23)

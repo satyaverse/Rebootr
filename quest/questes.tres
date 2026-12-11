@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://b2ly8usp0gemy"]
+
+[ext_resource type="Script" uid="uid://dm5j8igtilxgq" path="res://script/quest_data.gd" id="1_y10av"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="1_yu1vl"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="2_h07yi"]
+[ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="3_dicve"]
+
+[sub_resource type="Resource" id="Resource_0buwg"]
+script = ExtResource("1_yu1vl")
+teks = "eh, you broke too.. heh heh"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_hxp0g"]
+script = ExtResource("2_h07yi")
+baris = Array[ExtResource("1_yu1vl")]([SubResource("Resource_0buwg")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_h07yi"]
+script = ExtResource("1_yu1vl")
+teks = "thanks"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_yu1vl"]
+script = ExtResource("2_h07yi")
+baris = Array[ExtResource("1_yu1vl")]([SubResource("Resource_h07yi")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_l6jdq"]
+script = ExtResource("1_yu1vl")
+teks = "you are nice"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_dicve"]
+script = ExtResource("2_h07yi")
+baris = Array[ExtResource("1_yu1vl")]([SubResource("Resource_l6jdq")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_gbsa4"]
+script = ExtResource("1_yu1vl")
+teks = "i'm broke give me some aurum"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_kxx1m"]
+script = ExtResource("2_h07yi")
+baris = Array[ExtResource("1_yu1vl")]([SubResource("Resource_gbsa4")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[resource]
+script = ExtResource("1_y10av")
+id = &"quest_test"
+item_diminta = ExtResource("3_dicve")
+dialog_tawaran = SubResource("Resource_kxx1m")
+dialog_berjalan = SubResource("Resource_hxp0g")
+dialog_selesai = SubResource("Resource_yu1vl")
+dialog_sesudah = SubResource("Resource_dicve")
+metadata/_custom_type_script = "uid://dm5j8igtilxgq"

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dklis3hw5pqio"]
+
+[ext_resource type="Script" uid="uid://ca310uprdm38a" path="res://script/dialog_box.gd" id="1_5rs03"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5rs03"]
+bg_color = Color(0.1, 0.1, 0.1, 0.702)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9098039, 0.8509804, 0.70980394, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="DialogBox" type="CanvasLayer" unique_id=933600683]
+script = ExtResource("1_5rs03")
+
+[node name="Panel" type="Panel" parent="." unique_id=1971116041]
+custom_minimum_size = Vector2(0, 100)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 101.0
+offset_top = -108.0
+offset_right = -100.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5rs03")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=663427464]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NamaNPC" type="Label" parent="Panel/VBoxContainer" unique_id=501562034]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8509804, 0.70980394, 1)
+text = "Bos"
+
+[node name="IsiDialog" type="RichTextLabel" parent="Panel/VBoxContainer" unique_id=757258286]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.9098039, 0.8509804, 0.70980394, 1)

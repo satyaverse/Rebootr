@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LogData" format=3 uid="uid://bmwb6axtacibm"]
+
+[ext_resource type="Script" uid="uid://1q2gfxd83yc8" path="res://script/log_data.gd" id="1_8kaij"]
+
+[resource]
+script = ExtResource("1_8kaij")
+judul = "Let's Planting"
+pengirim = "Bosco"
+tanggal = "Okt 20, 2030"
+isi = "How to plant? Easy! Just find a suitable spot, interact with it, plant your seed, and then water it.
+
+Take your time! Once it's ready, simply interact with the plant to harvest it."
+metadata/_custom_type_script = "uid://1q2gfxd83yc8"

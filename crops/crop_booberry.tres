@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://566u1g5yhjke"]
+
+[ext_resource type="Resource" uid="uid://hymi1l7rxynd" path="res://items/booberry.tres" id="1_ljx2r"]
+[ext_resource type="Script" uid="uid://cwj33nvjoq8s3" path="res://script/crop_data.gd" id="2_7p07x"]
+[ext_resource type="Shader" uid="uid://ch2meptsdeavl" path="res://shader/crop_fade.gdshader" id="3_1sbpa"]
+[ext_resource type="Texture2D" uid="uid://diqqnh21er7w0" path="res://aset/crops/seed.png" id="4_a0w5c"]
+[ext_resource type="Texture2D" uid="uid://gr1gm0qv2dhm" path="res://aset/crops/booberry/booberry0.png" id="5_rvikw"]
+[ext_resource type="Texture2D" uid="uid://efomdy68tun" path="res://aset/crops/booberry/booberry1.png" id="6_obja5"]
+[ext_resource type="Texture2D" uid="uid://c4snyfubrdsdt" path="res://aset/crops/booberry/booberry2.png" id="7_sxpwg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x7akb"]
+shader = ExtResource("3_1sbpa")
+shader_parameter/push_radius = 30.0
+shader_parameter/push_strength = 30.0
+shader_parameter/foot_offset = Vector2(0, 0)
+shader_parameter/sway_strength = 2.0
+shader_parameter/sway_speed = 2.0
+shader_parameter/sway_phase_scale = 0.02
+shader_parameter/fade_start = 0.30000001425
+shader_parameter/fade_end = 1.0
+shader_parameter/top_alpha = 0.6000000285
+
+[resource]
+script = ExtResource("2_7p07x")
+stage_textures = Array[Texture2D]([ExtResource("4_a0w5c"), ExtResource("5_rvikw"), ExtResource("6_obja5"), ExtResource("7_sxpwg")])
+harvest_item = ExtResource("1_ljx2r")
+harvest_amount = 5
+shader_material = SubResource("ShaderMaterial_x7akb")
+allowed_maps = Array[String](["uid://xf21y83nw8gh"])
+metadata/_custom_type_script = "uid://cwj33nvjoq8s3"

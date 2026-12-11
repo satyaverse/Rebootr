@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dbiib00wcn7vf"]
+
+[ext_resource type="Texture2D" uid="uid://cclhp7xjf6nuu" path="res://aset/caz.png" id="1_rfhi0"]
+[ext_resource type="Script" uid="uid://bgmo04f88tej" path="res://script/caz.gd" id="2_lyvs0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
+radius = 523.34503
+
+[node name="caz" type="Node2D" unique_id=2103271662]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=409838814]
+texture = ExtResource("1_rfhi0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=262364147]
+script = ExtResource("2_lyvs0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=494903612]
+shape = SubResource("CircleShape2D_2oftn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1810168036]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1487359387]
+position = Vector2(-173, -154)
+scale = Vector2(4.8472223, 3.9821432)
+polygon = PackedVector2Array(107.07163, 29.381163, 73.03152, 54.74439, -34.45272, 29.381163, -2.8882523, 7.2825108)

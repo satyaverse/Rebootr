@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bswht2qg1o063"]
+
+[ext_resource type="Script" uid="uid://bk2nsxknlts74" path="res://script/hud.gd" id="1_ur68m"]
+[ext_resource type="Texture2D" uid="uid://ckanef4wwr07m" path="res://aset/HUD/interact.png" id="2_8b5ll"]
+[ext_resource type="Texture2D" uid="uid://cfsit3aybp6wc" path="res://aset/HUD/inventory.png" id="2_sseno"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ddeq"]
+radius = 90.0
+
+[node name="HUD" type="CanvasLayer" unique_id=1345747912]
+script = ExtResource("1_ur68m")
+metadata/_edit_vertical_guides_ = [-230.0]
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=65181477]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -254.0
+offset_right = 309.0
+grow_vertical = 0
+joystick_mode = 2
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_up"
+action_down = &"move_down"
+visibility_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="inventory" type="TouchScreenButton" parent="." unique_id=318687618]
+modulate = Color(1, 1, 1, 0.627451)
+position = Vector2(586.00006, 46)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_sseno")
+shape = SubResource("CircleShape2D_6ddeq")
+action = "toggle_inventory"
+visibility_mode = 1
+
+[node name="interact" type="TouchScreenButton" parent="." unique_id=828968930]
+modulate = Color(1, 1, 1, 0.627451)
+position = Vector2(554, 259)
+texture_normal = ExtResource("2_8b5ll")
+shape = SubResource("CircleShape2D_6ddeq")
+action = "interact"
+visibility_mode = 1

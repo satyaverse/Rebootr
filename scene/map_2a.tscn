@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://bjrlosevnp6a7"]
+
+[ext_resource type="Script" uid="uid://bvrov0qdw76ni" path="res://script/map_1.gd" id="1_dmepd"]
+[ext_resource type="Texture2D" uid="uid://b1qtkmtuq6q2t" path="res://aset/map/map2/2aa.jpeg" id="2_8p432"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_sba1c"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="4_3c6bs"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="4_8p432"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="5_4tksi"]
+[ext_resource type="Shader" uid="uid://dt3mcblbj2mln" path="res://shader/crop_wave.gdshader" id="5_8p432"]
+[ext_resource type="Texture2D" uid="uid://bq1kyq4ntjpfu" path="res://aset/crops/Noodleaf/medusa.png" id="6_037sb"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_037sb"]
+[ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="8_66d0v"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="9_qilww"]
+[ext_resource type="Resource" uid="uid://d38ruaesebxsx" path="res://items/seed_tomato.tres" id="10_3c6bs"]
+[ext_resource type="Resource" uid="uid://b8nvti6og3iyn" path="res://items/seed_turnip.tres" id="11_4tksi"]
+[ext_resource type="Script" uid="uid://rbmw3tabx5gk" path="res://script/shop_unlock.gd" id="12_dx113"]
+[ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="13_6sx16"]
+[ext_resource type="Script" uid="uid://du5g0e7aeanjp" path="res://script/shop_data.gd" id="14_q1v41"]
+
+[sub_resource type="Resource" id="Resource_qilww"]
+script = ExtResource("4_3c6bs")
+teks = "The merchant doesn't like strangers."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_66d0v"]
+script = ExtResource("5_4tksi")
+baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_qilww")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_6sx16"]
+script = ExtResource("4_3c6bs")
+teks = ". . ."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_dx113"]
+script = ExtResource("4_3c6bs")
+teks = "i don't know you"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_q1v41"]
+script = ExtResource("5_4tksi")
+baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_6sx16"), SubResource("Resource_dx113")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_x6071"]
+script = ExtResource("14_q1v41")
+items = Array[ExtResource("9_qilww")]([ExtResource("10_3c6bs"), ExtResource("11_4tksi")])
+quest_buka_toko = ExtResource("13_6sx16")
+metadata/_custom_type_script = "uid://du5g0e7aeanjp"
+
+[sub_resource type="Resource" id="Resource_4tksi"]
+script = ExtResource("4_3c6bs")
+teks = "let's trade"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_3c6bs"]
+script = ExtResource("5_4tksi")
+baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_4tksi")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2oftn"]
+shader = ExtResource("5_8p432")
+shader_parameter/wave_px = 3.0
+shader_parameter/wave_freq = 8.0
+shader_parameter/wave_speed = 3.0
+shader_parameter/wave_phase_scale = 0.02
+shader_parameter/push_radius = 30.0
+shader_parameter/push_strength = 30.0
+shader_parameter/foot_offset = Vector2(0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52e6d"]
+size = Vector2(243.76126, 15.999999)
+
+[node name="Map2a" type="Node2D" unique_id=1600933790]
+script = ExtResource("1_dmepd")
+override_camera_limit = true
+map_rect = Rect2i(-500, -280, 1000, 560)
+map_title = "Data Center"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1573384842]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_8p432")
+
+[node name="world" type="Node2D" parent="." unique_id=537839747]
+
+[node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("8_66d0v")]
+position = Vector2(468.81827, 57.545406)
+scale = Vector2(0.1, 0.1)
+dialog = SubResource("Resource_66d0v")
+flip_h = true
+
+[node name="NPC3" parent="world" unique_id=1876401435 instance=ExtResource("8_66d0v")]
+position = Vector2(418.81827, -121.19538)
+scale = Vector2(0.1, 0.1)
+quest = ExtResource("13_6sx16")
+flip_h = true
+
+[node name="NPC2" parent="world" unique_id=636457396 instance=ExtResource("8_66d0v")]
+position = Vector2(-469.36346, 72.09086)
+scale = Vector2(0.1, 0.1)
+dialog = SubResource("Resource_q1v41")
+shop = SubResource("Resource_x6071")
+dialog_toko_terbuka = SubResource("Resource_3c6bs")
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_sba1c")]
+position = Vector2(167.99998, 16.278471)
+scale = Vector2(0.1, 0.1)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=608616788]
+visible = false
+material = SubResource("ShaderMaterial_2oftn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1073444824]
+use_parent_material = true
+position = Vector2(-265, 280)
+scale = Vector2(0.70605475, 0.6464844)
+texture = ExtResource("6_037sb")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D" unique_id=547308854]
+use_parent_material = true
+position = Vector2(-371, 237)
+scale = Vector2(0.7553711, 0.7666016)
+texture = ExtResource("6_037sb")
+flip_h = true
+
+[node name="Sprite2D6" type="Sprite2D" parent="Node2D" unique_id=2140658403]
+use_parent_material = true
+position = Vector2(-471.00003, 224.00002)
+scale = Vector2(0.7553711, 0.63476545)
+texture = ExtResource("6_037sb")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Node2D" unique_id=210658848]
+use_parent_material = true
+position = Vector2(355, 309)
+scale = Vector2(0.7553711, 0.63476545)
+texture = ExtResource("6_037sb")
+flip_h = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="Node2D" unique_id=849825262]
+use_parent_material = true
+position = Vector2(469, 273)
+scale = Vector2(0.8620605, 0.70800775)
+texture = ExtResource("6_037sb")
+
+[node name="portal" type="Area2D" parent="." unique_id=768037417]
+position = Vector2(94, 270)
+script = ExtResource("4_8p432")
+target_scene = "uid://byjnaf24lgc6w"
+target_spawn = "From_Map_2a"
+target_name = "Research center"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="portal" unique_id=432704538]
+position = Vector2(-28.38063, -1.7371826)
+shape = SubResource("RectangleShape2D_52e6d")
+
+[node name="From_Map_2" type="Marker2D" parent="." unique_id=1945628091]
+position = Vector2(60, 253)
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_037sb")]

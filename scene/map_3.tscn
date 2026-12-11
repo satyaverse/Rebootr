@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://xf21y83nw8gh"]
+
+[ext_resource type="Script" uid="uid://b0tqe2qj74ovl" path="res://script/map_3.gd" id="1_6lgsu"]
+[ext_resource type="Texture2D" uid="uid://dctsavyuvvd16" path="res://aset/map/map3/background.png" id="2_csvrm"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_314tu"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="5_314tu"]
+[ext_resource type="Script" uid="uid://by5o8xpkq57ow" path="res://script/farm_field.gd" id="5_npdcl"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="6_k0ccv"]
+[ext_resource type="PackedScene" uid="uid://bh2q8ixmwj1xd" path="res://scene/pickup_item.tscn" id="7_5uy20"]
+[ext_resource type="PackedScene" uid="uid://djg2o4siryvlk" path="res://scene/farm_plot.tscn" id="7_uoq4y"]
+[ext_resource type="Resource" uid="uid://cridiaucgs3qk" path="res://items/fern.tres" id="8_uoq4y"]
+[ext_resource type="PackedScene" uid="uid://daqgs0ry4ms2w" path="res://scene/itembox.tscn" id="9_gyrmo"]
+[ext_resource type="Script" uid="uid://cxvwylalaoqo8" path="res://script/loot_entry.gd" id="10_03lre"]
+[ext_resource type="Resource" uid="uid://d38ruaesebxsx" path="res://items/seed_tomato.tres" id="11_03lre"]
+[ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="12_d55re"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="13_03lre"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="14_e0wnb"]
+
+[sub_resource type="Resource" id="Resource_jd6jk"]
+script = ExtResource("10_03lre")
+item = ExtResource("12_d55re")
+amount = 30
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_37bvx"]
+script = ExtResource("10_03lre")
+item = ExtResource("11_03lre")
+amount = 4
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gyrmo"]
+size = Vector2(152.25, 20.999939)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aeoad"]
+radius = 35.03307
+
+[sub_resource type="Resource" id="Resource_xqydw"]
+script = ExtResource("13_03lre")
+teks = "I dont have the key"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_d7j1y"]
+script = ExtResource("14_e0wnb")
+baris = Array[ExtResource("13_03lre")]([SubResource("Resource_xqydw")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[node name="map_3" type="Node2D" unique_id=530974543]
+script = ExtResource("1_6lgsu")
+override_camera_limit = true
+map_rect = Rect2i(-575, -425, 1150, 850)
+map_title = "Research Field"
+
+[node name="background" type="Sprite2D" parent="." unique_id=796827667]
+modulate = Color(0.8862616, 0.88626146, 0.8862615, 1)
+z_index = -2
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_csvrm")
+
+[node name="PickupItem" parent="." unique_id=428338828 instance=ExtResource("7_5uy20")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(-517, -69.96835)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Fern"
+item = ExtResource("8_uoq4y")
+respawn_minutes = 0.1
+world_size = 80.0
+
+[node name="world" type="Node2D" parent="." unique_id=1056944288]
+y_sort_enabled = true
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_314tu")]
+position = Vector2(138.99998, -222.79112)
+scale = Vector2(0.1, 0.1)
+
+[node name="FarmField" type="Node2D" parent="world" unique_id=1604029846]
+y_sort_enabled = true
+position = Vector2(35, -165)
+script = ExtResource("5_npdcl")
+plot_scene = ExtResource("7_uoq4y")
+columns = 15
+rows = 15
+
+[node name="itembox" parent="world" unique_id=1274618115 instance=ExtResource("9_gyrmo")]
+position = Vector2(-26, -261)
+crate_id = null
+slot_count = 15
+crate_title = "Stacked Crate"
+initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_jd6jk")])
+
+[node name="itembox2" parent="world" unique_id=451330952 instance=ExtResource("9_gyrmo")]
+position = Vector2(-370, -123)
+crate_id = null
+slot_count = 10
+crate_title = "Barrel"
+
+[node name="itembox3" parent="world" unique_id=1100022231 instance=ExtResource("9_gyrmo")]
+position = Vector2(-487, -147)
+crate_id = null
+slot_count = null
+crate_title = "Crates"
+initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_37bvx")])
+
+[node name="From_Map_2" type="Marker2D" parent="." unique_id=1052865517]
+position = Vector2(67.73462, -346.95267)
+
+[node name="From_Map_6" type="Marker2D" parent="." unique_id=914574882]
+position = Vector2(444.52008, 289.14108)
+
+[node name="From_Map_0" type="Marker2D" parent="." unique_id=1613229010]
+position = Vector2(-165.33173, -153.26636)
+
+[node name="From_Map_3a" type="Marker2D" parent="." unique_id=885285494]
+position = Vector2(-294.8017, 221.3144)
+
+[node name="Portal" type="Area2D" parent="." unique_id=1566366621]
+position = Vector2(46.561203, -351.73376)
+script = ExtResource("5_314tu")
+target_scene = "uid://byjnaf24lgc6w"
+target_spawn = "From_Map_3"
+target_name = "Lab Entrance"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=316865507]
+position = Vector2(19.477661, -6.838043)
+shape = SubResource("RectangleShape2D_gyrmo")
+
+[node name="Portal2" type="Area2D" parent="." unique_id=724836032]
+position = Vector2(487.85385, 283.4057)
+script = ExtResource("5_314tu")
+target_scene = "uid://r6c87rfsgqao"
+target_spawn = "From_Map_3"
+target_name = "Workshop"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal2" unique_id=1345645981]
+position = Vector2(0.51000977, 1.3867188)
+shape = SubResource("CircleShape2D_aeoad")
+
+[node name="Portal3" type="Area2D" parent="." unique_id=571121515]
+position = Vector2(-185.90173, -158.10635)
+script = ExtResource("5_314tu")
+target_scene = "uid://baet1s28p2elt"
+target_spawn = "From_Map_3"
+target_name = "Warehouse"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal3" unique_id=873991049]
+position = Vector2(0.51000977, 1.3867188)
+shape = SubResource("CircleShape2D_aeoad")
+
+[node name="Portal5" type="Area2D" parent="." unique_id=319086460]
+position = Vector2(406, -124)
+script = ExtResource("5_314tu")
+target_scene = "uid://baet1s28p2elt"
+target_spawn = "From_Map_3"
+target_name = "GreenHouse"
+flag_syarat = "quest"
+dialog_terkunci = SubResource("Resource_d7j1y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal5" unique_id=451898219]
+position = Vector2(0.51000977, 1.3867188)
+shape = SubResource("CircleShape2D_aeoad")
+
+[node name="Portal4" type="Area2D" parent="." unique_id=1808565192]
+position = Vector2(-335.9417, 244.3044)
+script = ExtResource("5_314tu")
+target_scene = "uid://bunsl2fb3sg36"
+target_spawn = "From_Map_3"
+target_name = "Lab"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal4" unique_id=717923227]
+position = Vector2(0.51000977, 1.3867188)
+shape = SubResource("CircleShape2D_aeoad")
+
+[node name="Border" type="StaticBody2D" parent="." unique_id=1092668374]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Border" unique_id=1419365891]
+position = Vector2(-52, -431)
+polygon = PackedVector2Array(-536, -9, 354, 1, 624, 340, 577, 352, 534, 347, 494, 333, 495, 316, 440, 296, 415, 304, 376, 290, 351, 255, 359, 194, 346, 173, 321, 157, 286, 169, 245, 128, 189, 60, -10, 55, -10, 90, 18, 103, 51, 150, 56, 176, 25, 201, -318, 337, -486, 273, -517, 397, -516, 520, -371, 538, -257, 607, -377, 633, -226, 721, -146, 701, -98, 757, 6, 809, 29, 853, 346, 858, 433, 808, 473, 815, 619, 698, 545, 666, 507, 628, 613, 484, 620, 339, 629, 867, -530, 876)
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("6_k0ccv")]

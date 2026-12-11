@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cpahmhf6pblkw"]
+
+[ext_resource type="Script" uid="uid://bervrub7qt6kl" path="res://script/map_4.gd" id="1_qq5k5"]
+[ext_resource type="Texture2D" uid="uid://bsghh1c3anuj4" path="res://aset/map/map7/Soft Pastel Green Grass Texture.png" id="2_4cw27"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_4ggsg"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="5_ta1wl"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_q2nf0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52e6d"]
+size = Vector2(19.211609, 207.04901)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4cw27"]
+size = Vector2(873, 22)
+
+[node name="map7" type="Node2D" unique_id=1665269517]
+script = ExtResource("1_qq5k5")
+override_camera_limit = true
+map_rect = Rect2i(-680, -380, 1360, 760)
+map_title = "Grass Field"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=202425296]
+modulate = Color(1, 1, 0.78431374, 1)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("2_4cw27")
+
+[node name="world" type="Node2D" parent="." unique_id=530514687]
+y_sort_enabled = true
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_4ggsg")]
+position = Vector2(284.2523, 38.847256)
+scale = Vector2(0.1, 0.1)
+
+[node name="border" type="StaticBody2D" parent="." unique_id=1897921646]
+position = Vector2(-436.5771, -73.478485)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border" unique_id=1986861713]
+position = Vector2(-210.42291, -226.52151)
+polygon = PackedVector2Array(1335, -83, -43, -86, -39, 681, -28, -72, 1327, -72, 1327, 676, -47, 686, 1334, 682)
+
+[node name="Portal" type="Area2D" parent="." unique_id=2073155873]
+position = Vector2(-656.88885, 219.98169)
+script = ExtResource("5_ta1wl")
+target_scene = "uid://byjnaf24lgc6w"
+target_spawn = "From_Map_7"
+target_name = "Lab"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=2092502026]
+position = Vector2(-7.3204956, 0.49380493)
+shape = SubResource("RectangleShape2D_52e6d")
+
+[node name="Portal3" type="Area2D" parent="." unique_id=2028412944]
+position = Vector2(34.16638, 354.67896)
+script = ExtResource("5_ta1wl")
+target_scene = "uid://byjnaf24lgc6w"
+target_spawn = "From_Map_7"
+target_name = "Lab"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal3" unique_id=460937613]
+position = Vector2(11.369507, -3.071228)
+shape = SubResource("RectangleShape2D_4cw27")
+
+[node name="From_Map_2" type="Marker2D" parent="." unique_id=898749577]
+position = Vector2(-637.8901, 264.58002)
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_q2nf0")]

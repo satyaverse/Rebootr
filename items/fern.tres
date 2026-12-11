@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cridiaucgs3qk"]
+
+[ext_resource type="Texture2D" uid="uid://dsymk0mec7jke" path="res://items/bush2.png" id="1_b2kxk"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="2_y8ops"]
+
+[resource]
+script = ExtResource("2_y8ops")
+id = &"fern"
+display_name = "fern"
+icon = ExtResource("1_b2kxk")
+description = "just small fern, worth nothing"
+max_stack = 5
+item_type = &"consumable"
+sell_price = 1
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

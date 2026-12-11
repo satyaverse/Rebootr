@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogData" format=3 uid="uid://b8xy17m0da5wq"]
+
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="1_81x4b"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="2_nxo20"]
+
+[sub_resource type="Resource" id="Resource_j01oc"]
+script = ExtResource("1_81x4b")
+nama = "Ono"
+teks = "Human? I think they've been gone for a long time."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_81x4b"]
+script = ExtResource("1_81x4b")
+nama = "{nama}"
+teks = "And I think you've been extinct for a very, very long time."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[resource]
+script = ExtResource("2_nxo20")
+baris = Array[ExtResource("1_81x4b")]([SubResource("Resource_j01oc"), SubResource("Resource_81x4b")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"

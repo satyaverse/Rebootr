@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://daqgs0ry4ms2w"]
+
+[ext_resource type="Script" uid="uid://c6s1thco7mw8s" path="res://script/itembox.gd" id="1_mjifw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
+radius = 53.037724
+
+[node name="itembox" type="Area2D" unique_id=1274618115]
+monitorable = false
+script = ExtResource("1_mjifw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=8303426]
+shape = SubResource("CircleShape2D_2oftn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1206207267]

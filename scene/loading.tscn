@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://drt5ad708ja7l"]
+
+[ext_resource type="Script" uid="uid://dta5g8x01txrm" path="res://script/loading.gd" id="1_qb5h4"]
+[ext_resource type="Shader" uid="uid://4teke4crcsrk" path="res://shader/hologram.gdshader" id="2_eavwo"]
+[ext_resource type="Texture2D" uid="uid://c4snyfubrdsdt" path="res://aset/crops/booberry/booberry2.png" id="3_eavwo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_31oi0"]
+shader = ExtResource("2_eavwo")
+shader_parameter/hologram_color = Color(0, 0.85, 1, 1)
+shader_parameter/scanline_speed = 3.0
+shader_parameter/scanline_density = 150.0
+shader_parameter/flicker_speed = 12.0
+shader_parameter/flicker_intensity = 0.12
+shader_parameter/distortion = 0.008
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_31oi0"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eavwo"]
+bg_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="LoadingScene" type="Control" unique_id=1478256033]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qb5h4")
+
+[node name="background" type="ColorRect" parent="." unique_id=731122247]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=536561683]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1512038443]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=1089883918]
+material = SubResource("ShaderMaterial_31oi0")
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("3_eavwo")
+expand_mode = 4
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=668662417]
+layout_mode = 2
+text = "Loading"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/VBoxContainer" unique_id=364413086]
+custom_minimum_size = Vector2(150, 5)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_31oi0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eavwo")
+show_percentage = false

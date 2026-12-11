@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LogData" format=3 uid="uid://ywpvgsvx3oa6"]
+
+[ext_resource type="Script" uid="uid://1q2gfxd83yc8" path="res://script/log_data.gd" id="1_61afk"]
+
+[resource]
+script = ExtResource("1_61afk")
+judul = "Log 3 : Super Crops"
+pengirim = "Doc"
+tanggal = "Nov 30, 2030"
+isi = "Over the past few years, we've been developing something called Super Crops. They can now recharge our bots!
+
+The energy they provide is still quite limited, though. We need more research!"
+metadata/_custom_type_script = "uid://1q2gfxd83yc8"

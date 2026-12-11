@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://b1dhto4rlkioe"]
+
+[ext_resource type="Resource" uid="uid://c522bcdhy8h6h" path="res://items/jellybud.tres" id="1_0p1ab"]
+[ext_resource type="Script" uid="uid://cwj33nvjoq8s3" path="res://script/crop_data.gd" id="2_trktf"]
+[ext_resource type="Texture2D" uid="uid://diqqnh21er7w0" path="res://aset/crops/seed.png" id="3_nfspa"]
+[ext_resource type="Shader" uid="uid://ch2meptsdeavl" path="res://shader/crop_fade.gdshader" id="3_trktf"]
+[ext_resource type="Texture2D" uid="uid://cv0f3v5ufspk0" path="res://aset/crops/Jellybud/jellybud0.png" id="5_2gjvx"]
+[ext_resource type="Texture2D" uid="uid://boc5iw8838jdx" path="res://aset/crops/Jellybud/jellybud1.png" id="6_5qchk"]
+[ext_resource type="Texture2D" uid="uid://b6u67adfkn26y" path="res://aset/crops/Jellybud/jellybud2.png" id="7_7ekel"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rgao8"]
+resource_local_to_scene = true
+shader = ExtResource("3_trktf")
+shader_parameter/push_radius = 30.0
+shader_parameter/push_strength = 60.0
+shader_parameter/foot_offset = Vector2(0, 0)
+shader_parameter/sway_strength = 2.0
+shader_parameter/sway_speed = 2.0
+shader_parameter/sway_phase_scale = 0.02
+shader_parameter/fade_start = 0.10000000475
+shader_parameter/fade_end = 1.0
+shader_parameter/top_alpha = 0.6000000285
+
+[resource]
+script = ExtResource("2_trktf")
+stage_textures = Array[Texture2D]([ExtResource("3_nfspa"), ExtResource("5_2gjvx"), ExtResource("6_5qchk"), ExtResource("7_7ekel")])
+harvest_item = ExtResource("1_0p1ab")
+harvest_amount = 2
+shader_material = SubResource("ShaderMaterial_rgao8")
+metadata/_custom_type_script = "uid://cwj33nvjoq8s3"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://0hbjxb7s4lsc"]
+
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_b6cp4"]
+[ext_resource type="Texture2D" uid="uid://wbpwn7lll3q5" path="res://aset/crops/tomato/tomato.png" id="1_oqbll"]
+
+[resource]
+script = ExtResource("1_b6cp4")
+id = &"tomato"
+display_name = "Tomato"
+icon = ExtResource("1_oqbll")
+max_stack = 30
+item_type = &"crop"
+sell_price = 3
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

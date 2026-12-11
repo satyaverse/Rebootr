@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c2xf30w0w3d2v"]
+
+[ext_resource type="Texture2D" uid="uid://bx4munvqdyx1a" path="res://aset/crops/Honeydrop/honeydrop.png" id="1_mnqbk"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_tvt37"]
+
+[resource]
+script = ExtResource("1_tvt37")
+id = &"honeydrop"
+display_name = "Honeydrop"
+icon = ExtResource("1_mnqbk")
+max_stack = 10
+item_type = &"crop"
+sell_price = 20
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

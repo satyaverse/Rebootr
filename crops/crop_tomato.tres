@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://t8rjphwhnlpr"]
+
+[ext_resource type="Script" uid="uid://cwj33nvjoq8s3" path="res://script/crop_data.gd" id="1_4cnbt"]
+[ext_resource type="Resource" uid="uid://0hbjxb7s4lsc" path="res://items/tomato.tres" id="1_rimjs"]
+[ext_resource type="Texture2D" uid="uid://diqqnh21er7w0" path="res://aset/crops/seed.png" id="4_povfc"]
+[ext_resource type="Texture2D" uid="uid://cd8ypd7saxndc" path="res://aset/crops/tomato/tomato0.png" id="5_a4kjv"]
+[ext_resource type="Texture2D" uid="uid://ctvsrr7m7wavv" path="res://aset/crops/tomato/tomato1.png" id="6_d5ca8"]
+[ext_resource type="Texture2D" uid="uid://dnsu38owr1x2e" path="res://aset/crops/tomato/tomato2.png" id="7_fegv8"]
+
+[resource]
+script = ExtResource("1_4cnbt")
+stage_textures = Array[Texture2D]([ExtResource("4_povfc"), ExtResource("5_a4kjv"), ExtResource("6_d5ca8"), ExtResource("7_fegv8")])
+harvest_item = ExtResource("1_rimjs")
+harvest_amount = 5
+allowed_maps = Array[String](["uid://xf21y83nw8gh"])
+metadata/_custom_type_script = "uid://cwj33nvjoq8s3"

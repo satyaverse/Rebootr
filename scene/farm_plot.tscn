@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://djg2o4siryvlk"]
+
+[ext_resource type="Script" uid="uid://rtsb8f6c3hv4" path="res://script/farm_plot.gd" id="1_ga8pj"]
+[ext_resource type="Texture2D" uid="uid://ckbnhr4b8jh4b" path="res://aset/crops/field.png" id="2_ifjdf"]
+[ext_resource type="Shader" uid="uid://d2w4ai5htorkf" path="res://shader/crops.gdshader" id="3_ifjdf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_as327"]
+shader = ExtResource("3_ifjdf")
+shader_parameter/push_radius = 30.0
+shader_parameter/push_strength = 30.0
+shader_parameter/foot_offset = Vector2(0, 0)
+shader_parameter/sway_strength = 3.0
+shader_parameter/sway_speed = 2.0
+shader_parameter/sway_phase_scale = 0.02
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2oftn"]
+size = Vector2(16, 16)
+
+[node name="FarmPlot" type="Area2D" unique_id=810353148]
+scale = Vector2(0.25, 0.25)
+monitorable = false
+script = ExtResource("1_ga8pj")
+popup_size = 48.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1117634846]
+z_index = -2
+texture = ExtResource("2_ifjdf")
+
+[node name="CropSprite" type="Sprite2D" parent="." unique_id=1329716310]
+material = SubResource("ShaderMaterial_as327")
+position = Vector2(0, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1798010498]
+shape = SubResource("RectangleShape2D_2oftn")

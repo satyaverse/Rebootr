@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bij6f8m4y32iv"]
+
+[ext_resource type="Script" uid="uid://dus4r6ukggiiv" path="res://script/drone.gd" id="1_8wg5q"]
+[ext_resource type="Texture2D" uid="uid://nee3c02oq5gq" path="res://aset/bot/drone_front.png" id="2_jxxn5"]
+[ext_resource type="Texture2D" uid="uid://bgqnxlkfmr8aq" path="res://aset/bot/drone_rear.png" id="3_il87p"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2oftn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jxxn5")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_il87p")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
+
+[node name="Drone" type="Node2D" unique_id=2056643071]
+script = ExtResource("1_8wg5q")
+follow_offset = Vector2(30, -60)
+drone_size = 0.05
+work_offset = Vector2(-10, -30)
+drop_amount = 6
+drop_lifetime = 0.3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1220257640]
+sprite_frames = SubResource("SpriteFrames_2oftn")
+animation = &"down"

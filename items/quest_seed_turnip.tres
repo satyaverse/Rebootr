@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://riseu3wons1y"]
+
+[ext_resource type="Resource" uid="uid://vifex57jxtkp" path="res://crops/quest_crop_turnip.tres" id="1_hmqnj"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="2_p1n5o"]
+[ext_resource type="Texture2D" uid="uid://diqqnh21er7w0" path="res://aset/crops/seed.png" id="2_wkpci"]
+
+[resource]
+script = ExtResource("2_p1n5o")
+id = &"quest_seed_turnip"
+display_name = "Turnip Seed"
+icon = ExtResource("2_wkpci")
+description = "i meet hungry aliens, he wants me to grow some turnip for him."
+max_stack = 99
+item_type = &"seed"
+is_quest = true
+buy_price = 10
+crop = ExtResource("1_hmqnj")
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

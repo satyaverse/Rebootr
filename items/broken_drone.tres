@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bd4j73e10hchg"]
+
+[ext_resource type="Texture2D" uid="uid://nee3c02oq5gq" path="res://aset/bot/drone_front.png" id="1_0pjsn"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_taphl"]
+
+[resource]
+script = ExtResource("1_taphl")
+id = &"broken_drone"
+display_name = "Broken Drone"
+icon = ExtResource("1_0pjsn")
+description = "it's Broken ! i'll fine someone to fix it !"
+is_quest = true
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c522bcdhy8h6h"]
+
+[ext_resource type="Texture2D" uid="uid://dwc2geb4rd03y" path="res://aset/crops/Jellybud/jellybud.png" id="1_c0bm8"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_h2j48"]
+
+[resource]
+script = ExtResource("1_h2j48")
+id = &"Jellybud"
+display_name = "Jellybud"
+icon = ExtResource("1_c0bm8")
+max_stack = 10
+item_type = &"crop"
+sell_price = 20
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

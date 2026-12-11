@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dejjnj6wtu3c1"]
+
+[ext_resource type="Script" uid="uid://cojibpfhjvsiq" path="res://script/map_test_1.gd" id="1_tx8u5"]
+[ext_resource type="Texture2D" uid="uid://chqj8vi5yrmvn" path="res://aset/map/padang.jpeg" id="1_xhjre"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="2_5o33h"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="3_c63d0"]
+[ext_resource type="PackedScene" uid="uid://b34ggylaq0ox2" path="res://scene/checkpoint.tscn" id="4_l2io5"]
+[ext_resource type="PackedScene" uid="uid://dsnwjmpo0e16m" path="res://scene/charging.tscn" id="5_m8lwn"]
+[ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="7_tx8u5"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="8_rteeg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2oftn"]
+size = Vector2(28, 785)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c63d0"]
+size = Vector2(1398, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5o33h"]
+size = Vector2(1398, 13)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
+radius = 22.203604
+
+[node name="testmap" type="Node2D" unique_id=71090624]
+script = ExtResource("1_tx8u5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=932431182]
+position = Vector2(1.5000482, 8.000036)
+scale = Vector2(1.0196221, 1.0286459)
+texture = ExtResource("1_xhjre")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=244428550]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=895214697]
+position = Vector2(-706, 8.5)
+shape = SubResource("RectangleShape2D_2oftn")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1901306854]
+position = Vector2(709, 3)
+shape = SubResource("RectangleShape2D_2oftn")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=724703811]
+position = Vector2(3, 394)
+shape = SubResource("RectangleShape2D_c63d0")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=949630323]
+position = Vector2(-6, -386)
+shape = SubResource("RectangleShape2D_5o33h")
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("3_c63d0")]
+
+[node name="checkpoint" parent="." unique_id=1037626282 instance=ExtResource("4_l2io5")]
+position = Vector2(473, -278)
+
+[node name="checkpoint2" parent="." unique_id=1812660734 instance=ExtResource("4_l2io5")]
+position = Vector2(630, 324)
+
+[node name="checkpoint3" parent="." unique_id=756079286 instance=ExtResource("4_l2io5")]
+position = Vector2(-623, 301)
+
+[node name="world" type="Node2D" parent="." unique_id=1811280390]
+y_sort_enabled = true
+
+[node name="charging" parent="world" unique_id=345330850 instance=ExtResource("5_m8lwn")]
+position = Vector2(-357, -262.99997)
+scale = Vector2(0.3, 0.3)
+
+[node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("7_tx8u5")]
+position = Vector2(582.99994, -154)
+scale = Vector2(0.10000001, 0.10000001)
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("2_5o33h")]
+scale = Vector2(0.1, 0.1)
+
+[node name="Portal" type="Area2D" parent="." unique_id=1732072220]
+position = Vector2(-653, -289)
+script = ExtResource("8_rteeg")
+target_scene = "uid://2sj1gggvkkdc"
+target_spawn = "From_testmap"
+target_name = "Warehouse"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=927743760]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_2oftn")
+
+[node name="From_Map_0" type="Marker2D" parent="." unique_id=975934554]
+position = Vector2(-649, -229)

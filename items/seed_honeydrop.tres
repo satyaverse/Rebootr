@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dbsyt3lwffm45"]
+
+[ext_resource type="Resource" uid="uid://ceonvbl53341y" path="res://crops/crop_honeydrop.tres" id="1_h42e3"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_hpjrc"]
+
+[resource]
+script = ExtResource("1_hpjrc")
+id = &"seed_honeydrop"
+display_name = "honeydrop seed"
+max_stack = 99
+item_type = &"seed"
+buy_price = 10
+crop = ExtResource("1_h42e3")
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

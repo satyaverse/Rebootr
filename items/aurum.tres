@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dd46qj5frrv4q"]
+
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_1upqs"]
+[ext_resource type="Texture2D" uid="uid://cqglyl5cstqb0" path="res://aset/aurum.png" id="1_osrrw"]
+
+[resource]
+script = ExtResource("1_1upqs")
+id = &"aurum"
+display_name = "Aurum"
+icon = ExtResource("1_osrrw")
+max_stack = 999999
+can_use = false
+can_drop = false
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

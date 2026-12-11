@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LogData" format=3 uid="uid://dsr7lo8abmapy"]
+
+[ext_resource type="Script" uid="uid://1q2gfxd83yc8" path="res://script/log_data.gd" id="1_mrdyy"]
+
+[resource]
+script = ExtResource("1_mrdyy")
+judul = "Log 5 : Busted drone"
+pengirim = "Bosco"
+tanggal = "20 Jun, 2031"
+isi = "Damn, I broke my farming drone! I'm too lazy to fix it, so I'll just get a new one. "
+metadata/_custom_type_script = "uid://1q2gfxd83yc8"
