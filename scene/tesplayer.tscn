@@ -263,9 +263,15 @@ radius = 85.28775
 
 [node name="player" type="CharacterBody2D" unique_id=178593524 groups=["player"]]
 script = ExtResource("1_vc7wg")
+speed = null
+acceleration = null
+friction = null
+low_health_speed_multiplier = null
 spawn_y_offset = 20.0
 glow_size = 1.5
 glow_offset = Vector2(0, -120)
+glow_time = null
+glow_peak = null
 front_offset = Vector2(80, 60)
 
 [node name="Bubble" type="AnimatedSprite2D" parent="." unique_id=1819346040]

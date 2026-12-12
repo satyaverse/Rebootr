@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://dyll6lin7qudw"]
+
+[ext_resource type="Script" uid="uid://dm5j8igtilxgq" path="res://script/quest_data.gd" id="1_i37hl"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="1_p4ebl"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="2_xymbn"]
+[ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="3_a7rjw"]
+[ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="4_5ufwp"]
+
+[sub_resource type="Resource" id="Resource_tcl8o"]
+script = ExtResource("1_p4ebl")
+nama = "Kipli"
+teks = "Do you have fuel ?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_l3osf"]
+script = ExtResource("1_p4ebl")
+nama = "{nama}"
+teks = "I'll get you some"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_kn325"]
+script = ExtResource("2_xymbn")
+baris = Array[ExtResource("1_p4ebl")]([SubResource("Resource_tcl8o"), SubResource("Resource_l3osf")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_t5r8t"]
+script = ExtResource("1_p4ebl")
+nama = "Kipli"
+teks = "Thank you! Now we can get the delivery out on time."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_nw8tm"]
+script = ExtResource("1_p4ebl")
+nama = "Kipli"
+teks = "A little something for your help."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_cm4nt"]
+script = ExtResource("2_xymbn")
+baris = Array[ExtResource("1_p4ebl")]([SubResource("Resource_t5r8t"), SubResource("Resource_nw8tm")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_7ttyy"]
+script = ExtResource("1_p4ebl")
+nama = "Kipli"
+teks = "Looking for something unusual? I've got just the thing!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_rn6mc"]
+script = ExtResource("2_xymbn")
+baris = Array[ExtResource("1_p4ebl")]([SubResource("Resource_7ttyy")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_xymbn"]
+script = ExtResource("1_p4ebl")
+nama = "{nama}"
+teks = "What's the problem?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_a7rjw"]
+script = ExtResource("1_p4ebl")
+nama = "Kipli"
+teks = "Our ship is almost out of fuel. The delivery might be delayed for quite a while!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_5ufwp"]
+script = ExtResource("1_p4ebl")
+nama = "Kipli"
+teks = "Do you have any fuel? Irradiated plants can work as fuel too!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_otepe"]
+script = ExtResource("1_p4ebl")
+nama = "{nama}"
+teks = "how much do you need ?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_ree71"]
+script = ExtResource("1_p4ebl")
+nama = "Kipli"
+teks = "20 should be enough"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_p4ebl"]
+script = ExtResource("2_xymbn")
+baris = Array[ExtResource("1_p4ebl")]([SubResource("Resource_xymbn"), SubResource("Resource_a7rjw"), SubResource("Resource_5ufwp"), SubResource("Resource_otepe"), SubResource("Resource_ree71")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[resource]
+script = ExtResource("1_i37hl")
+id = &"turnip_power"
+jumlah_diberi = 0
+item_diminta = ExtResource("3_a7rjw")
+jumlah_diminta = 20
+item_reward = ExtResource("4_5ufwp")
+jumlah_reward = 200
+dialog_tawaran = SubResource("Resource_p4ebl")
+dialog_berjalan = SubResource("Resource_kn325")
+dialog_selesai = SubResource("Resource_cm4nt")
+dialog_sesudah = SubResource("Resource_rn6mc")
+metadata/_custom_type_script = "uid://dm5j8igtilxgq"

@@ -101,7 +101,11 @@ func mulai_dialog() -> bool:
 		player.release_bubble(self)
 
 	if quest != null:
+		var sudah_selesai := GameState.quest_selesai(quest.id)   # kondisi sebelum interaksi ini
 		await _mulai_quest()
+		# Toko hanya terbuka kalau quest sudah selesai dari percakapan sebelumnya
+		if shop != null and sudah_selesai and _toko_terbuka():
+			await _buka_toko()
 	else:
 		var d := _dialog_aktif()
 		if d == null:
@@ -111,12 +115,7 @@ func mulai_dialog() -> bool:
 			return false
 
 		if shop != null and _toko_terbuka():
-			await get_tree().process_frame
-			ShopUi.open(shop)
-			await ShopUi.closed
-			if dialog_setelah_shop != null:
-				await get_tree().process_frame
-				await _putar_dialog(dialog_setelah_shop)
+			await _buka_toko()
 
 	await get_tree().process_frame
 	if player_dekat and player != null:
@@ -168,6 +167,52 @@ func _toko_terbuka() -> bool:
 	if shop.quest_buka_toko == null:
 		return true
 	return GameState.quest_selesai(shop.quest_buka_toko.id)
+
+# True kalau semua syarat jual tier ini sudah tercapai untuk toko ini.
+func _tier_ok(t: ShopTier) -> bool:
+	if t.syarat_jual.is_empty():
+		return false   # tier tanpa syarat dianggap belum selesai dibuat
+	for r in t.syarat_jual:
+		if r == null or r.item == null:
+			continue
+		if GameState.get_jual(shop.id, r.item.id) < r.jumlah:
+			return false
+	return true
+
+# Tahap toko: 0 = baru terbuka, 1 = tier elemen 0 terbuka, 2 = tier elemen 1 juga, dst.
+func _tahap_toko() -> int:
+	if shop == null or shop.id == "":
+		return 0
+	var n := 0
+	for t in shop.tiers:
+		if t == null or not _tier_ok(t):
+			break
+		n += 1
+	return n
+
+
+# Dialog buka toko (sekali per tier), toko, lalu dialog tutup sesuai tahap.
+func _buka_toko() -> void:
+	var tahap := _tahap_toko()   # dihitung sebelum belanja
+
+	# Dialog buka: hanya sekali, saat tier itu pertama kali terlihat
+	if tahap > 0:
+		var kunci := shop.id + "|tier" + str(tahap)
+		if not GameState.has_flag(kunci):
+			GameState.set_flag(kunci)
+			await _putar_dialog(shop.tiers[tahap - 1].dialog_buka)
+
+	await get_tree().process_frame
+	ShopUi.open(shop)
+	await ShopUi.closed
+
+	# Dialog tutup: milik tahap saat toko dibuka
+	var d: DialogData = shop.dialog_tutup if tahap == 0 else shop.tiers[tahap - 1].dialog_tutup
+	if d == null:
+		d = dialog_setelah_shop   # cadangan untuk merchant lama
+	if d != null:
+		await get_tree().process_frame
+		await _putar_dialog(d)
 
 # ---------------- QUEST ----------------
 

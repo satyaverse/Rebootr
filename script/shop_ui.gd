@@ -18,6 +18,7 @@ enum Mode { BROWSE, QUANTITY }
 enum Trade { BUY, SELL }
 
 var player_inv: Inventory
+var _shop: ShopData
 var _shop_items: Array = []       # ItemData dagangan (tanpa yang kosong)
 var shop_slots: Array = []
 var player_slots: Array = []
@@ -254,13 +255,25 @@ func _rebuild_grid(grid: GridContainer, nodes: Array, count: int, pane: Pane) ->
 		nodes.append(slot)
 		slot.tapped.connect(_on_slot_tapped.bind(pane, i))
 
-
+# True kalau semua syarat jual di tahap ini sudah tercapai untuk toko ini.
+func _tier_terpenuhi(shop: ShopData, t: ShopTier) -> bool:
+	if shop.id == "":
+		return false
+	for r in t.syarat_jual:
+		if r == null or r.item == null:
+			continue
+		if GameState.get_jual(shop.id, r.item.id) < r.jumlah:
+			return false
+	return true
+	
+	
 # ---------------- BUKA / TUTUP ----------------
 
 func open(shop: ShopData) -> void:
 	if visible or shop == null:
 		return
 	player_inv = InventoryUi.inventory
+	_shop = shop
 
 	_shop_items.clear()
 	for it in shop.items:
@@ -273,7 +286,13 @@ func open(shop: ShopData) -> void:
 		if u.quest == null or GameState.quest_selesai(u.quest.id):
 			if not _shop_items.has(u.item):
 				_shop_items.append(u.item)
-
+		# Tahap berdasarkan jumlah penjualan: item terbuka kalau semua syarat jual terpenuhi
+	for t in shop.tiers:
+		if t == null or not _tier_terpenuhi(shop, t):
+			continue
+		for it in t.item_dibuka:
+			if it != null and not _shop_items.has(it):
+				_shop_items.append(it)
 	_shop_title.text = shop.shop_name
 	_player_title.text = "Inventory"
 	_rebuild_grid(_shop_grid, shop_slots, _shop_items.size(), Pane.SHOP)
@@ -606,6 +625,8 @@ func _do_trade(trade: Trade, item: ItemData, amount: int) -> void:
 		r = ShopLogic.buy(item, amount)
 	else:
 		r = ShopLogic.sell(item, amount)
+		if r.get("ok", false) and _shop != null:
+			GameState.tambah_jual(_shop.id, item.id, amount)
 	_flash(str(r.get("msg", "")))
 	_refresh()
 

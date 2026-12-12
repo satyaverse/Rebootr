@@ -15,6 +15,8 @@ enum QuestStatus { BELUM, BERJALAN, SELESAI }
 var quest_status: Dictionary = {}   # id quest (String) -> QuestStatus
 var flags: Dictionary = {}   # id flag (String) -> true
 
+var jual_count: Dictionary = {}   # "id_toko|id_item" (String) -> jumlah terjual (int)
+
 var play_time: float = 0.0
 
 func _process(delta: float) -> void:
@@ -45,3 +47,13 @@ func set_flag(id: String) -> void:
 
 func has_flag(id: String) -> bool:
 	return flags.get(id, false)
+	
+func tambah_jual(id_toko: String, id_item: StringName, jumlah: int) -> void:
+	if id_toko == "" or jumlah <= 0:
+		return
+	var k := id_toko + "|" + str(id_item)
+	jual_count[k] = int(jual_count.get(k, 0)) + jumlah
+
+
+func get_jual(id_toko: String, id_item: StringName) -> int:
+	return int(jual_count.get(id_toko + "|" + str(id_item), 0))

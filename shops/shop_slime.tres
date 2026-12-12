@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="ShopData" format=3 uid="uid://bubyj5o7n2ava"]
+
+[ext_resource type="Script" uid="uid://du5g0e7aeanjp" path="res://script/shop_data.gd" id="1_0nmyg"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="1_a8jtj"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_d7h1t"]
+[ext_resource type="Resource" uid="uid://b8nvti6og3iyn" path="res://items/seed_turnip.tres" id="2_1m7s2"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="2_u8dxo"]
+[ext_resource type="Resource" uid="uid://d38ruaesebxsx" path="res://items/seed_tomato.tres" id="3_2fnvp"]
+[ext_resource type="Script" uid="uid://rbmw3tabx5gk" path="res://script/shop_unlock.gd" id="4_a8jtj"]
+[ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="5_1m7s2"]
+[ext_resource type="Script" uid="uid://b08wbaqnn8dbe" path="res://script/shop_tier.gd" id="6_u8dxo"]
+[ext_resource type="Resource" uid="uid://c2xf30w0w3d2v" path="res://items/honeydrop.tres" id="7_nhumw"]
+[ext_resource type="Resource" uid="uid://rwasp1vi1mso" path="res://items/seed_Noodleaf.tres" id="8_ajv7m"]
+[ext_resource type="Script" uid="uid://c7itnx56ixe6y" path="res://script/shop_req.gd" id="9_hcx85"]
+[ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="10_lq2f0"]
+[ext_resource type="Resource" uid="uid://0hbjxb7s4lsc" path="res://items/tomato.tres" id="11_45l3a"]
+
+[sub_resource type="Resource" id="Resource_ajv7m"]
+script = ExtResource("1_a8jtj")
+nama = "Bontet"
+teks = "See you around! I've got more surprises coming as business grows!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_nhumw"]
+script = ExtResource("2_u8dxo")
+baris = Array[ExtResource("1_a8jtj")]([SubResource("Resource_ajv7m")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_uen5h"]
+script = ExtResource("1_a8jtj")
+nama = "Bontet"
+teks = "i've new stuff, you must be like it !"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_gyfm8"]
+script = ExtResource("2_u8dxo")
+baris = Array[ExtResource("1_a8jtj")]([SubResource("Resource_uen5h")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_lq2f0"]
+script = ExtResource("1_a8jtj")
+nama = "Bontet"
+teks = "Don't be a stranger! Bring me more goods, and I'll expand my collection!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_hcx85"]
+script = ExtResource("2_u8dxo")
+baris = Array[ExtResource("1_a8jtj")]([SubResource("Resource_lq2f0")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_inth1"]
+script = ExtResource("9_hcx85")
+item = ExtResource("10_lq2f0")
+metadata/_custom_type_script = "uid://c7itnx56ixe6y"
+
+[sub_resource type="Resource" id="Resource_4ek60"]
+script = ExtResource("9_hcx85")
+item = ExtResource("11_45l3a")
+metadata/_custom_type_script = "uid://c7itnx56ixe6y"
+
+[sub_resource type="Resource" id="Resource_3daav"]
+script = ExtResource("6_u8dxo")
+syarat_jual = Array[ExtResource("9_hcx85")]([SubResource("Resource_inth1"), SubResource("Resource_4ek60")])
+item_dibuka = Array[ExtResource("1_d7h1t")]([ExtResource("7_nhumw"), ExtResource("8_ajv7m")])
+dialog_buka = SubResource("Resource_gyfm8")
+dialog_tutup = SubResource("Resource_hcx85")
+metadata/_custom_type_script = "uid://b08wbaqnn8dbe"
+
+[sub_resource type="Resource" id="Resource_djicu"]
+script = ExtResource("6_u8dxo")
+metadata/_custom_type_script = "uid://b08wbaqnn8dbe"
+
+[resource]
+script = ExtResource("1_0nmyg")
+shop_name = "Bontet Shop"
+id = "toko_slime"
+items = Array[ExtResource("1_d7h1t")]([ExtResource("2_1m7s2"), ExtResource("3_2fnvp")])
+tiers = Array[ExtResource("6_u8dxo")]([SubResource("Resource_3daav"), SubResource("Resource_djicu")])
+quest_buka_toko = ExtResource("5_1m7s2")
+dialog_tutup = SubResource("Resource_nhumw")
+metadata/_custom_type_script = "uid://du5g0e7aeanjp"

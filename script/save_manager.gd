@@ -23,6 +23,8 @@ var snapshot_farm: Dictionary = {}
 var snapshot_quests: Dictionary = {}
 var snapshot_flags: Dictionary = {}
 
+var snapshot_jual: Dictionary = {}
+
 var snapshot_crates: Dictionary = {}
 
 var has_checkpoint: bool = false
@@ -96,6 +98,7 @@ func _commit_snapshot() -> void:
 	snapshot_crates = crates.duplicate(true)
 	snapshot_quests = GameState.quest_status.duplicate(true)
 	snapshot_flags = GameState.flags.duplicate(true)
+	snapshot_jual = GameState.jual_count.duplicate(true)
 
 
 ## Sengaja kosong: item tidak lagi tersimpan saat ambil/pakai/drop/pindah.
@@ -121,6 +124,7 @@ func respawn() -> void:
 	crates = snapshot_crates.duplicate(true)
 	GameState.quest_status = snapshot_quests.duplicate(true)
 	GameState.flags = snapshot_flags.duplicate(true)
+	GameState.jual_count = snapshot_jual.duplicate(true)
 	if InventoryUi and InventoryUi.inventory:
 		InventoryUi.inventory.from_data(saved_inventory.duplicate(true))
 
@@ -175,6 +179,8 @@ func _reset_state() -> void:
 	GameState.quest_status = {}
 	snapshot_flags = {}
 	GameState.flags = {}
+	snapshot_jual = {}
+	GameState.jual_count = {}
 	collected_pickups = []
 	pickup_times = {}
 	farm_plots = {}
@@ -202,6 +208,7 @@ func _write_file() -> void:
 		"crates": snapshot_crates,
 		"quests": snapshot_quests,
 		"flags": snapshot_flags,
+		"jual_count": snapshot_jual,
 		"play_time": GameState.play_time,
 	}
 	var f := FileAccess.open(_slot_path(current_slot), FileAccess.WRITE)
@@ -237,6 +244,8 @@ func _read_file() -> void:
 		GameState.quest_status = snapshot_quests.duplicate(true)
 		snapshot_flags = data.get("flags", {})
 		GameState.flags = snapshot_flags.duplicate(true)
+		snapshot_jual = data.get("jual_count", {})
+		GameState.jual_count = snapshot_jual.duplicate(true)
 
 func apply_inventory() -> void:
 	if InventoryUi and InventoryUi.inventory and not saved_inventory.is_empty():

@@ -250,7 +250,7 @@ polygon = PackedVector2Array(783.9497, 34.464508, -30.050323, 39.464508, -28.050
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="border2" unique_id=465639074]
 position = Vector2(31, 125)
-polygon = PackedVector2Array(178, -30, -30, 39, -169, 0, -115, -11, -56, 5, 116, -47)
+polygon = PackedVector2Array(178, -30, -30, 39, -169, 0, -115, -11, -56, 5, 119, -48)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="border2" unique_id=1066419435]
 position = Vector2(247.38763, 59.644897)

@@ -5,24 +5,55 @@
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_sba1c"]
 [ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="4_3c6bs"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="4_8p432"]
+[ext_resource type="Script" uid="uid://ctfu2b13fddw5" path="res://script/npc_random.gd" id="4_84706"]
 [ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="5_4tksi"]
 [ext_resource type="Shader" uid="uid://dt3mcblbj2mln" path="res://shader/crop_wave.gdshader" id="5_8p432"]
 [ext_resource type="Texture2D" uid="uid://bq1kyq4ntjpfu" path="res://aset/crops/Noodleaf/medusa.png" id="6_037sb"]
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_037sb"]
+[ext_resource type="Resource" uid="uid://bubyj5o7n2ava" path="res://shops/shop_slime.tres" id="7_rgmvo"]
 [ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="8_66d0v"]
-[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="9_qilww"]
-[ext_resource type="Resource" uid="uid://d38ruaesebxsx" path="res://items/seed_tomato.tres" id="10_3c6bs"]
-[ext_resource type="Resource" uid="uid://b8nvti6og3iyn" path="res://items/seed_turnip.tres" id="11_4tksi"]
-[ext_resource type="Script" uid="uid://rbmw3tabx5gk" path="res://script/shop_unlock.gd" id="12_dx113"]
 [ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="13_6sx16"]
-[ext_resource type="Script" uid="uid://du5g0e7aeanjp" path="res://script/shop_data.gd" id="14_q1v41"]
+
+[sub_resource type="Resource" id="Resource_xjtmb"]
+script = ExtResource("4_3c6bs")
+nama = "Bogel"
+teks = "The Merchant doesn't like strangers"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_2oftn"]
+script = ExtResource("5_4tksi")
+baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_xjtmb")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_xsq07"]
+script = ExtResource("4_3c6bs")
+nama = "Bogel"
+teks = "Keep selling your goods to the merchant. As their business grows, new items will become available in their shop!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_52e6d"]
+script = ExtResource("5_4tksi")
+baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_xsq07")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_66d0v"]
+script = ExtResource("4_3c6bs")
+nama = "Bogel"
+teks = "Irradiated plants can be used as an energy source, even for spaceships!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_84706"]
+script = ExtResource("5_4tksi")
+baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_66d0v")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="Resource" id="Resource_qilww"]
 script = ExtResource("4_3c6bs")
-teks = "The merchant doesn't like strangers."
+nama = "Bogel"
+teks = "You can make a salad with just turnips and tomatoes!"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
-[sub_resource type="Resource" id="Resource_66d0v"]
+[sub_resource type="Resource" id="Resource_qmuq2"]
 script = ExtResource("5_4tksi")
 baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_qilww")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
@@ -42,14 +73,9 @@ script = ExtResource("5_4tksi")
 baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_6sx16"), SubResource("Resource_dx113")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
-[sub_resource type="Resource" id="Resource_x6071"]
-script = ExtResource("14_q1v41")
-items = Array[ExtResource("9_qilww")]([ExtResource("10_3c6bs"), ExtResource("11_4tksi")])
-quest_buka_toko = ExtResource("13_6sx16")
-metadata/_custom_type_script = "uid://du5g0e7aeanjp"
-
 [sub_resource type="Resource" id="Resource_4tksi"]
 script = ExtResource("4_3c6bs")
+nama = "Bontet"
 teks = "let's trade"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
@@ -86,7 +112,8 @@ texture = ExtResource("2_8p432")
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("8_66d0v")]
 position = Vector2(468.81827, 57.545406)
 scale = Vector2(0.1, 0.1)
-dialog = SubResource("Resource_66d0v")
+script = ExtResource("4_84706")
+dialog_acak = Array[ExtResource("5_4tksi")]([SubResource("Resource_2oftn"), SubResource("Resource_52e6d"), SubResource("Resource_84706"), SubResource("Resource_qmuq2")])
 flip_h = true
 
 [node name="NPC3" parent="world" unique_id=1876401435 instance=ExtResource("8_66d0v")]
@@ -99,12 +126,18 @@ flip_h = true
 position = Vector2(-469.36346, 72.09086)
 scale = Vector2(0.1, 0.1)
 dialog = SubResource("Resource_q1v41")
-shop = SubResource("Resource_x6071")
+shop = ExtResource("7_rgmvo")
 dialog_toko_terbuka = SubResource("Resource_3c6bs")
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_sba1c")]
 position = Vector2(167.99998, 16.278471)
 scale = Vector2(0.1, 0.1)
+speed = 200.0
+acceleration = 800.0
+friction = 600.0
+low_health_speed_multiplier = 0.5
+glow_time = 0.7
+glow_peak = 0.8
 
 [node name="Node2D" type="Node2D" parent="." unique_id=608616788]
 visible = false

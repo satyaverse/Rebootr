@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_37bvx"]
 [ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="7_ybfuq"]
 [ext_resource type="Texture2D" uid="uid://bopkysc6qsnsm" path="res://aset/NPC/dino/dino1.png" id="8_37bvx"]
-[ext_resource type="Resource" uid="uid://dp0qj765d23gm" path="res://quest/quest_drone.tres" id="8_ybfuq"]
+[ext_resource type="Resource" uid="uid://dp0qj765d23gm" path="res://quest/broken_drone.tres" id="8_ybfuq"]
 [ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="9_kpoan"]
 
 [sub_resource type="Resource" id="Resource_xjtmb"]
