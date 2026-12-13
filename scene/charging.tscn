@@ -14,24 +14,19 @@ shader_parameter/shadow_center = Vector2(0, 14)
 shader_parameter/shadow_radius = Vector2(10, 4)
 shader_parameter/shadow_softness = 0.5
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2oftn"]
-radius = 248.0
-height = 496.0
-
 [node name="charging" type="Node2D" unique_id=1149643443]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=450283820]
 material = SubResource("ShaderMaterial_tx8u5")
-position = Vector2(0, 225)
+position = Vector2(-49, 119)
 texture = ExtResource("1_rbhwd")
-offset = Vector2(0, -225)
+offset = Vector2(49, -119)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1324197969]
-visible = false
 script = ExtResource("1_rkdik")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1175144666]
-shape = SubResource("CapsuleShape2D_2oftn")
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1982566118]
+polygon = PackedVector2Array(191, -162, 191, -122, 156, -104, 155, 135, 201, 163, 73, 236, -159, 123, -123, 94, -125, 14, -162, -2, -151, -106, -185, -127, -183, -177, -27, -244)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=598992332]
 

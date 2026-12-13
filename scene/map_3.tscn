@@ -13,8 +13,51 @@
 [ext_resource type="Script" uid="uid://cxvwylalaoqo8" path="res://script/loot_entry.gd" id="10_03lre"]
 [ext_resource type="Resource" uid="uid://d38ruaesebxsx" path="res://items/seed_tomato.tres" id="11_03lre"]
 [ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="12_d55re"]
+[ext_resource type="PackedScene" uid="uid://dsnwjmpo0e16m" path="res://scene/charging.tscn" id="12_e0wnb"]
 [ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="13_03lre"]
+[ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="13_pgqxh"]
 [ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="14_e0wnb"]
+[ext_resource type="Script" uid="uid://ctfu2b13fddw5" path="res://script/npc_random.gd" id="14_p0k1e"]
+
+[sub_resource type="Resource" id="Resource_xjtmb"]
+script = ExtResource("13_03lre")
+nama = "Pom"
+teks = "This is charging station, you can recharge here"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_52e6d"]
+script = ExtResource("13_03lre")
+nama = "{nama}"
+teks = "i know, i'm not that stupid"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_341d2"]
+script = ExtResource("13_03lre")
+nama = "Pom"
+teks = "Watch that little light on your chest. You don't want to run out of power"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_2oftn"]
+script = ExtResource("14_e0wnb")
+baris = Array[ExtResource("13_03lre")]([SubResource("Resource_xjtmb"), SubResource("Resource_52e6d"), SubResource("Resource_341d2")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_q01ev"]
+script = ExtResource("13_03lre")
+nama = "Pom"
+teks = "Irradiated Turnips provide a little recharge."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_28nwk"]
+script = ExtResource("13_03lre")
+nama = "Pom"
+teks = "If you want more, try Flame Turnip"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_xsq07"]
+script = ExtResource("14_e0wnb")
+baris = Array[ExtResource("13_03lre")]([SubResource("Resource_q01ev"), SubResource("Resource_28nwk")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="Resource" id="Resource_jd6jk"]
 script = ExtResource("10_03lre")
@@ -68,9 +111,24 @@ world_size = 80.0
 [node name="world" type="Node2D" parent="." unique_id=1056944288]
 y_sort_enabled = true
 
+[node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("13_pgqxh")]
+y_sort_enabled = true
+position = Vector2(188.49342, -298.3936)
+scale = Vector2(0.1, 0.1)
+script = ExtResource("14_p0k1e")
+dialog_acak = Array[ExtResource("14_e0wnb")]([SubResource("Resource_2oftn"), SubResource("Resource_xsq07")])
+flip_h = true
+
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_314tu")]
 position = Vector2(138.99998, -222.79112)
 scale = Vector2(0.1, 0.1)
+
+[node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("12_e0wnb")]
+y_sort_enabled = true
+position = Vector2(269.99997, -277.00003)
+rotation = -0.08726646
+scale = Vector2(0.3, 0.3)
+skew = 0.10471976
 
 [node name="FarmField" type="Node2D" parent="world" unique_id=1604029846]
 y_sort_enabled = true

@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_37bvx"]
 [ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="7_ybfuq"]
 [ext_resource type="Texture2D" uid="uid://bopkysc6qsnsm" path="res://aset/NPC/dino/dino1.png" id="8_37bvx"]
+[ext_resource type="Resource" uid="uid://vxthpwte22c4" path="res://shops/shop_tools.tres" id="8_w0cep"]
 [ext_resource type="Resource" uid="uid://dp0qj765d23gm" path="res://quest/broken_drone.tres" id="8_ybfuq"]
 [ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="9_kpoan"]
 
@@ -21,6 +22,17 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 [sub_resource type="Resource" id="Resource_2oftn"]
 script = ExtResource("7_ybfuq")
 baris = Array[ExtResource("6_kpoan")]([SubResource("Resource_xjtmb")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_g0x4u"]
+script = ExtResource("6_kpoan")
+nama = "Armaz"
+teks = "Come again !"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_evo2b"]
+script = ExtResource("7_ybfuq")
+baris = Array[ExtResource("6_kpoan")]([SubResource("Resource_g0x4u")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_52e6d"]
@@ -70,8 +82,15 @@ y_sort_enabled = true
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_5l638")]
 position = Vector2(190.92793, -31.950743)
 scale = Vector2(0.1, 0.1)
+speed = 200.0
+acceleration = 800.0
+friction = 600.0
+low_health_speed_multiplier = 0.5
+glow_time = 0.7
+glow_peak = 0.8
 
 [node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("4_sg6l5")]
+y_sort_enabled = true
 position = Vector2(290, -85)
 scale = Vector2(0.3, 0.3)
 
@@ -79,6 +98,8 @@ scale = Vector2(0.3, 0.3)
 position = Vector2(57.147644, -127.34683)
 scale = Vector2(0.25, 0.25)
 dialog = SubResource("Resource_2oftn")
+shop = ExtResource("8_w0cep")
+dialog_setelah_shop = SubResource("Resource_evo2b")
 quest = ExtResource("8_ybfuq")
 frames = SubResource("SpriteFrames_52e6d")
 material_sprite = SubResource("ShaderMaterial_6sexs")

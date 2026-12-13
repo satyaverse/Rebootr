@@ -190,6 +190,7 @@ shape = SubResource("CircleShape2D_2oftn")
 position = Vector2(190.09593, -11.841217)
 
 [node name="world" type="Node2D" parent="." unique_id=1638592056]
+y_sort_enabled = true
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("5_d7j1y")]
 position = Vector2(343.5559, 55.84352)
@@ -199,27 +200,30 @@ frames = SubResource("SpriteFrames_hgh1o")
 material_sprite = SubResource("ShaderMaterial_xfecx")
 
 [node name="NPC2" parent="world" unique_id=1609227325 instance=ExtResource("5_d7j1y")]
-position = Vector2(-322.10895, 91.951416)
-scale = Vector2(0.25, 0.25)
+position = Vector2(80.27008, 151.60188)
+scale = Vector2(0.3, 0.3)
 dialog = SubResource("Resource_xjtmb")
 frames = SubResource("SpriteFrames_2oftn")
 flip_h = true
 
-[node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_407ju")]
-position = Vector2(-51.150936, 22.118612)
-scale = Vector2(0.1, 0.1)
-
 [node name="Sprite2D" type="Sprite2D" parent="world" unique_id=24857052]
 y_sort_enabled = true
-position = Vector2(355, 175)
-scale = Vector2(0.4, 0.4)
+position = Vector2(320, 166)
+scale = Vector2(0.39999998, 0.39999998)
 texture = ExtResource("4_yk1k3")
+offset = Vector2(22.388, -26.603882)
+flip_h = true
 
 [node name="Sprite2D2" type="Sprite2D" parent="world" unique_id=381627549]
 y_sort_enabled = true
-position = Vector2(-66, 181.99998)
+position = Vector2(-77, 186.99998)
 scale = Vector2(0.5342857, 0.5171429)
 texture = ExtResource("11_v0o4y")
+offset = Vector2(20.588234, -9.668518)
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_407ju")]
+position = Vector2(-51.15094, 22.118607)
+scale = Vector2(0.10000001, 0.10000001)
 
 [node name="Computer" parent="world" unique_id=79234764 instance=ExtResource("10_r8e7k")]
 position = Vector2(36.26819, -74.08914)
@@ -246,16 +250,15 @@ data = SubResource("Resource_sn5w6")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border2" unique_id=1718174382]
 position = Vector2(-373.94968, 165.53549)
-polygon = PackedVector2Array(783.9497, 34.464508, -30.050323, 39.464508, -28.050323, -154.53549, 344.94968, -272.5355, 768.9497, -175.53549, 755.9497, -138.53549, 637.9497, -168.53549, 634.282, -179.31606, 572.9497, -199.53549, 541.9497, -192.53549, 468.94968, -215.53549, 442.94968, -215.53549, 333.94968, -222.53549, 146.94968, -171.53549, 146.94968, -157.53549, 133.94968, -153.53549, 117.94968, -160.53549, 99.94968, -158.53549, 81.94968, -162.53549, -19.050323, -136.53549, -8.0503235, -17.535492, 46.949677, 30.464508, 243.94968, 25.464508, 360.94968, -7.535492, 367.3888, 25.98175, 672.9497, 22.464508, 768.9497, -18.535492, 763.9497, -163.53549)
+polygon = PackedVector2Array(783.9497, 34.464508, -30.050323, 39.464508, -28.050323, -154.53549, 344.94968, -272.5355, 768.9497, -175.53549, 755.9497, -138.53549, 637.9497, -168.53549, 634.282, -179.31606, 572.9497, -199.53549, 541.9497, -192.53549, 468.94968, -215.53549, 442.94968, -215.53549, 394.41522, -218.65237, 333.94968, -222.53549, 146.94968, -171.53549, 146.94968, -157.53549, 133.94968, -153.53549, 117.94968, -160.53549, 99.94968, -158.53549, 81.94968, -162.53549, -19.050323, -136.53549, -8.0503235, -17.535492, 46.949677, 30.464508, 243.94968, 25.464508, 360.94968, -7.535492, 367.3888, 25.98175, 713.9497, 27.464508, 581.9497, -22.535492, 622.9497, -35.535492, 747.9497, 0.46450806, 747.9497, -172.53549)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="border2" unique_id=465639074]
 position = Vector2(31, 125)
-polygon = PackedVector2Array(178, -30, -30, 39, -169, 0, -115, -11, -56, 5, 119, -48)
-
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="border2" unique_id=1066419435]
-position = Vector2(247.38763, 59.644897)
-polygon = PackedVector2Array(150.61237, 46.355103, -7.3876343, 15.355103, 132.61237, -34.644897)
+polygon = PackedVector2Array(180, -26, -30, 39, -169, 0, -115, -11, -56, 5, 119, -48)
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="border2" unique_id=1838233620]
 position = Vector2(-320, 36)
 polygon = PackedVector2Array(134, 38, -86, 98, -15, 27, 18, 10, 92, 23)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="border2" unique_id=669552593]
+polygon = PackedVector2Array(-190, 94, -161, 104, -217, 120, -244, 107)
