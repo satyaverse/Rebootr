@@ -15,11 +15,11 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_52e6d"]
-radius = 151.0
-height = 302.0
+radius = 109.0
+height = 218.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xjtmb"]
-radius = 259.00192
+radius = 180.04443
 
 [node name="NPC" type="CharacterBody2D" unique_id=243142897]
 script = ExtResource("1_54ctn")
@@ -32,9 +32,11 @@ frame_progress = 0.26572865
 offset = Vector2(2, -144)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419025975]
+position = Vector2(0, 80)
 shape = SubResource("CapsuleShape2D_52e6d")
 
 [node name="AreaInteraksi" type="Area2D" parent="." unique_id=1663074907]
+position = Vector2(0, 80)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaInteraksi" unique_id=73960711]
 shape = SubResource("CircleShape2D_xjtmb")

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_q2nf0"]
 [ext_resource type="Script" uid="uid://du5g0e7aeanjp" path="res://script/shop_data.gd" id="8_q2nf0"]
 [ext_resource type="Resource" uid="uid://b82n5a0nyhb7m" path="res://items/seed_booberry.tres" id="8_rn6mc"]
+[ext_resource type="Script" uid="uid://b08wbaqnn8dbe" path="res://script/shop_tier.gd" id="12_50644"]
 
 [sub_resource type="Resource" id="Resource_0exnd"]
 script = ExtResource("8_q2nf0")
@@ -30,7 +31,7 @@ size = Vector2(873, 22)
 script = ExtResource("1_qq5k5")
 override_camera_limit = true
 map_rect = Rect2i(-680, -380, 1360, 760)
-map_title = "Grass Field"
+map_title = "Landing Zone"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=202425296]
 modulate = Color(1, 1, 0.78431374, 1)
@@ -45,7 +46,7 @@ position = Vector2(284.2523, 38.847256)
 scale = Vector2(0.1, 0.1)
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("4_8h5pa")]
-position = Vector2(354.80432, -252.92262)
+position = Vector2(315.27368, -235.35342)
 scale = Vector2(0.25, 0.25)
 shop = SubResource("Resource_0exnd")
 quest = ExtResource("7_lc1m5")

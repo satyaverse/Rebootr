@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://r6c87rfsgqao"]
 
 [ext_resource type="Script" uid="uid://bervrub7qt6kl" path="res://script/map_4.gd" id="1_aeoad"]
-[ext_resource type="Texture2D" uid="uid://bi24fmdpf1scl" path="res://aset/map/map6/bg.jpeg" id="2_kpoan"]
+[ext_resource type="Texture2D" uid="uid://vl7uw2nmc03d" path="res://aset/map/map6/6.jpeg" id="2_37bvx"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_5l638"]
 [ext_resource type="PackedScene" uid="uid://dsnwjmpo0e16m" path="res://scene/charging.tscn" id="4_sg6l5"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="5_kpoan"]
@@ -64,6 +64,9 @@ shader_parameter/shadow_softness = 0.5
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52e6d"]
 size = Vector2(159, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2oftn"]
+size = Vector2(20, 96)
+
 [node name="map6" type="Node2D" unique_id=1665269517]
 script = ExtResource("1_aeoad")
 override_camera_limit = true
@@ -71,9 +74,9 @@ map_rect = Rect2i(-350, -350, 700, 700)
 map_title = "Crash Site"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=202425296]
-modulate = Color(1, 1, 0.8235294, 1)
+modulate = Color(0.9098039, 1, 0.8235294, 1)
 scale = Vector2(0.7, 0.7)
-texture = ExtResource("2_kpoan")
+texture = ExtResource("2_37bvx")
 offset = Vector2(0.075, 0)
 
 [node name="world" type="Node2D" parent="." unique_id=530514687]
@@ -108,7 +111,7 @@ material_sprite = SubResource("ShaderMaterial_6sexs")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border" unique_id=610125791]
 position = Vector2(-186.89996, -378.00006)
-polygon = PackedVector2Array(581.89996, 238.00006, 191.89996, 21.000061, -168.10004, 27.000061, -171.10004, 731.00006, 545.89996, 737.00006, 536.89996, 420.00006, 409.89996, 456.00006, 437.89996, 514.00006, 495.89996, 545.00006, 284.89996, 715.00006, -10.100037, 708.00006, -53.100037, 625.00006, -153.10004, 532.00006, -130.10004, 193.00006, -69.10004, 79.00006, 101.89996, 77.00006, 122.89996, 154.00006, 182.89996, 173.00006, 226.89996, 202.00006, 227.89996, 224.00006, 199.89996, 237.00006, 199.89996, 257.00006, 235.89996, 285.00006, 286.89996, 278.00006, 337.89996, 247.00006, 374.89996, 257.00006, 355.89996, 270.00006, 342.89996, 308.00006, 420.89996, 303.00006, 542.89996, 327.00006, 539.89996, 392.00006)
+polygon = PackedVector2Array(560.89996, 233.00006, 191.89996, 21.000061, -168.10004, 27.000061, -171.10004, 731.00006, 545.89996, 737.00006, 536.89996, 420.00006, 409.89996, 456.00006, 437.89996, 514.00006, 495.89996, 545.00006, 272.89996, 714.00006, 73.89996, 709.00006, 64.89996, 684.00006, 53.899963, 632.00006, -153.10004, 532.00006, -145.10004, 409.00006, -93.10004, 406.00006, -73.10004, 363.00006, 3.8999634, 300.00006, -134.10004, 230.00006, -69.10004, 79.00006, 101.89996, 77.00006, 122.89996, 154.00006, 182.89996, 173.00006, 226.89996, 202.00006, 227.89996, 224.00006, 199.89996, 237.00006, 199.89996, 257.00006, 235.89996, 285.00006, 286.89996, 278.00006, 337.89996, 247.00006, 374.89996, 257.00006, 355.89996, 270.00006, 342.89996, 308.00006, 420.89996, 303.00006, 536.89996, 325.00006, 536.89996, 405.00006)
 
 [node name="Portal" type="Area2D" parent="." unique_id=2073155873]
 position = Vector2(-177, -289)
@@ -135,7 +138,21 @@ shape = SubResource("RectangleShape2D_52e6d")
 [node name="From_Map_3" type="Marker2D" parent="." unique_id=898749577]
 position = Vector2(-162, -274)
 
+[node name="From_Map_8" type="Marker2D" parent="." unique_id=593045374]
+position = Vector2(-305.0075, 76.8845)
+
 [node name="From_Map_10" type="Marker2D" parent="." unique_id=41794568]
 position = Vector2(-3.395996, 294.3757)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_37bvx")]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1606721313]
+position = Vector2(-317.98474, 73.229996)
+script = ExtResource("5_kpoan")
+target_scene = "uid://by6tumis0qubi"
+target_spawn = "From_Map_6"
+target_name = "Backyard"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=169506077]
+position = Vector2(0.93573, 1.7700043)
+shape = SubResource("RectangleShape2D_2oftn")

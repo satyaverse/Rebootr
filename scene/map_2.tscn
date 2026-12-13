@@ -75,7 +75,7 @@ position = Vector2(387.88492, 53.825237)
 script = ExtResource("4_67ifn")
 target_scene = "uid://cpahmhf6pblkw"
 target_spawn = "From_Map_2"
-target_name = "Camp Site"
+target_name = "Landing Zone"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portal3" unique_id=2006998233]
 position = Vector2(0.21166992, -4.3809967)
