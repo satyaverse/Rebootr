@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bunsl2fb3sg36"]
 
-[ext_resource type="Script" uid="uid://bvrov0qdw76ni" path="res://script/map_1.gd" id="1_407ju"]
+[ext_resource type="Script" uid="uid://cdwill7kcbqxm" path="res://script/map_2.gd" id="1_341d2"]
 [ext_resource type="Texture2D" uid="uid://cch1l4isimim7" path="res://aset/map/map3/3a.png" id="2_407ju"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="2_mmx6c"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_407ju"]
@@ -167,9 +167,13 @@ logs = Array[ExtResource("11_r2hr6")]([ExtResource("26_341d2"), ExtResource("27_
 metadata/_custom_type_script = "uid://dbtdkkx6bq8ro"
 
 [node name="Map3a" type="Node2D" unique_id=726779200]
-script = ExtResource("1_407ju")
+script = ExtResource("1_341d2")
 override_camera_limit = true
-map_rect = Rect2i(-380, -190, 760, 380)
+map_rect = Rect2i(-390, -200, 780, 400)
+depth_far_y = -50.0
+depth_near_y = 200.0
+depth_far_scale = 0.09
+depth_near_scale = 0.12
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=612149903]
 scale = Vector2(0.45, 0.45)
@@ -200,8 +204,8 @@ frames = SubResource("SpriteFrames_hgh1o")
 material_sprite = SubResource("ShaderMaterial_xfecx")
 
 [node name="NPC2" parent="world" unique_id=1609227325 instance=ExtResource("5_d7j1y")]
-position = Vector2(80.27008, 151.60188)
-scale = Vector2(0.3, 0.3)
+position = Vector2(72.27008, 151.60188)
+scale = Vector2(0.32, 0.32)
 dialog = SubResource("Resource_xjtmb")
 frames = SubResource("SpriteFrames_2oftn")
 flip_h = true
@@ -226,12 +230,12 @@ position = Vector2(-51.15094, 22.118607)
 scale = Vector2(0.10000001, 0.10000001)
 
 [node name="Computer" parent="world" unique_id=79234764 instance=ExtResource("10_r8e7k")]
-position = Vector2(36.26819, -74.08914)
+position = Vector2(37.236877, -61.53557)
 data = SubResource("Resource_2oftn")
 dialog_sesudah = SubResource("Resource_21a1w")
 
 [node name="Computer2" parent="world" unique_id=1588037734 instance=ExtResource("10_r8e7k")]
-position = Vector2(-210.91437, -26.756302)
+position = Vector2(-210.01196, -22.094498)
 data = SubResource("Resource_b8owv")
 dialog_sesudah = SubResource("Resource_blwr2")
 
@@ -250,7 +254,7 @@ data = SubResource("Resource_sn5w6")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border2" unique_id=1718174382]
 position = Vector2(-373.94968, 165.53549)
-polygon = PackedVector2Array(783.9497, 34.464508, -30.050323, 39.464508, -28.050323, -154.53549, 344.94968, -272.5355, 768.9497, -175.53549, 755.9497, -138.53549, 646.9497, -83.53549, 623.9497, -92.53549, 735.9497, -141.53549, 637.9497, -168.53549, 634.282, -179.31606, 572.9497, -199.53549, 541.9497, -192.53549, 468.94968, -215.53549, 442.94968, -215.53549, 394.41522, -218.65237, 333.94968, -222.53549, 146.94968, -171.53549, 146.94968, -157.53549, 133.94968, -153.53549, 117.94968, -160.53549, 99.94968, -158.53549, 81.94968, -162.53549, -19.050323, -136.53549, -8.0503235, -17.535492, 46.949677, 30.464508, 243.94968, 25.464508, 360.94968, -7.535492, 367.3888, 25.98175, 713.9497, 27.464508, 581.9497, -22.535492, 622.9497, -35.535492, 747.9497, 0.46450806, 747.9497, -172.53549)
+polygon = PackedVector2Array(783.9497, 34.464508, -30.050323, 39.464508, -28.050323, -154.53549, 344.94968, -272.5355, 768.9497, -175.53549, 755.9497, -138.53549, 646.9497, -83.53549, 623.9497, -92.53549, 735.9497, -141.53549, 637.9497, -168.53549, 634.282, -179.31606, 572.9497, -199.53549, 541.9497, -192.53549, 471.94968, -213.53549, 432.94968, -202.53549, 384.94968, -213.53549, 348.94968, -229.53549, 333.94968, -217.53549, 147.94968, -165.53549, 133.94968, -153.53549, 117.94968, -160.53549, 98.94968, -151.53549, 75.94968, -156.53549, -17.050323, -130.53549, -8.0503235, -17.535492, 46.949677, 30.464508, 243.94968, 25.464508, 360.94968, -7.535492, 367.3888, 25.98175, 713.9497, 27.464508, 581.9497, -22.535492, 622.9497, -35.535492, 747.9497, 0.46450806, 747.9497, -172.53549)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="border2" unique_id=465639074]
 position = Vector2(31, 125)
@@ -262,3 +266,7 @@ polygon = PackedVector2Array(134, 38, -86, 98, -15, 27, 18, 10, 92, 23)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="border2" unique_id=669552593]
 polygon = PackedVector2Array(-190, 94, -161, 104, -217, 120, -244, 107)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="border2" unique_id=656602406]
+position = Vector2(147, 154)
+polygon = PackedVector2Array(-6, -9, 13, -1, -9.261307, 11.366272, -25, 1)

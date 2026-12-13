@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjrlosevnp6a7"]
 
-[ext_resource type="Script" uid="uid://bvrov0qdw76ni" path="res://script/map_1.gd" id="1_dmepd"]
+[ext_resource type="Script" uid="uid://cdwill7kcbqxm" path="res://script/map_2.gd" id="1_84706"]
 [ext_resource type="Texture2D" uid="uid://b1qtkmtuq6q2t" path="res://aset/map/map2/2aa.jpeg" id="2_8p432"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_sba1c"]
 [ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="4_3c6bs"]
@@ -98,10 +98,14 @@ shader_parameter/foot_offset = Vector2(0, 0)
 size = Vector2(243.76126, 15.999999)
 
 [node name="Map2a" type="Node2D" unique_id=1600933790]
-script = ExtResource("1_dmepd")
+script = ExtResource("1_84706")
 override_camera_limit = true
 map_rect = Rect2i(-500, -280, 1000, 560)
-map_title = "Data Center"
+use_depth_scale = true
+depth_far_y = -100.0
+depth_near_y = 280.0
+depth_far_scale = 0.09
+depth_near_scale = 0.12
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1573384842]
 scale = Vector2(0.75, 0.75)
@@ -188,5 +192,33 @@ shape = SubResource("RectangleShape2D_52e6d")
 
 [node name="From_Map_2" type="Marker2D" parent="." unique_id=1945628091]
 position = Vector2(60, 253)
+
+[node name="Border" type="StaticBody2D" parent="." unique_id=1381863636]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Border" unique_id=498002624]
+position = Vector2(-465.7271, 256.0625)
+polygon = PackedVector2Array(-28.272888, -142.0625, 330.7271, 7.9375, 712.7271, 12.9375, 970.7271, -70.0625, 969.7271, 25.9375, -39.27289, 31.9375, -35.27289, -538.0625, 967.7271, -536.0625, 968.7271, -355.0625, 627.7271, -433.0625, 608.7271, -442.0625, 577.7271, -445.0625, 551.7271, -443.0625, 537.7271, -439.0625, 434.7271, -429.0625, 434.7271, -284.0625, 373.7271, -269.0625, 365.7271, -257.0625, 349.7271, -262.0625, 291.7271, -248.0625, 282.7271, -238.0625, 266.12756, -243.09099, -30.272888, -171.0625)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Border" unique_id=1496570978]
+position = Vector2(455, -80)
+polygon = PackedVector2Array(46, -12, 54, 135, -94, 95, -46.622772, 39.15727, -45, 8)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Border" unique_id=409120346]
+position = Vector2(340.68304, 171.95125)
+polygon = PackedVector2Array(43.316956, -26.951248, 93.316956, -8.951248, 20.316956, 13.048752, 12.316956, 26.048752, -17.683044, 24.048752, -159.68304, 69.04875, -207.68304, 50.04875)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Border" unique_id=1916030372]
+position = Vector2(181, -106)
+polygon = PackedVector2Array(-36, -41, 171, 11, 102, 88, -41, 45, -99, 46, -205, 71, -210, -74, -81, -39)
+
+[node name="stairborder" type="StaticBody2D" parent="." unique_id=386381352]
+position = Vector2(298.71832, 36.161896)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="stairborder" unique_id=1586941403]
+polygon = PackedVector2Array(112.28168, -106.161896, 109.28168, -83.161896, -34.718323, 90.838104, -54.718323, 96.838104)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="stairborder" unique_id=553639232]
+position = Vector2(-68.71832, -22.161896)
+polygon = PackedVector2Array(115, -104, 119, -101, -50, 96, -56, 95)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_037sb")]
