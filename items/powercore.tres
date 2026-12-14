@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://d4kcauwbip5lh"]
+
+[ext_resource type="Texture2D" uid="uid://ds5cr81el7syp" path="res://aset/item/powercore.png" id="1_6h7gn"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_a1fql"]
+
+[resource]
+script = ExtResource("1_a1fql")
+id = &"powercore"
+display_name = "Power Core"
+icon = ExtResource("1_6h7gn")
+description = "Power Cores are commonly used as an energy source."
+can_use = false
+buy_price = 1000
+sell_price = 500
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

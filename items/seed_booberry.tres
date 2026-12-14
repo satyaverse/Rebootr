@@ -2,11 +2,13 @@
 
 [ext_resource type="Resource" uid="uid://566u1g5yhjke" path="res://crops/crop_booberry.tres" id="1_kds8s"]
 [ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_tamjw"]
+[ext_resource type="Texture2D" uid="uid://bfeosr3040dix" path="res://aset/item/seedbag.png" id="2_lf5ax"]
 
 [resource]
 script = ExtResource("1_tamjw")
 id = &"seed_booberry"
 display_name = "Booberry seed"
+icon = ExtResource("2_lf5ax")
 max_stack = 99
 item_type = &"seed"
 buy_price = 10

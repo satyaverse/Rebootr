@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://3m3f6vqirnj2"]
+
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_bkqj6"]
+[ext_resource type="Texture2D" uid="uid://bjlqqnnlddf43" path="res://aset/item/circuit-board.png" id="1_sw33h"]
+
+[resource]
+script = ExtResource("1_bkqj6")
+id = &"circuit_board"
+display_name = "Circuit Board"
+icon = ExtResource("1_sw33h")
+description = "Looks complicated. Probably important."
+can_use = false
+buy_price = 200
+sell_price = 100
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

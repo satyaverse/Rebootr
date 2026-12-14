@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfcxjij83wb5"
-path="res://.godot/imported/datac.jpeg-726318574b0cf67ff0b4e44fd92108f8.ctex"
+uid="uid://bjlqqnnlddf43"
+path="res://.godot/imported/circuit-board.png-27a14fbf91f5d4c0a41ade0f13fc0d80.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://aset/map/map2/datac.jpeg"
-dest_files=["res://.godot/imported/datac.jpeg-726318574b0cf67ff0b4e44fd92108f8.ctex"]
+source_file="res://aset/item/circuit-board.png"
+dest_files=["res://.godot/imported/circuit-board.png-27a14fbf91f5d4c0a41ade0f13fc0d80.ctex"]
 
 [params]
 

@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://bthobumhawtj0"]
+
+[ext_resource type="Resource" uid="uid://d4kcauwbip5lh" path="res://items/powercore.tres" id="1_6qm3h"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="1_qu3bi"]
+[ext_resource type="Script" uid="uid://dm5j8igtilxgq" path="res://script/quest_data.gd" id="1_yqwdw"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="2_543ac"]
+
+[sub_resource type="Resource" id="Resource_he7rn"]
+script = ExtResource("1_qu3bi")
+nama = "Broto"
+teks = "i can fix it, but i don't have power core"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_alujk"]
+script = ExtResource("2_543ac")
+baris = Array[ExtResource("1_qu3bi")]([SubResource("Resource_he7rn")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_pwlkb"]
+script = ExtResource("1_qu3bi")
+nama = "{nama}"
+teks = "“Here's a Power Core. Now fix it!”"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_i5cxk"]
+script = ExtResource("1_qu3bi")
+nama = "Broto"
+teks = "Alright, give me a moment"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_elnq8"]
+script = ExtResource("2_543ac")
+baris = Array[ExtResource("1_qu3bi")]([SubResource("Resource_pwlkb"), SubResource("Resource_i5cxk")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_seg14"]
+script = ExtResource("1_qu3bi")
+nama = "Broto"
+teks = "i can't fix the server."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_tyukl"]
+script = ExtResource("2_543ac")
+baris = Array[ExtResource("1_qu3bi")]([SubResource("Resource_seg14")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_fmj4q"]
+script = ExtResource("1_qu3bi")
+nama = "Broto"
+teks = "Heading down? The elevator's broken."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_iwwxr"]
+script = ExtResource("1_qu3bi")
+nama = "Broto"
+teks = "i can fix it, but i don't have power core"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_g0x4u"]
+script = ExtResource("2_543ac")
+baris = Array[ExtResource("1_qu3bi")]([SubResource("Resource_fmj4q"), SubResource("Resource_iwwxr")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[resource]
+script = ExtResource("1_yqwdw")
+id = &"back_online"
+item_diminta = ExtResource("1_6qm3h")
+dialog_tawaran = SubResource("Resource_g0x4u")
+dialog_berjalan = SubResource("Resource_alujk")
+dialog_selesai = SubResource("Resource_elnq8")
+dialog_sesudah = SubResource("Resource_tyukl")
+metadata/_custom_type_script = "uid://dm5j8igtilxgq"

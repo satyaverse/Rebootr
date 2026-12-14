@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_eijl5"]
 [ext_resource type="Resource" uid="uid://bhe12cjsewch8" path="res://crops/crop_Noodleaf.tres" id="1_fiu6c"]
+[ext_resource type="Texture2D" uid="uid://bfeosr3040dix" path="res://aset/item/seedbag.png" id="2_2ke7c"]
 
 [resource]
 script = ExtResource("1_eijl5")
 id = &"seed_noodleaf"
 display_name = "benih mie"
+icon = ExtResource("2_2ke7c")
 max_stack = 99
 item_type = &"seed"
 buy_price = 10

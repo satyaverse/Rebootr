@@ -76,7 +76,7 @@ func _ready() -> void:
 
 	var aurum := ItemDB.get_item(&"aurum")
 	if aurum != null:
-		InventoryUi.inventory.add_item(aurum, 50)
+		InventoryUi.inventory.add_item(aurum, 2000)
 	else:
 		push_warning("Item tidak ditemukan di ItemDB")
 		

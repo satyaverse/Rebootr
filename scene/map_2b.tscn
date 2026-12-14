@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cksng21plwfwr"]
 
 [ext_resource type="Script" uid="uid://cdwill7kcbqxm" path="res://script/map_2.gd" id="1_ihsq2"]
-[ext_resource type="Texture2D" uid="uid://ctiq06r64fu7l" path="res://aset/map/map2/dc.jpeg" id="2_u3ibp"]
+[ext_resource type="Texture2D" uid="uid://o4bcdamupbae" path="res://aset/map/map2/data.jpeg" id="2_xgpfj"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="9_j80kk"]
 [ext_resource type="Shader" uid="uid://dt3mcblbj2mln" path="res://shader/crop_wave.gdshader" id="10_gj4o2"]
 [ext_resource type="Texture2D" uid="uid://bq1kyq4ntjpfu" path="res://aset/crops/Noodleaf/medusa.png" id="11_xuu2p"]
@@ -33,7 +33,7 @@ depth_near_scale = 0.12
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1573384842]
 scale = Vector2(0.8, 0.8)
-texture = ExtResource("2_u3ibp")
+texture = ExtResource("2_xgpfj")
 
 [node name="world" type="Node2D" parent="." unique_id=537839747]
 
@@ -105,11 +105,11 @@ polygon = PackedVector2Array(-64.27289, 33.9375, 984.7271, 27.9375, 1004.7271, -
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Border" unique_id=409120346]
 position = Vector2(354, 176)
-polygon = PackedVector2Array(57, -10, 146, 17, 101, 35, 64, 23, -27, 67, -59, 57, -133, 86, -164, 69)
+polygon = PackedVector2Array(74, -5, 146, 17, 122, 23, 97, 14, -32, 66, -63, 55)
 
 [node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Border" unique_id=626083206]
 position = Vector2(431, 62)
-polygon = PackedVector2Array(-455, -312, -429, -315, -16, -185, -109, -37, -117, -40, -117, -94, -367, -175, -456, -153)
+polygon = PackedVector2Array(-455, -312, -429, -315, -16, -185, -109, -37, -117, -40, -112, -94, -361, -177, -456, -153)
 
 [node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Border" unique_id=865538553]
 position = Vector2(-160, 100)

@@ -86,7 +86,7 @@ position = Vector2(131.15912, -6.700241)
 script = ExtResource("4_67ifn")
 target_scene = "uid://bjrlosevnp6a7"
 target_spawn = "From_Map_2"
-target_name = "Data Center"
+target_name = "Main Hall"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1143293670]
 shape = SubResource("CircleShape2D_2oftn")

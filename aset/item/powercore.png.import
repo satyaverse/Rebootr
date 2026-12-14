@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctiq06r64fu7l"
-path="res://.godot/imported/dc.jpeg-d7d705a44b41aa75cb53f4efdb83d8f1.ctex"
+uid="uid://ds5cr81el7syp"
+path="res://.godot/imported/powercore.png-3029e28672624c330da731c7ec9d547e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://aset/map/map2/dc.jpeg"
-dest_files=["res://.godot/imported/dc.jpeg-d7d705a44b41aa75cb53f4efdb83d8f1.ctex"]
+source_file="res://aset/item/powercore.png"
+dest_files=["res://.godot/imported/powercore.png-3029e28672624c330da731c7ec9d547e.ctex"]
 
 [params]
 

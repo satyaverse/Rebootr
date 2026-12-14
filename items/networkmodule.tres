@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bkaipnm6jvofi"]
+
+[ext_resource type="Texture2D" uid="uid://ck3dh1xques4o" path="res://aset/item/Network Module.png" id="1_pdlyi"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_v2jnb"]
+
+[resource]
+script = ExtResource("1_v2jnb")
+id = &"network_module"
+display_name = "Network Module"
+icon = ExtResource("1_pdlyi")
+description = "Keeps machines connected and information flowing."
+can_use = false
+buy_price = 500
+sell_price = 250
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

@@ -5,6 +5,8 @@ extends Area2D
 @export var target_name := ""
 ## Kosong = portal biasa. Terisi = terkunci sampai flag ini menyala (misal dari komputer).
 @export var flag_syarat := ""
+## Terkunci sampai quest ini selesai. Kosong = tanpa syarat quest. Boleh dipakai bersama flag.
+@export var quest_syarat: QuestData
 ## Dialog yang diputar saat portal terkunci. Kosong = diam saja.
 @export var dialog_terkunci: DialogData
 
@@ -16,7 +18,11 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 
 func _terbuka() -> bool:
-	return flag_syarat == "" or GameState.has_flag(flag_syarat)
+	if flag_syarat != "" and not GameState.has_flag(flag_syarat):
+		return false
+	if quest_syarat != null and not GameState.quest_selesai(quest_syarat.id):
+		return false
+	return true
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
