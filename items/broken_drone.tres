@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bd4j73e10hchg"]
 
-[ext_resource type="Texture2D" uid="uid://nee3c02oq5gq" path="res://aset/bot/drone_front.png" id="1_0pjsn"]
+[ext_resource type="Texture2D" uid="uid://dcho3u72s1uw8" path="res://aset/bot/drone/broken.png" id="1_0pjsn"]
 [ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_taphl"]
 
 [resource]

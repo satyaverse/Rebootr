@@ -79,6 +79,12 @@ func _ready() -> void:
 		InventoryUi.inventory.add_item(aurum, 50)
 	else:
 		push_warning("Item tidak ditemukan di ItemDB")
+		
+	var ts := ItemDB.get_item(&"seed_tomato")
+	if ts != null:
+		InventoryUi.inventory.add_item(ts, 4)
+	else:
+		push_warning("Item tidak ditemukan di ItemDB")
 	
 	var drone := ItemDB.get_item(&"broken_drone")
 	if drone != null:

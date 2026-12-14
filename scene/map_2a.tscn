@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjrlosevnp6a7"]
 
 [ext_resource type="Script" uid="uid://cdwill7kcbqxm" path="res://script/map_2.gd" id="1_84706"]
-[ext_resource type="Texture2D" uid="uid://b1qtkmtuq6q2t" path="res://aset/map/map2/2aa.jpeg" id="2_8p432"]
+[ext_resource type="Texture2D" uid="uid://b3kb1hlccrcx7" path="res://aset/map/map2/main.jpeg" id="2_84706"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_sba1c"]
 [ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="4_3c6bs"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="4_8p432"]
@@ -16,8 +16,8 @@
 
 [sub_resource type="Resource" id="Resource_xjtmb"]
 script = ExtResource("4_3c6bs")
-nama = "Bogel"
-teks = "The Merchant doesn't like strangers"
+nama = "Broto"
+teks = "The merchant doesn't like strangers"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_2oftn"]
@@ -58,6 +58,24 @@ script = ExtResource("5_4tksi")
 baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_qilww")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
+[sub_resource type="Resource" id="Resource_hrbn4"]
+script = ExtResource("4_3c6bs")
+nama = "Broto"
+teks = "Heading down? The elevator's broken."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_12lbe"]
+script = ExtResource("4_3c6bs")
+nama = "Broto"
+teks = "i can fix it, but i don't have power core
+"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_q01ev"]
+script = ExtResource("5_4tksi")
+baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_hrbn4"), SubResource("Resource_12lbe")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
 [sub_resource type="Resource" id="Resource_6sx16"]
 script = ExtResource("4_3c6bs")
 teks = ". . ."
@@ -94,47 +112,55 @@ shader_parameter/push_radius = 30.0
 shader_parameter/push_strength = 30.0
 shader_parameter/foot_offset = Vector2(0, 0)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_52e6d"]
-size = Vector2(243.76126, 15.999999)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_84706"]
+size = Vector2(351, 31)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_84706"]
+radius = 45.962215
 
 [node name="Map2a" type="Node2D" unique_id=1600933790]
 script = ExtResource("1_84706")
 override_camera_limit = true
-map_rect = Rect2i(-500, -280, 1000, 560)
-use_depth_scale = true
+map_rect = Rect2i(-530, -300, 1060, 600)
+map_title = "Data Center"
 depth_far_y = -100.0
 depth_near_y = 280.0
 depth_far_scale = 0.09
 depth_near_scale = 0.12
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1573384842]
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_8p432")
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_84706")
 
 [node name="world" type="Node2D" parent="." unique_id=537839747]
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("8_66d0v")]
-position = Vector2(468.81827, 57.545406)
+position = Vector2(51.674862, 42.333553)
 scale = Vector2(0.1, 0.1)
 script = ExtResource("4_84706")
 dialog_acak = Array[ExtResource("5_4tksi")]([SubResource("Resource_2oftn"), SubResource("Resource_52e6d"), SubResource("Resource_84706"), SubResource("Resource_qmuq2")])
 flip_h = true
 
+[node name="NPC4" parent="world" unique_id=509779025 instance=ExtResource("8_66d0v")]
+position = Vector2(140.85185, -102.745445)
+scale = Vector2(0.1, 0.1)
+dialog = SubResource("Resource_q01ev")
+
 [node name="NPC3" parent="world" unique_id=1876401435 instance=ExtResource("8_66d0v")]
-position = Vector2(418.81827, -121.19538)
+position = Vector2(485.41464, 1.4269255)
 scale = Vector2(0.1, 0.1)
 quest = ExtResource("13_6sx16")
 flip_h = true
 
 [node name="NPC2" parent="world" unique_id=636457396 instance=ExtResource("8_66d0v")]
-position = Vector2(-469.36346, 72.09086)
+position = Vector2(-493.94028, 57.939053)
 scale = Vector2(0.1, 0.1)
 dialog = SubResource("Resource_q1v41")
 shop = ExtResource("7_rgmvo")
 dialog_toko_terbuka = SubResource("Resource_3c6bs")
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_sba1c")]
-position = Vector2(167.99998, 16.278471)
+position = Vector2(351.90097, 73.32235)
 scale = Vector2(0.1, 0.1)
 speed = 200.0
 acceleration = 800.0
@@ -180,45 +206,49 @@ scale = Vector2(0.8620605, 0.70800775)
 texture = ExtResource("6_037sb")
 
 [node name="portal" type="Area2D" parent="." unique_id=768037417]
-position = Vector2(94, 270)
+position = Vector2(465.6159, 236.65958)
 script = ExtResource("4_8p432")
 target_scene = "uid://byjnaf24lgc6w"
 target_spawn = "From_Map_2a"
 target_name = "Research center"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="portal" unique_id=432704538]
-position = Vector2(-28.38063, -1.7371826)
-shape = SubResource("RectangleShape2D_52e6d")
+position = Vector2(-127.615906, 26.840424)
+shape = SubResource("RectangleShape2D_84706")
+
+[node name="portal2" type="Area2D" parent="." unique_id=1832976321]
+position = Vector2(263.3039, -106.738464)
+script = ExtResource("4_8p432")
+target_scene = "uid://cksng21plwfwr"
+target_spawn = "From_Map_2a"
+target_name = "Data Center"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="portal2" unique_id=596970039]
+position = Vector2(-0.4529419, 1.0444641)
+shape = SubResource("CircleShape2D_84706")
 
 [node name="From_Map_2" type="Marker2D" parent="." unique_id=1945628091]
-position = Vector2(60, 253)
+position = Vector2(409.71393, 243.31454)
+
+[node name="From_Map_2b" type="Marker2D" parent="." unique_id=927502837]
+position = Vector2(208.73291, -81.44946)
 
 [node name="Border" type="StaticBody2D" parent="." unique_id=1381863636]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Border" unique_id=498002624]
 position = Vector2(-465.7271, 256.0625)
-polygon = PackedVector2Array(-28.272888, -142.0625, 330.7271, 7.9375, 712.7271, 12.9375, 970.7271, -70.0625, 969.7271, 25.9375, -39.27289, 31.9375, -35.27289, -538.0625, 967.7271, -536.0625, 968.7271, -355.0625, 627.7271, -433.0625, 608.7271, -442.0625, 577.7271, -445.0625, 551.7271, -443.0625, 537.7271, -439.0625, 434.7271, -429.0625, 434.7271, -284.0625, 373.7271, -269.0625, 365.7271, -257.0625, 349.7271, -262.0625, 291.7271, -248.0625, 282.7271, -238.0625, 266.12756, -243.09099, -30.272888, -171.0625)
-
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Border" unique_id=1496570978]
-position = Vector2(455, -80)
-polygon = PackedVector2Array(46, -12, 54, 135, -94, 95, -46.622772, 39.15727, -45, 8)
+polygon = PackedVector2Array(45.72711, 34.9375, 984.7271, 27.9375, 988.3297, -65.36975, 940.7271, -81.0625, 986.7271, -105.0625, 994.7271, -231.0625, 1000.7271, 42.9375, -82.27289, 49.9375, -71.27289, -559.0625, 997.7271, -556.0625, 1002.7271, -230.0625, 828.7271, -282.0625, 820.7271, -302.0625, 782.7271, -313.0625, 782.7271, -337.0625, 684.7271, -364.0625, 628.9164, -347.48215, 496.7271, -383.0625, 390.7271, -329.0625, 156.72711, -264.0625, 103.72711, -274.0625, -60.27289, -228.0625, -63.27289, -113.0625, -4.272888, -84.0625, -62.79001, -63.190582, -63.29512, -30.106049)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Border" unique_id=409120346]
-position = Vector2(340.68304, 171.95125)
-polygon = PackedVector2Array(43.316956, -26.951248, 93.316956, -8.951248, 20.316956, 13.048752, 12.316956, 26.048752, -17.683044, 24.048752, -159.68304, 69.04875, -207.68304, 50.04875)
+position = Vector2(354, 176)
+polygon = PackedVector2Array(-26, -2, 43, 22, -55, 69, -129, 43)
 
-[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Border" unique_id=1916030372]
-position = Vector2(181, -106)
-polygon = PackedVector2Array(-36, -41, 171, 11, 102, 88, -41, 45, -99, 46, -205, 71, -210, -74, -81, -39)
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Border" unique_id=626083206]
+position = Vector2(431, 62)
+polygon = PackedVector2Array(-3, 19, 35, 30, -51, 64, -89, 51)
 
-[node name="stairborder" type="StaticBody2D" parent="." unique_id=386381352]
-position = Vector2(298.71832, 36.161896)
-
-[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="stairborder" unique_id=1586941403]
-polygon = PackedVector2Array(112.28168, -106.161896, 109.28168, -83.161896, -34.718323, 90.838104, -54.718323, 96.838104)
-
-[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="stairborder" unique_id=553639232]
-position = Vector2(-68.71832, -22.161896)
-polygon = PackedVector2Array(115, -104, 119, -101, -50, 96, -56, 95)
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Border" unique_id=865538553]
+position = Vector2(-317, 161)
+polygon = PackedVector2Array(12, -30, 174.99902, 38.077667, 118, 61, -42, -6)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_037sb")]

@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://cksng21plwfwr"]
+
+[ext_resource type="Script" uid="uid://cdwill7kcbqxm" path="res://script/map_2.gd" id="1_ihsq2"]
+[ext_resource type="Texture2D" uid="uid://ctiq06r64fu7l" path="res://aset/map/map2/dc.jpeg" id="2_u3ibp"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="9_j80kk"]
+[ext_resource type="Shader" uid="uid://dt3mcblbj2mln" path="res://shader/crop_wave.gdshader" id="10_gj4o2"]
+[ext_resource type="Texture2D" uid="uid://bq1kyq4ntjpfu" path="res://aset/crops/Noodleaf/medusa.png" id="11_xuu2p"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="12_r3rv7"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="13_4rei6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2oftn"]
+shader = ExtResource("10_gj4o2")
+shader_parameter/wave_px = 3.0
+shader_parameter/wave_freq = 8.0
+shader_parameter/wave_speed = 3.0
+shader_parameter/wave_phase_scale = 0.02
+shader_parameter/push_radius = 30.0
+shader_parameter/push_strength = 30.0
+shader_parameter/foot_offset = Vector2(0, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_84706"]
+radius = 45.962215
+
+[node name="Map2b" type="Node2D" unique_id=1600933790]
+script = ExtResource("1_ihsq2")
+override_camera_limit = true
+map_rect = Rect2i(-540, -300, 1080, 600)
+map_title = "Data Center"
+depth_far_y = -100.0
+depth_near_y = 280.0
+depth_far_scale = 0.09
+depth_near_scale = 0.12
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1573384842]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_u3ibp")
+
+[node name="world" type="Node2D" parent="." unique_id=537839747]
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("9_j80kk")]
+position = Vector2(351.90097, 73.32235)
+scale = Vector2(0.1, 0.1)
+speed = 200.0
+acceleration = 800.0
+friction = 600.0
+low_health_speed_multiplier = 0.5
+glow_time = 0.7
+glow_peak = 0.8
+
+[node name="Node2D" type="Node2D" parent="." unique_id=608616788]
+visible = false
+material = SubResource("ShaderMaterial_2oftn")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1073444824]
+use_parent_material = true
+position = Vector2(-265, 280)
+scale = Vector2(0.70605475, 0.6464844)
+texture = ExtResource("11_xuu2p")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D" unique_id=547308854]
+use_parent_material = true
+position = Vector2(-371, 237)
+scale = Vector2(0.7553711, 0.7666016)
+texture = ExtResource("11_xuu2p")
+flip_h = true
+
+[node name="Sprite2D6" type="Sprite2D" parent="Node2D" unique_id=2140658403]
+use_parent_material = true
+position = Vector2(-471.00003, 224.00002)
+scale = Vector2(0.7553711, 0.63476545)
+texture = ExtResource("11_xuu2p")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Node2D" unique_id=210658848]
+use_parent_material = true
+position = Vector2(355, 309)
+scale = Vector2(0.7553711, 0.63476545)
+texture = ExtResource("11_xuu2p")
+flip_h = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="Node2D" unique_id=849825262]
+use_parent_material = true
+position = Vector2(469, 273)
+scale = Vector2(0.8620605, 0.70800775)
+texture = ExtResource("11_xuu2p")
+
+[node name="portal" type="Area2D" parent="." unique_id=768037417]
+position = Vector2(363.12885, -195.91547)
+script = ExtResource("12_r3rv7")
+target_scene = "uid://bjrlosevnp6a7"
+target_spawn = "From_Map_2b"
+target_name = "Main Hall"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="portal" unique_id=432704538]
+position = Vector2(-0.4529419, 1.0444641)
+shape = SubResource("CircleShape2D_84706")
+
+[node name="From_Map_2a" type="Marker2D" parent="." unique_id=1945628091]
+position = Vector2(381.76288, -161.30945)
+
+[node name="Border" type="StaticBody2D" parent="." unique_id=1381863636]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Border" unique_id=498002624]
+position = Vector2(-465.7271, 256.0625)
+polygon = PackedVector2Array(-64.27289, 33.9375, 984.7271, 27.9375, 1004.7271, -211.0625, 1000.7271, 42.9375, -82.27289, 49.9375, -71.27289, -559.0625, 997.7271, -556.0625, 1002.7271, -230.0625, 996.7271, -387.0625, 553.7271, -520.0625, 478.7271, -505.0625, 433.7271, -514.0625, 435.7271, -343.0625, 402.7271, -319.0625, 348.7271, -295.0625, 336.7271, -274.0625, 310.7857, -285.11493, 272.7271, -271.0625, 245.72711, -251.0625, 216.72711, -254.0625, 145.72711, -239.0625, 107.72711, -255.0625, -61.27289, -195.0625)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Border" unique_id=409120346]
+position = Vector2(354, 176)
+polygon = PackedVector2Array(57, -10, 146, 17, 101, 35, 64, 23, -27, 67, -59, 57, -133, 86, -164, 69)
+
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Border" unique_id=626083206]
+position = Vector2(431, 62)
+polygon = PackedVector2Array(-455, -312, -429, -315, -16, -185, -109, -37, -117, -40, -117, -94, -367, -175, -456, -153)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Border" unique_id=865538553]
+position = Vector2(-160, 100)
+polygon = PackedVector2Array(13, -28, 245, 60, 181, 82, -40, -14)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Border" unique_id=803576330]
+position = Vector2(-32, 49)
+polygon = PackedVector2Array(13, -28, 237, 62, 179, 83, -40, -14)
+
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Border" unique_id=1874197074]
+position = Vector2(72, 9)
+polygon = PackedVector2Array(13, -28, 201, 54, 226, 76, 206, 84, 162, 71, -40, -14)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Border" unique_id=1091764029]
+position = Vector2(468.2779, 14.382538)
+polygon = PackedVector2Array(25.722107, -160.38254, 70.72211, -111.38254, 71.72211, 53.617462, -21.277893, 17.617462, -77.27789, 34.617462, -92.27789, 29.617462, 8.722107, -128.38254, 10.722107, -146.38254)
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("13_4rei6")]
