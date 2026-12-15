@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://vtiwim6g5bae"]
+
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="1_fx3og"]
+[ext_resource type="Script" uid="uid://dm5j8igtilxgq" path="res://script/quest_data.gd" id="1_med3w"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="2_aiatt"]
+[ext_resource type="Resource" uid="uid://bkaipnm6jvofi" path="res://items/networkmodule.tres" id="3_a7qn2"]
+
+[sub_resource type="Resource" id="Resource_a7qn2"]
+script = ExtResource("1_fx3og")
+nama = "{nama}"
+teks = "Looks like I need to replace its network module to get it back online"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_aiatt"]
+script = ExtResource("2_aiatt")
+baris = Array[ExtResource("1_fx3og")]([SubResource("Resource_a7qn2")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_weljo"]
+script = ExtResource("1_fx3og")
+nama = "{nama}"
+teks = "Success! Another machine brought back to life. I'm getting pretty good at this!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_ldysn"]
+script = ExtResource("2_aiatt")
+baris = Array[ExtResource("1_fx3og")]([SubResource("Resource_weljo")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_rqa0h"]
+script = ExtResource("1_fx3og")
+nama = "{nama}"
+teks = "It's back online! Something about this device feels familiar."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_wefw5"]
+script = ExtResource("2_aiatt")
+baris = Array[ExtResource("1_fx3og")]([SubResource("Resource_rqa0h")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_7lu2a"]
+script = ExtResource("1_fx3og")
+nama = "{nama}"
+teks = "Here's another broken device."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_fx3og"]
+script = ExtResource("1_fx3og")
+nama = "{nama}"
+teks = "Looks like I need to replace its network module to get it back online"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_wojjo"]
+script = ExtResource("2_aiatt")
+baris = Array[ExtResource("1_fx3og")]([SubResource("Resource_7lu2a"), SubResource("Resource_fx3og")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[resource]
+script = ExtResource("1_med3w")
+id = &"back_online_3"
+item_diminta = ExtResource("3_a7qn2")
+dialog_tawaran = SubResource("Resource_wojjo")
+dialog_berjalan = SubResource("Resource_aiatt")
+dialog_selesai = SubResource("Resource_ldysn")
+dialog_sesudah = SubResource("Resource_wefw5")
+metadata/_custom_type_script = "uid://dm5j8igtilxgq"

@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://b4bghshq5hcq1" path="res://aset/map/map0/bg.png" id="2_7unvb"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_cowo5"]
 [ext_resource type="PackedScene" uid="uid://b34ggylaq0ox2" path="res://scene/checkpoint.tscn" id="4_i8sn6"]
-[ext_resource type="Resource" uid="uid://bthobumhawtj0" path="res://quest/back_online_1.tres" id="5_pp5p7"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="6_nhj85"]
 [ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="7_wehia"]
 [ext_resource type="Resource" uid="uid://diy2a5ii5q02t" path="res://Dialog/neko.tres" id="8_47xef"]
@@ -124,7 +123,6 @@ target_scene = "uid://xf21y83nw8gh"
 target_spawn = "From_Map_0"
 target_name = "Research Field"
 flag_syarat = "warehouse_com"
-quest_syarat = ExtResource("5_pp5p7")
 dialog_terkunci = SubResource("Resource_o4p8y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=260509561]
@@ -137,6 +135,12 @@ y_sort_enabled = true
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_cowo5")]
 position = Vector2(57, 40.999996)
 scale = Vector2(0.1, 0.1)
+speed = 200.0
+acceleration = 800.0
+friction = 600.0
+low_health_speed_multiplier = 0.5
+glow_time = 0.7
+glow_peak = 0.8
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("7_wehia")]
 position = Vector2(-188, 55.999996)

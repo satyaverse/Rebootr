@@ -68,6 +68,24 @@ func _ready() -> void:
 	else:
 		push_warning("Item tidak ditemukan di ItemDB")
 		
+	var cb := ItemDB.get_item(&"circuit_board")
+	if cb != null:
+		InventoryUi.inventory.add_item(cb, 1)
+	else:
+		push_warning("Item tidak ditemukan di ItemDB")
+	
+	var pc := ItemDB.get_item(&"powercore")
+	if pc != null:
+		InventoryUi.inventory.add_item(pc, 1)
+	else:
+		push_warning("Item tidak ditemukan di ItemDB")
+	
+	var nm := ItemDB.get_item(&"network_module")
+	if nm != null:
+		InventoryUi.inventory.add_item(nm, 1)
+	else:
+		push_warning("Item tidak ditemukan di ItemDB")
+		
 	var questturnip := ItemDB.get_item(&"quest_turnip")
 	if questturnip != null:
 		InventoryUi.inventory.add_item(questturnip, 1)

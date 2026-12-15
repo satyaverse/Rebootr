@@ -63,7 +63,7 @@ metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [resource]
 script = ExtResource("1_yqwdw")
-id = &"back_online"
+id = &"back_online_1"
 item_diminta = ExtResource("1_6qm3h")
 dialog_tawaran = SubResource("Resource_g0x4u")
 dialog_berjalan = SubResource("Resource_alujk")

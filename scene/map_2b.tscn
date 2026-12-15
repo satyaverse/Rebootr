@@ -2,11 +2,19 @@
 
 [ext_resource type="Script" uid="uid://cdwill7kcbqxm" path="res://script/map_2.gd" id="1_ihsq2"]
 [ext_resource type="Texture2D" uid="uid://o4bcdamupbae" path="res://aset/map/map2/data.jpeg" id="2_xgpfj"]
+[ext_resource type="Script" uid="uid://baqaexdrhc46x" path="res://script/ending_server.gd" id="8_evrx8"]
+[ext_resource type="Script" uid="uid://dm5j8igtilxgq" path="res://script/quest_data.gd" id="9_ihsq2"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="9_j80kk"]
+[ext_resource type="Resource" uid="uid://bthobumhawtj0" path="res://quest/back_online_1.tres" id="10_c6sc6"]
 [ext_resource type="Shader" uid="uid://dt3mcblbj2mln" path="res://shader/crop_wave.gdshader" id="10_gj4o2"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="11_g11mo"]
 [ext_resource type="Texture2D" uid="uid://bq1kyq4ntjpfu" path="res://aset/crops/Noodleaf/medusa.png" id="11_xuu2p"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="12_flrwf"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="12_r3rv7"]
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="13_4rei6"]
+[ext_resource type="Script" uid="uid://bt3hvq1e4mo48" path="res://script/quest_point.gd" id="13_c6sc6"]
+[ext_resource type="Resource" uid="uid://b84bxc0frbt5m" path="res://quest/back_online_2.tres" id="14_g11mo"]
+[ext_resource type="Resource" uid="uid://vtiwim6g5bae" path="res://quest/back_online_3.tres" id="15_g11mo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2oftn"]
 shader = ExtResource("10_gj4o2")
@@ -20,6 +28,37 @@ shader_parameter/foot_offset = Vector2(0, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_84706"]
 radius = 45.962215
+
+[sub_resource type="Resource" id="Resource_52e6d"]
+script = ExtResource("11_g11mo")
+nama = "{nama}"
+teks = "Time to bring this thing back online."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_xjtmb"]
+script = ExtResource("11_g11mo")
+nama = "{nama}"
+teks = "Once I get this working again, I might remember everything."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_2oftn"]
+script = ExtResource("12_flrwf")
+baris = Array[ExtResource("11_g11mo")]([SubResource("Resource_52e6d"), SubResource("Resource_xjtmb")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_q01ev"]
+script = ExtResource("11_g11mo")
+nama = "{nama}"
+teks = "System restored. Now, let's see what's inside."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_xsq07"]
+script = ExtResource("12_flrwf")
+baris = Array[ExtResource("11_g11mo")]([SubResource("Resource_q01ev")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
+radius = 23.769314
 
 [node name="Map2b" type="Node2D" unique_id=1600933790]
 script = ExtResource("1_ihsq2")
@@ -113,7 +152,7 @@ polygon = PackedVector2Array(-455, -312, -429, -315, -16, -185, -109, -37, -117,
 
 [node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Border" unique_id=865538553]
 position = Vector2(-160, 100)
-polygon = PackedVector2Array(13, -28, 245, 60, 181, 82, -40, -14)
+polygon = PackedVector2Array(13, -28, 209, 48, 221, 67, 181, 82, -40, -14)
 
 [node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Border" unique_id=803576330]
 position = Vector2(-32, 49)
@@ -121,10 +160,39 @@ polygon = PackedVector2Array(13, -28, 237, 62, 179, 83, -40, -14)
 
 [node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Border" unique_id=1874197074]
 position = Vector2(72, 9)
-polygon = PackedVector2Array(13, -28, 201, 54, 226, 76, 206, 84, 162, 71, -40, -14)
+polygon = PackedVector2Array(13, -28, 201, 48, 226, 76, 206, 84, 162, 71, -40, -14)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Border" unique_id=1091764029]
 position = Vector2(468.2779, 14.382538)
 polygon = PackedVector2Array(25.722107, -160.38254, 70.72211, -111.38254, 71.72211, 53.617462, -21.277893, 17.617462, -77.27789, 34.617462, -92.27789, 29.617462, 8.722107, -128.38254, 10.722107, -146.38254)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("13_4rei6")]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1269016950]
+position = Vector2(-98.5596, -37.257446)
+script = ExtResource("8_evrx8")
+quest_syarat = Array[ExtResource("9_ihsq2")]([ExtResource("10_c6sc6"), ExtResource("14_g11mo"), ExtResource("15_g11mo")])
+dialog_rusak = SubResource("Resource_2oftn")
+dialog_ending = SubResource("Resource_xsq07")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=2046702119]
+position = Vector2(7.559601, 17.257446)
+polygon = PackedVector2Array(33.5596, -55.742554, 71, -38, -189.4404, 49.257446, -226.4404, 31.257446)
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=11251255]
+position = Vector2(-17.417603, 146.81464)
+script = ExtResource("13_c6sc6")
+quest = ExtResource("14_g11mo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=591403260]
+position = Vector2(-5.350189, 13.454468)
+shape = SubResource("CircleShape2D_2oftn")
+
+[node name="Area2D3" type="Area2D" parent="." unique_id=1881851208]
+position = Vector2(242.29318, 23.068024)
+script = ExtResource("13_c6sc6")
+quest = ExtResource("15_g11mo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1137069551]
+position = Vector2(10.8228, 29.122772)
+shape = SubResource("CircleShape2D_2oftn")
