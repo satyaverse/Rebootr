@@ -46,6 +46,17 @@ script = ExtResource("12_flrwf")
 baris = Array[ExtResource("11_g11mo")]([SubResource("Resource_52e6d"), SubResource("Resource_xjtmb")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
+[sub_resource type="Resource" id="Resource_pp5p7"]
+script = ExtResource("11_g11mo")
+nama = "{nama}"
+teks = "“It needs a passkey. I wonder who might know it?”"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_7unvb"]
+script = ExtResource("12_flrwf")
+baris = Array[ExtResource("11_g11mo")]([SubResource("Resource_pp5p7")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
 [sub_resource type="Resource" id="Resource_q01ev"]
 script = ExtResource("11_g11mo")
 nama = "{nama}"
@@ -173,6 +184,7 @@ position = Vector2(-98.5596, -37.257446)
 script = ExtResource("8_evrx8")
 quest_syarat = Array[ExtResource("9_ihsq2")]([ExtResource("10_c6sc6"), ExtResource("14_g11mo"), ExtResource("15_g11mo")])
 dialog_rusak = SubResource("Resource_2oftn")
+dialog_passkey = SubResource("Resource_7unvb")
 dialog_ending = SubResource("Resource_xsq07")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=2046702119]

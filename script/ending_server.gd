@@ -1,9 +1,13 @@
 extends Area2D
 
-## Tiga quest (power, circuit, network). Server menyala kalau semuanya selesai.
+## Tiga quest awal (power, circuit, network). Fase passkey baru muncul setelah semuanya selesai.
 @export var quest_syarat: Array[QuestData] = []
-## Dialog saat belum semua quest selesai. Contoh: "I need repair first."
+## Quest ke-4 (passkey). Boleh dikerjakan kapan saja, tapi server baru menghitungnya setelah tiga quest awal selesai.
+@export var quest_passkey: QuestData
+## Dialog saat belum semua quest awal selesai. Contoh: "I need repair first."
 @export var dialog_rusak: DialogData
+## Dialog saat tiga quest awal selesai tapi quest passkey belum. Contoh: "I need a passkey."
+@export var dialog_passkey: DialogData
 ## Dialog saat semua quest selesai, diputar sebelum ending.
 @export var dialog_ending: DialogData
 ## Scene ending. Kosong = hanya dialog (ending dibuat nanti).
@@ -20,13 +24,17 @@ func _ready() -> void:
 	set_process_unhandled_input(false)
 
 
-func _semua_selesai() -> bool:
+func _awal_selesai() -> bool:
 	if quest_syarat.is_empty():
 		return false
 	for q in quest_syarat:
 		if q == null or not GameState.quest_selesai(q.id):
 			return false
 	return true
+
+
+func _passkey_selesai() -> bool:
+	return quest_passkey != null and GameState.quest_selesai(quest_passkey.id)
 
 
 # ---------------- SENSOR PLAYER ----------------
@@ -79,13 +87,15 @@ func _interaksi() -> void:
 	_busy = true
 	_update_bubble()
 
-	if _semua_selesai():
+	if not _awal_selesai():
+		await _putar_dialog(dialog_rusak)
+	elif not _passkey_selesai():
+		await _putar_dialog(dialog_passkey)
+	else:
 		await _putar_dialog(dialog_ending)
 		if ending_scene != "" and ResourceLoader.exists(ending_scene):
 			SceneTransition.change_scene(ending_scene, "")
 			return   # _busy tetap true, scene berganti
-	else:
-		await _putar_dialog(dialog_rusak)
 
 	await get_tree().process_frame
 	_busy = false
