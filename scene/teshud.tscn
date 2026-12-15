@@ -8,6 +8,7 @@
 radius = 90.0
 
 [node name="HUD" type="CanvasLayer" unique_id=1345747912]
+visible = false
 script = ExtResource("1_ur68m")
 metadata/_edit_vertical_guides_ = [-230.0]
 

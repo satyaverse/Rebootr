@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://byq2swyf8p2f8"]
+
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="1_jlfqs"]
+[ext_resource type="Script" uid="uid://dm5j8igtilxgq" path="res://script/quest_data.gd" id="1_y6mjn"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="2_o7ayr"]
+[ext_resource type="Resource" uid="uid://hymi1l7rxynd" path="res://items/booberry.tres" id="3_cened"]
+
+[sub_resource type="Resource" id="Resource_o7ayr"]
+script = ExtResource("1_jlfqs")
+nama = "Poci"
+teks = ". . . . . . "
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_jlfqs"]
+script = ExtResource("2_o7ayr")
+baris = Array[ExtResource("1_jlfqs")]([SubResource("Resource_o7ayr")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_dbktw"]
+script = ExtResource("1_jlfqs")
+nama = "Poci"
+teks = "Mmm.. i like this !"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_kinx5"]
+script = ExtResource("1_jlfqs")
+nama = "Poci"
+teks = "You are good, now i'll tell you a secret."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_pm7j2"]
+script = ExtResource("1_jlfqs")
+nama = "Poci"
+teks = "The password is 1234"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_cened"]
+script = ExtResource("2_o7ayr")
+baris = Array[ExtResource("1_jlfqs")]([SubResource("Resource_dbktw"), SubResource("Resource_kinx5"), SubResource("Resource_pm7j2")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_k7fll"]
+script = ExtResource("1_jlfqs")
+nama = "Poci"
+teks = "The password is 1234"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_ujfhe"]
+script = ExtResource("2_o7ayr")
+baris = Array[ExtResource("1_jlfqs")]([SubResource("Resource_k7fll")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_dadqg"]
+script = ExtResource("1_jlfqs")
+nama = "Poci"
+teks = ". . . . . . ."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_jda3p"]
+script = ExtResource("2_o7ayr")
+baris = Array[ExtResource("1_jlfqs")]([SubResource("Resource_dadqg")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[resource]
+script = ExtResource("1_y6mjn")
+id = &"berry"
+item_diminta = ExtResource("3_cened")
+dialog_tawaran = SubResource("Resource_jda3p")
+dialog_berjalan = SubResource("Resource_jlfqs")
+dialog_selesai = SubResource("Resource_cened")
+dialog_sesudah = SubResource("Resource_ujfhe")
+metadata/_custom_type_script = "uid://dm5j8igtilxgq"

@@ -80,6 +80,12 @@ func _ready() -> void:
 	else:
 		push_warning("Item tidak ditemukan di ItemDB")
 	
+	var bb := ItemDB.get_item(&"boo_berry")
+	if bb != null:
+		InventoryUi.inventory.add_item(bb, 1)
+	else:
+		push_warning("Item tidak ditemukan di ItemDB")
+	
 	var nm := ItemDB.get_item(&"network_module")
 	if nm != null:
 		InventoryUi.inventory.add_item(nm, 1)

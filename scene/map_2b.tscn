@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="12_r3rv7"]
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="13_4rei6"]
 [ext_resource type="Script" uid="uid://bt3hvq1e4mo48" path="res://script/quest_point.gd" id="13_c6sc6"]
+[ext_resource type="Resource" uid="uid://byq2swyf8p2f8" path="res://quest/berry.tres" id="13_flrwf"]
 [ext_resource type="Resource" uid="uid://b84bxc0frbt5m" path="res://quest/back_online_2.tres" id="14_g11mo"]
 [ext_resource type="Resource" uid="uid://vtiwim6g5bae" path="res://quest/back_online_3.tres" id="15_g11mo"]
 
@@ -57,15 +58,21 @@ script = ExtResource("12_flrwf")
 baris = Array[ExtResource("11_g11mo")]([SubResource("Resource_pp5p7")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
+[sub_resource type="Resource" id="Resource_jlfqs"]
+script = ExtResource("11_g11mo")
+nama = "{nama}"
+teks = "Enter pass 1234 . . ."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
 [sub_resource type="Resource" id="Resource_q01ev"]
 script = ExtResource("11_g11mo")
 nama = "{nama}"
-teks = "System restored. Now, let's see what's inside."
+teks = "System restored ! Now, let's see what's inside."
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_xsq07"]
 script = ExtResource("12_flrwf")
-baris = Array[ExtResource("11_g11mo")]([SubResource("Resource_q01ev")])
+baris = Array[ExtResource("11_g11mo")]([SubResource("Resource_jlfqs"), SubResource("Resource_q01ev")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
@@ -183,6 +190,7 @@ polygon = PackedVector2Array(25.722107, -160.38254, 70.72211, -111.38254, 71.722
 position = Vector2(-98.5596, -37.257446)
 script = ExtResource("8_evrx8")
 quest_syarat = Array[ExtResource("9_ihsq2")]([ExtResource("10_c6sc6"), ExtResource("14_g11mo"), ExtResource("15_g11mo")])
+quest_passkey = ExtResource("13_flrwf")
 dialog_rusak = SubResource("Resource_2oftn")
 dialog_passkey = SubResource("Resource_7unvb")
 dialog_ending = SubResource("Resource_xsq07")
