@@ -11,11 +11,12 @@
 [ext_resource type="Resource" uid="uid://bthobumhawtj0" path="res://quest/back_online_1.tres" id="7_84706"]
 [ext_resource type="Resource" uid="uid://bubyj5o7n2ava" path="res://shops/shop_slime.tres" id="7_rgmvo"]
 [ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="8_66d0v"]
+[ext_resource type="Script" uid="uid://sv606lj0a6w" path="res://script/npc_walker.gd" id="8_84706"]
 [ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="13_6sx16"]
 
 [sub_resource type="Resource" id="Resource_xjtmb"]
 script = ExtResource("4_3c6bs")
-nama = "Broto"
+nama = "Bogel"
 teks = "The merchant doesn't like strangers"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
@@ -59,6 +60,27 @@ metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="Resource" id="Resource_q01ev"]
 script = ExtResource("5_4tksi")
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_cwe1k"]
+script = ExtResource("4_3c6bs")
+nama = "Broto"
+teks = "Done, now you can use it"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_vnj7o"]
+script = ExtResource("5_4tksi")
+baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_cwe1k")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_w0cep"]
+script = ExtResource("4_3c6bs")
+teks = "Oi"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_37bvx"]
+script = ExtResource("5_4tksi")
+baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_w0cep")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="Resource" id="Resource_6sx16"]
@@ -127,15 +149,30 @@ script = ExtResource("4_84706")
 dialog_acak = Array[ExtResource("5_4tksi")]([SubResource("Resource_2oftn"), SubResource("Resource_52e6d"), SubResource("Resource_84706"), SubResource("Resource_qmuq2")])
 flip_h = true
 
+[node name="Node" type="Node" parent="world/NPC" unique_id=735650337 node_paths=PackedStringArray("rute")]
+script = ExtResource("8_84706")
+rute = NodePath("../../../RuteNPC2")
+speed = 40.0
+tunggu = 2.0
+asset_menghadap_kanan = true
+
 [node name="NPC4" parent="world" unique_id=509779025 instance=ExtResource("8_66d0v")]
 position = Vector2(140.85185, -102.745445)
 scale = Vector2(0.1, 0.1)
 dialog = SubResource("Resource_q01ev")
 quest = ExtResource("7_84706")
+jeda_hitam = true
+jeda_dialog = SubResource("Resource_vnj7o")
+
+[node name="Node" type="Node" parent="world/NPC4" unique_id=1657367377 node_paths=PackedStringArray("rute")]
+script = ExtResource("8_84706")
+rute = NodePath("../../../RuteNPC")
+asset_menghadap_kanan = true
 
 [node name="NPC3" parent="world" unique_id=1876401435 instance=ExtResource("8_66d0v")]
 position = Vector2(485.41464, 1.4269255)
 scale = Vector2(0.1, 0.1)
+dialog = SubResource("Resource_37bvx")
 quest = ExtResource("13_6sx16")
 flip_h = true
 
@@ -184,7 +221,7 @@ shape = SubResource("CircleShape2D_84706")
 position = Vector2(409.71393, 243.31454)
 
 [node name="From_Map_2b" type="Marker2D" parent="." unique_id=927502837]
-position = Vector2(208.73291, -81.44946)
+position = Vector2(254, -76)
 
 [node name="Border" type="StaticBody2D" parent="." unique_id=1381863636]
 
@@ -205,3 +242,39 @@ position = Vector2(-317, 161)
 polygon = PackedVector2Array(12, -30, 174.99902, 38.077667, 118, 61, -42, -6)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_037sb")]
+
+[node name="RuteNPC" type="Node2D" parent="." unique_id=1894581614]
+position = Vector2(127.06122, -60.295868)
+
+[node name="Marker2D" type="Marker2D" parent="RuteNPC" unique_id=988635185]
+position = Vector2(67.53882, -32.821884)
+
+[node name="Marker2D2" type="Marker2D" parent="RuteNPC" unique_id=499823914]
+position = Vector2(-28.307243, -28.156815)
+
+[node name="RuteNPC2" type="Node2D" parent="." unique_id=798095237]
+position = Vector2(28.241837, 62.947235)
+
+[node name="Marker2D" type="Marker2D" parent="RuteNPC2" unique_id=1570839399]
+position = Vector2(134.11899, 36.63437)
+
+[node name="Marker2D5" type="Marker2D" parent="RuteNPC2" unique_id=1952592498]
+position = Vector2(178.2044, -13.039337)
+
+[node name="Marker2D2" type="Marker2D" parent="RuteNPC2" unique_id=1643485750]
+position = Vector2(111.1449, -58.98752)
+
+[node name="Marker2D7" type="Marker2D" parent="RuteNPC2" unique_id=1251377054]
+position = Vector2(14.281189, -68.92226)
+
+[node name="Marker2D3" type="Marker2D" parent="RuteNPC2" unique_id=1548330874]
+position = Vector2(-86.30806, -60.229355)
+
+[node name="Marker2D6" type="Marker2D" parent="RuteNPC2" unique_id=104042420]
+position = Vector2(-135.36082, -13.039337)
+
+[node name="Marker2D4" type="Marker2D" parent="RuteNPC2" unique_id=597595510]
+position = Vector2(-93.13818, 37.25528)
+
+[node name="Marker2D8" type="Marker2D" parent="RuteNPC2" unique_id=188681562]
+position = Vector2(13.660278, 49.673706)

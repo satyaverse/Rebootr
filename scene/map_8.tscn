@@ -5,8 +5,22 @@
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_kkacl"]
 [ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="4_phyna"]
 [ext_resource type="Resource" uid="uid://byq2swyf8p2f8" path="res://quest/berry.tres" id="5_w6c7b"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="6_dbyrm"]
+[ext_resource type="Script" uid="uid://sv606lj0a6w" path="res://script/npc_walker.gd" id="6_q03ub"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="7_w2k24"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="13_4yk47"]
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="14_65xae"]
+
+[sub_resource type="Resource" id="Resource_7p07x"]
+script = ExtResource("6_dbyrm")
+nama = "Broto"
+teks = "Done, you can use it now."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_ljx2r"]
+script = ExtResource("7_w2k24")
+baris = Array[ExtResource("6_dbyrm")]([SubResource("Resource_7p07x")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52e6d"]
 size = Vector2(32.262726, 207.04901)
@@ -29,7 +43,7 @@ texture = ExtResource("2_2anht")
 y_sort_enabled = true
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_kkacl")]
-position = Vector2(284.2523, 38.847256)
+position = Vector2(-115.99999, 127.54427)
 scale = Vector2(0.1, 0.1)
 speed = 200.0
 acceleration = 800.0
@@ -39,9 +53,15 @@ glow_time = 0.7
 glow_peak = 0.8
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("4_phyna")]
-position = Vector2(-305.99997, 180.54427)
+position = Vector2(-252.99998, 171.54427)
 scale = Vector2(0.1, 0.1)
 quest = ExtResource("5_w6c7b")
+jeda_dialog = SubResource("Resource_ljx2r")
+
+[node name="Node" type="Node" parent="world/NPC" unique_id=1691988025 node_paths=PackedStringArray("rute")]
+script = ExtResource("6_q03ub")
+rute = NodePath("../../../RuteNPC2")
+asset_menghadap_kanan = true
 
 [node name="Portal" type="Area2D" parent="." unique_id=2073155873]
 position = Vector2(405.66357, -79.20169)
@@ -79,3 +99,15 @@ position = Vector2(-305, 282)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2090054305]
 position = Vector2(-126, 16)
 polygon = PackedVector2Array(-9, 28, 690, 29, 853, -63, 699, -125, 865, -255, 863, -469, 888, 48, -28, 52, -27, -640, 891, -648, 887, -444, 736.21045, -522.60254, 715, -583, 268, -587, 147, -572, 46, -573, 48, -522, 16, -482, 21, -403, 135, -383, -9, -357, -6, -129, 73, -112, -9, -76)
+
+[node name="RuteNPC2" type="Node2D" parent="." unique_id=1868214395]
+position = Vector2(-212, 87.54428)
+
+[node name="Marker2D" type="Marker2D" parent="RuteNPC2" unique_id=706938666]
+position = Vector2(52, 135)
+
+[node name="Marker2D2" type="Marker2D" parent="RuteNPC2" unique_id=906492330]
+position = Vector2(-117, 116)
+
+[node name="Marker2D3" type="Marker2D" parent="RuteNPC2" unique_id=1826512829]
+position = Vector2(-64, 27)

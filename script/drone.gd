@@ -33,6 +33,18 @@ var _time := 0.0
 var _snapped := false   # true kalau sudah dipindah ke dekat player yang sekarang
 var _work_pos := Vector2.INF   # INF = mode biasa (mengikuti player)
 
+var _ditahan := false   # true = drone disembunyikan dulu walau quest sudah selesai
+
+## Dipanggil dari skrip lain: sembunyikan drone sampai lepas_tahan() dipanggil.
+func tahan() -> void:
+	_ditahan = true
+	visible = false
+	_snapped = false
+
+## Dipanggil dari skrip lain: drone boleh muncul (langsung loncat ke dekat player).
+func lepas_tahan() -> void:
+	_ditahan = false
+
 func _ready() -> void:
 	z_index = 1
 	scale = Vector2.ONE * drone_size
@@ -102,7 +114,7 @@ func water_fx(duration := 1.0) -> void:
 
 func _process(delta: float) -> void:
 	# Drone belum aktif sebelum quest perbaikan selesai
-	if quest_syarat != &"" and not GameState.quest_selesai(quest_syarat):
+	if _ditahan or (quest_syarat != &"" and not GameState.quest_selesai(quest_syarat)):
 		visible = false
 		_snapped = false
 		_work_pos = Vector2.INF

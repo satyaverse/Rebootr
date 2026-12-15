@@ -19,7 +19,7 @@ metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 [sub_resource type="Resource" id="Resource_weljo"]
 script = ExtResource("1_fx3og")
 nama = "{nama}"
-teks = "Success! Another machine brought back to life. I'm getting pretty good at this!"
+teks = "It's back online! Something about this device feels familiar."
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_ldysn"]
@@ -30,7 +30,7 @@ metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 [sub_resource type="Resource" id="Resource_rqa0h"]
 script = ExtResource("1_fx3og")
 nama = "{nama}"
-teks = "It's back online! Something about this device feels familiar."
+teks = "It's back online."
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_wefw5"]

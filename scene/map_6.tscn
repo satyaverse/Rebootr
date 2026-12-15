@@ -46,6 +46,29 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Resource" id="Resource_66d0v"]
+script = ExtResource("6_kpoan")
+nama = "Armaz"
+teks = "Here you go! Come back anytime if you need something."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_2lf5x"]
+script = ExtResource("6_kpoan")
+nama = "Armaz"
+teks = "i'll give you a fair price"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_p2nih"]
+script = ExtResource("6_kpoan")
+nama = "{nama}"
+teks = "Fair prize ?"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_84706"]
+script = ExtResource("7_ybfuq")
+baris = Array[ExtResource("6_kpoan")]([SubResource("Resource_66d0v"), SubResource("Resource_2lf5x"), SubResource("Resource_p2nih")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6sexs"]
 shader = ExtResource("9_kpoan")
 shader_parameter/foot_y = 16.0
@@ -105,13 +128,15 @@ shop = ExtResource("8_w0cep")
 dialog_setelah_shop = SubResource("Resource_evo2b")
 quest = ExtResource("8_ybfuq")
 frames = SubResource("SpriteFrames_52e6d")
+jeda_hitam = true
+jeda_dialog = SubResource("Resource_84706")
 material_sprite = SubResource("ShaderMaterial_6sexs")
 
 [node name="border" type="StaticBody2D" parent="." unique_id=1897921646]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border" unique_id=610125791]
 position = Vector2(-186.89996, -378.00006)
-polygon = PackedVector2Array(560.89996, 233.00006, 191.89996, 21.000061, -168.10004, 27.000061, -171.10004, 731.00006, 545.89996, 737.00006, 536.89996, 420.00006, 409.89996, 456.00006, 437.89996, 514.00006, 495.89996, 545.00006, 272.89996, 714.00006, 73.89996, 709.00006, 64.89996, 684.00006, 53.899963, 632.00006, -153.10004, 532.00006, -145.10004, 409.00006, -93.10004, 406.00006, -73.10004, 363.00006, 3.8999634, 300.00006, -134.10004, 230.00006, -69.10004, 79.00006, 101.89996, 77.00006, 122.89996, 154.00006, 182.89996, 173.00006, 226.89996, 202.00006, 227.89996, 224.00006, 199.89996, 237.00006, 199.89996, 257.00006, 235.89996, 285.00006, 286.89996, 278.00006, 337.89996, 247.00006, 374.89996, 257.00006, 355.89996, 270.00006, 342.89996, 308.00006, 420.89996, 303.00006, 536.89996, 325.00006, 536.89996, 405.00006)
+polygon = PackedVector2Array(560.89996, 233.00006, 191.89996, 21.000061, -168.10004, 27.000061, -171.10004, 731.00006, 545.89996, 737.00006, 536.89996, 420.00006, 409.89996, 456.00006, 437.89996, 514.00006, 495.89996, 545.00006, 272.89996, 714.00006, 73.89996, 709.00006, 46.899963, 632.00006, -53.100037, 602.00006, -153.10004, 532.00006, -145.10004, 409.00006, -93.10004, 406.00006, -73.10004, 363.00006, 3.8999634, 300.00006, -134.10004, 230.00006, -69.10004, 79.00006, 101.89996, 77.00006, 122.89996, 154.00006, 182.89996, 173.00006, 226.89996, 202.00006, 227.89996, 224.00006, 199.89996, 237.00006, 199.89996, 257.00006, 235.89996, 285.00006, 286.89996, 278.00006, 337.89996, 247.00006, 374.89996, 257.00006, 355.89996, 270.00006, 342.89996, 308.00006, 420.89996, 303.00006, 536.89996, 325.00006, 536.89996, 405.00006)
 
 [node name="Portal" type="Area2D" parent="." unique_id=2073155873]
 position = Vector2(-177, -289)

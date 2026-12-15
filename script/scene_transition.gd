@@ -75,6 +75,30 @@ func change_scene(path: String, map_name: String = "") -> void:
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_busy = false
 
+## Layar hitam sementara tanpa pindah scene. Dipanggil dari skrip lain.
+func blackout(fade_time: float = 0.5, hold: float = 0.5) -> void:
+	if _busy:
+		return
+	_busy = true
+	GameState.sedang_dialog = true   # player terkunci selama layar gelap
+	_label.text = ""
+	_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+	for action in ["move_left", "move_right", "move_up", "move_down"]:
+		Input.action_release(action)
+
+	var tw := create_tween()
+	tw.tween_property(_rect, "modulate:a", 1.0, fade_time)
+	await tw.finished
+
+	await get_tree().create_timer(hold).timeout
+
+	var tw2 := create_tween()
+	tw2.tween_property(_rect, "modulate:a", 0.0, fade_time)
+	await tw2.finished
+
+	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	GameState.sedang_dialog = false
+	_busy = false
 
 func _show_text() -> void:
 	_label.pivot_offset = _label.size / 2.0

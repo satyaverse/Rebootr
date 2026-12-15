@@ -18,6 +18,15 @@ extends CharacterBody2D
 ## Balik gambar NPC secara horizontal (hadap kiri/kanan).
 @export var flip_h := false
 
+
+@export_group("Jeda Hitam")
+## Centang = setelah dialog quest selesai, layar hitam sebentar.
+@export var jeda_hitam := false
+@export var jeda_fade := 0.5
+@export var jeda_tahan := 0.5
+## Dialog yang diputar setelah layar terang kembali. Kosong = tanpa dialog.
+@export var jeda_dialog: DialogData
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 ## Material (shader) khusus NPC ini. Kosong = pakai material bawaan scene.
 @export var material_sprite: Material
@@ -252,7 +261,18 @@ func _mulai_quest() -> void:
 				inv.remove_item(quest.item_biaya.id, quest.jumlah_biaya)
 			_beri_reward()
 			await _putar_dialog(quest.dialog_selesai)
+			var tahan_drone: bool = jeda_hitam and quest.id == Drone.quest_syarat
+			if tahan_drone:
+				Drone.tahan()   # sembunyikan sebelum status berubah
 			GameState.set_quest_status(quest.id, GameState.QuestStatus.SELESAI)
+			if jeda_hitam:
+				await get_tree().process_frame   # beri waktu DialogBox menutup dulu
+				await SceneTransition.blackout(jeda_fade, jeda_tahan)
+				if tahan_drone:
+					Drone.lepas_tahan()
+				if jeda_dialog != null:
+					await get_tree().process_frame
+					await _putar_dialog(jeda_dialog)
 			_show_reward_popup(quest.item_reward)   # ikon reward, hanya saat quest selesai
 		else:
 			if punya_item and not punya_biaya:

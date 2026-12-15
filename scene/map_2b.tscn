@@ -209,10 +209,10 @@ position = Vector2(-5.350189, 13.454468)
 shape = SubResource("CircleShape2D_2oftn")
 
 [node name="Area2D3" type="Area2D" parent="." unique_id=1881851208]
-position = Vector2(242.29318, 23.068024)
+position = Vector2(155.2821, -108.36038)
 script = ExtResource("13_c6sc6")
 quest = ExtResource("15_g11mo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1137069551]
-position = Vector2(10.8228, 29.122772)
+position = Vector2(-2.8531494, 2.9517212)
 shape = SubResource("CircleShape2D_2oftn")
