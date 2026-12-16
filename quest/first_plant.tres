@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 [sub_resource type="Resource" id="Resource_e8o80"]
 script = ExtResource("1_nypeo")
 nama = "Bobo"
-teks = "thank you, here some for your trouble"
+teks = "Yummy! Here's a little something for your trouble."
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_oavli"]
@@ -57,6 +57,12 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 script = ExtResource("2_lx0st")
 baris = Array[ExtResource("1_nypeo")]([SubResource("Resource_rlp6h")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_3c6bs"]
+script = ExtResource("1_nypeo")
+nama = "{nama}"
+teks = "You are big !"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_330vy"]
 script = ExtResource("1_nypeo")
@@ -96,7 +102,7 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_3c1ni"]
 script = ExtResource("2_lx0st")
-baris = Array[ExtResource("1_nypeo")]([SubResource("Resource_330vy"), SubResource("Resource_mraol"), SubResource("Resource_mcrhy"), SubResource("Resource_050tc"), SubResource("Resource_van8y"), SubResource("Resource_wgorc")])
+baris = Array[ExtResource("1_nypeo")]([SubResource("Resource_3c6bs"), SubResource("Resource_330vy"), SubResource("Resource_mraol"), SubResource("Resource_mcrhy"), SubResource("Resource_050tc"), SubResource("Resource_van8y"), SubResource("Resource_wgorc")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [resource]

@@ -1,42 +1,39 @@
 [gd_scene format=3 uid="uid://bje1igau8vunq"]
 
 [ext_resource type="Script" uid="uid://bm1i2mx7151t6" path="res://script/npc0.gd" id="1_54ctn"]
-[ext_resource type="Texture2D" uid="uid://dlxhx5o604un6" path="res://aset/NPC/neko/idle1.png" id="3_06vv4"]
+[ext_resource type="Texture2D" uid="uid://d3ocgv0arwp2e" path="res://aset/NPC/slime/pink_up.png" id="2_54ctn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2oftn"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_06vv4")
+"texture": ExtResource("2_54ctn")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 1.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_52e6d"]
-radius = 109.0
-height = 218.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_xjtmb"]
-radius = 180.04443
+radius = 133.00375
 
 [node name="NPC" type="CharacterBody2D" unique_id=243142897]
 script = ExtResource("1_54ctn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=351001696]
-position = Vector2(-1, 154)
+position = Vector2(1, 47)
 sprite_frames = SubResource("SpriteFrames_2oftn")
 animation = &"idle"
-frame_progress = 0.26572865
-offset = Vector2(2, -154)
+offset = Vector2(0, -47)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419025975]
-position = Vector2(0, 80)
-shape = SubResource("CapsuleShape2D_52e6d")
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1037562861]
+position = Vector2(3, 39)
+polygon = PackedVector2Array(86, 19, 41, 43, -44, 42, -79, 27, -95, -7, -58, -37, 51, -42, 89, -16)
 
 [node name="AreaInteraksi" type="Area2D" parent="." unique_id=1663074907]
+visible = false
 position = Vector2(0, 80)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaInteraksi" unique_id=73960711]
+position = Vector2(1, -78)
 shape = SubResource("CircleShape2D_xjtmb")

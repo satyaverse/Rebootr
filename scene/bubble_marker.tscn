@@ -38,9 +38,9 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_hlkv3")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hide",
-"speed": 8.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -52,9 +52,9 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_bffxj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"pop",
-"speed": 8.0
+"speed": 12.0
 }]
 
 [node name="BubbleMarker" type="Node2D" unique_id=1144722131]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cok0ddepobkb7"
-path="res://.godot/imported/powercore.jpeg-7dc1b3dac770fa9e647ee956d39ace2d.ctex"
+uid="uid://b5vmmckvvxn26"
+path="res://.godot/imported/shadow.png-948271c8b2220f812cdfbc814460cc66.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://aset/objek/powercore.jpeg"
-dest_files=["res://.godot/imported/powercore.jpeg-7dc1b3dac770fa9e647ee956d39ace2d.ctex"]
+source_file="res://aset/objek/shadow.png"
+dest_files=["res://.godot/imported/shadow.png-948271c8b2220f812cdfbc814460cc66.ctex"]
 
 [params]
 

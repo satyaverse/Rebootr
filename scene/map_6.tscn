@@ -9,10 +9,10 @@
 [ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="6_kpoan"]
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_37bvx"]
 [ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="7_ybfuq"]
-[ext_resource type="Texture2D" uid="uid://bopkysc6qsnsm" path="res://aset/NPC/dino/dino1.png" id="8_37bvx"]
 [ext_resource type="Resource" uid="uid://vxthpwte22c4" path="res://shops/shop_tools.tres" id="8_w0cep"]
 [ext_resource type="Resource" uid="uid://dp0qj765d23gm" path="res://quest/broken_drone.tres" id="8_ybfuq"]
 [ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="9_kpoan"]
+[ext_resource type="Texture2D" uid="uid://i0u7ay8dqrlp" path="res://aset/NPC/dino/dino2.png" id="10_37bvx"]
 
 [sub_resource type="Resource" id="Resource_xjtmb"]
 script = ExtResource("6_kpoan")
@@ -39,11 +39,11 @@ metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_37bvx")
+"texture": ExtResource("10_37bvx")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle",
-"speed": 5.0
+"speed": 1.0
 }]
 
 [sub_resource type="Resource" id="Resource_66d0v"]
@@ -79,8 +79,8 @@ shader_parameter/x_squash = 0.5
 shader_parameter/outline_color = Color(0, 0, 0, 1)
 shader_parameter/outline_width = 0.0
 shader_parameter/blur = 0.0
-shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
-shader_parameter/shadow_center = Vector2(0, -40)
+shader_parameter/shadow_color = Color(0, 0, 0, 0)
+shader_parameter/shadow_center = Vector2(0, -50)
 shader_parameter/shadow_radius = Vector2(100, 25)
 shader_parameter/shadow_softness = 0.5
 
@@ -105,6 +105,11 @@ offset = Vector2(0.075, 0)
 [node name="world" type="Node2D" parent="." unique_id=530514687]
 y_sort_enabled = true
 
+[node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("4_sg6l5")]
+y_sort_enabled = true
+position = Vector2(290, -85)
+scale = Vector2(0.3, 0.3)
+
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_5l638")]
 position = Vector2(190.92793, -31.950743)
 scale = Vector2(0.1, 0.1)
@@ -115,14 +120,9 @@ low_health_speed_multiplier = 0.5
 glow_time = 0.7
 glow_peak = 0.8
 
-[node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("4_sg6l5")]
-y_sort_enabled = true
-position = Vector2(290, -85)
-scale = Vector2(0.3, 0.3)
-
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("5_sg6l5")]
-position = Vector2(57.147644, -127.34683)
-scale = Vector2(0.25, 0.25)
+position = Vector2(150, -133)
+scale = Vector2(0.3, 0.3)
 dialog = SubResource("Resource_2oftn")
 shop = ExtResource("8_w0cep")
 dialog_setelah_shop = SubResource("Resource_evo2b")

@@ -50,7 +50,7 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 [sub_resource type="Resource" id="Resource_j01oc"]
 script = ExtResource("1_8lm8b")
 nama = "Cink"
-teks = "The haze is gone. The sky is so clear now. Feel free to recharge as long as you like."
+teks = "The sky is so clear now. Feel free to recharge as long as you like."
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [resource]

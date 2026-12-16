@@ -9,15 +9,22 @@
 [ext_resource type="PackedScene" uid="uid://bh2q8ixmwj1xd" path="res://scene/pickup_item.tscn" id="7_5uy20"]
 [ext_resource type="PackedScene" uid="uid://djg2o4siryvlk" path="res://scene/farm_plot.tscn" id="7_uoq4y"]
 [ext_resource type="Resource" uid="uid://cridiaucgs3qk" path="res://items/fern.tres" id="8_uoq4y"]
+[ext_resource type="Shader" uid="uid://cbglvspuxknuv" path="res://shader/slime.gdshader" id="9_8176f"]
 [ext_resource type="PackedScene" uid="uid://daqgs0ry4ms2w" path="res://scene/itembox.tscn" id="9_gyrmo"]
+[ext_resource type="PackedScene" uid="uid://0f43qnbeing7" path="res://scene/bubble_marker.tscn" id="9_p0k1e"]
 [ext_resource type="Script" uid="uid://cxvwylalaoqo8" path="res://script/loot_entry.gd" id="10_03lre"]
 [ext_resource type="Resource" uid="uid://d38ruaesebxsx" path="res://items/seed_tomato.tres" id="11_03lre"]
+[ext_resource type="Texture2D" uid="uid://b5vmmckvvxn26" path="res://aset/objek/shadow.png" id="11_3ob2s"]
+[ext_resource type="Script" uid="uid://sv606lj0a6w" path="res://script/npc_walker.gd" id="12_6wifh"]
 [ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="12_d55re"]
 [ext_resource type="PackedScene" uid="uid://dsnwjmpo0e16m" path="res://scene/charging.tscn" id="12_e0wnb"]
 [ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="13_03lre"]
 [ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="13_pgqxh"]
 [ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="14_e0wnb"]
 [ext_resource type="Script" uid="uid://ctfu2b13fddw5" path="res://script/npc_random.gd" id="14_p0k1e"]
+[ext_resource type="Resource" uid="uid://csk81q2ad87rp" path="res://items/corn.tres" id="18_c10rq"]
+[ext_resource type="Resource" uid="uid://cjj1tfbihow0p" path="res://items/seed_corn.tres" id="19_8176f"]
+[ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="19_d55re"]
 
 [sub_resource type="Resource" id="Resource_xjtmb"]
 script = ExtResource("13_03lre")
@@ -59,16 +66,92 @@ script = ExtResource("14_e0wnb")
 baris = Array[ExtResource("13_03lre")]([SubResource("Resource_q01ev"), SubResource("Resource_28nwk")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
+[sub_resource type="Resource" id="Resource_ftalm"]
+script = ExtResource("13_03lre")
+nama = "Pom"
+teks = "Poci loves berries"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_6wifh"]
+script = ExtResource("14_e0wnb")
+baris = Array[ExtResource("13_03lre")]([SubResource("Resource_ftalm")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_u78j1"]
+script = ExtResource("13_03lre")
+nama = "Pom"
+teks = "Let the drone take care of your crops."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_2uq0b"]
+script = ExtResource("14_e0wnb")
+baris = Array[ExtResource("13_03lre")]([SubResource("Resource_u78j1")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e8c8n"]
+shader = ExtResource("9_8176f")
+shader_parameter/foot_y = 16.0
+shader_parameter/phase = 0.0
+shader_parameter/tint_color = Color(0.5254902, 1, 1, 1)
+shader_parameter/move_speed = 10.0
+shader_parameter/squash_amount = 0.10000000475
+shader_parameter/volume_keep = 1.0
+shader_parameter/hop_height = 100.0
+shader_parameter/wobble_amount = 0.0
+shader_parameter/wobble_speed = 0.0
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 3.0000001425
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, 0)
+shader_parameter/shadow_radius = Vector2(0, 0)
+shader_parameter/shadow_softness = 0.00999999977648
+
 [sub_resource type="Resource" id="Resource_jd6jk"]
 script = ExtResource("10_03lre")
 item = ExtResource("12_d55re")
 amount = 30
 metadata/_custom_type_script = "uid://cxvwylalaoqo8"
 
+[sub_resource type="Resource" id="Resource_h5st8"]
+script = ExtResource("10_03lre")
+item = ExtResource("19_d55re")
+amount = 2
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_3ob2s"]
+script = ExtResource("10_03lre")
+item = ExtResource("12_d55re")
+amount = 3
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_eic5m"]
+script = ExtResource("10_03lre")
+item = ExtResource("19_8176f")
+amount = 2
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
 [sub_resource type="Resource" id="Resource_37bvx"]
 script = ExtResource("10_03lre")
 item = ExtResource("11_03lre")
 amount = 4
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_d55re"]
+script = ExtResource("10_03lre")
+item = ExtResource("19_8176f")
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_8176f"]
+script = ExtResource("10_03lre")
+item = ExtResource("18_c10rq")
+amount = 2
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
+[sub_resource type="Resource" id="Resource_vq4d7"]
+script = ExtResource("10_03lre")
+item = ExtResource("19_d55re")
+amount = 2
 metadata/_custom_type_script = "uid://cxvwylalaoqo8"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gyrmo"]
@@ -99,6 +182,7 @@ map_title = "Research Field"
 [node name="background" type="Sprite2D" parent="." unique_id=796827667]
 modulate = Color(0.8862616, 0.88626146, 0.8862615, 1)
 z_index = -2
+position = Vector2(0.99999994, -4.9999995)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_csvrm")
 
@@ -116,11 +200,27 @@ y_sort_enabled = true
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("13_pgqxh")]
 y_sort_enabled = true
-position = Vector2(188.49342, -298.3936)
+position = Vector2(180.10793, -223.33803)
 scale = Vector2(0.1, 0.1)
 script = ExtResource("14_p0k1e")
-dialog_acak = Array[ExtResource("14_e0wnb")]([SubResource("Resource_2oftn"), SubResource("Resource_xsq07")])
+dialog_acak = Array[ExtResource("14_e0wnb")]([SubResource("Resource_2oftn"), SubResource("Resource_xsq07"), SubResource("Resource_6wifh"), SubResource("Resource_2uq0b")])
 flip_h = true
+material_sprite = SubResource("ShaderMaterial_e8c8n")
+
+[node name="BubbleMarker" parent="world/NPC" unique_id=1144722131 instance=ExtResource("9_p0k1e")]
+visible = false
+position = Vector2(105.06575, -246.06412)
+
+[node name="Sprite2D" type="Sprite2D" parent="world/NPC" unique_id=3744065]
+modulate = Color(1, 1, 1, 0.49411765)
+scale = Vector2(1, 1.8)
+texture = ExtResource("11_3ob2s")
+offset = Vector2(0, -30)
+
+[node name="Node" type="Node" parent="world/NPC" unique_id=583810537 node_paths=PackedStringArray("rute")]
+script = ExtResource("12_6wifh")
+rute = NodePath("../../../Node2D")
+speed = 30.0
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_314tu")]
 position = Vector2(138.99998, -222.79112)
@@ -152,20 +252,21 @@ position = Vector2(-26, -261)
 crate_id = null
 slot_count = 15
 crate_title = "Stacked Crate"
-initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_jd6jk")])
+initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_jd6jk"), SubResource("Resource_h5st8")])
 
 [node name="itembox2" parent="world" unique_id=451330952 instance=ExtResource("9_gyrmo")]
 position = Vector2(-370, -123)
 crate_id = null
 slot_count = 10
 crate_title = "Barrel"
+initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_3ob2s"), SubResource("Resource_eic5m")])
 
 [node name="itembox3" parent="world" unique_id=1100022231 instance=ExtResource("9_gyrmo")]
 position = Vector2(-487, -147)
 crate_id = null
 slot_count = null
 crate_title = "Crates"
-initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_37bvx")])
+initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_37bvx"), SubResource("Resource_d55re"), SubResource("Resource_8176f"), SubResource("Resource_vq4d7")])
 
 [node name="From_Map_2" type="Marker2D" parent="." unique_id=1052865517]
 position = Vector2(67.73462, -346.95267)
@@ -251,9 +352,18 @@ position = Vector2(0.51000977, 1.3867188)
 shape = SubResource("CircleShape2D_aeoad")
 
 [node name="Border" type="StaticBody2D" parent="." unique_id=1092668374]
+visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Border" unique_id=1419365891]
 position = Vector2(-52, -431)
 polygon = PackedVector2Array(-536, -9, 354, 1, 624, 340, 577, 352, 534, 347, 494, 333, 495, 316, 440, 296, 415, 304, 376, 290, 351, 255, 359, 194, 346, 173, 321, 157, 286, 169, 245, 128, 189, 60, -10, 55, -10, 90, 18, 103, 51, 150, 56, 176, 25, 201, -318, 337, -486, 273, -517, 397, -516, 520, -371, 538, -257, 607, -377, 633, -226, 721, -146, 701, -98, 757, 6, 809, 29, 853, 346, 858, 433, 808, 473, 815, 619, 698, 545, 666, 507, 628, 613, 484, 620, 339, 629, 867, -530, 876)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("6_k0ccv")]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=63929128]
+
+[node name="Marker2D" type="Marker2D" parent="Node2D" unique_id=1750025304]
+position = Vector2(282.22638, -158.26555)
+
+[node name="Marker2D2" type="Marker2D" parent="Node2D" unique_id=1319552667]
+position = Vector2(159.06845, -222.92346)

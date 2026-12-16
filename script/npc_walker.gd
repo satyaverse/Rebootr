@@ -7,6 +7,8 @@ enum Mode { LOOP, PING_PONG }
 @export var mode: Mode = Mode.LOOP
 ## Kecepatan jalan (pixel per detik).
 @export var speed := 60.0
+## Seberapa halus mulai dan berhenti (pixel per detik kuadrat). Kecil = lebih halus/licin, besar = lebih sigap.
+@export var akselerasi := 150.0
 ## Pengali kecepatan gerak vertikal layar. 0.5 = naik/turun setengah secepat horizontal.
 @export var speed_y_scale := 1.0
 ## Lama berhenti di tiap titik (detik).
@@ -25,6 +27,8 @@ var _dir := 1
 var _wait := 0.0
 var _facing := "down"
 var _player: Node2D
+var _vel := Vector2.ZERO
+
 
 func _ready() -> void:
 	_npc = get_parent() as Node2D
@@ -44,38 +48,51 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if GameState.sedang_dialog:
-		_set_anim(false)
-		return
-	if jarak_berhenti > 0.0:
+	var desired := Vector2.ZERO   # kecepatan yang diinginkan
+	var dir := Vector2.ZERO
+	var berhenti := GameState.sedang_dialog
+
+	if not berhenti and jarak_berhenti > 0.0:
 		if _player == null or not is_instance_valid(_player):
 			_player = get_tree().get_first_node_in_group("player") as Node2D
 		if _player != null \
 				and _npc.global_position.distance_to(_player.global_position) < jarak_berhenti:
+			berhenti = true
+
+	if not berhenti and _wait > 0.0:
+		_wait -= delta
+		berhenti = true
+
+	if not berhenti:
+		var target := _points[_idx]
+		var to := target - _npc.global_position
+		var ys := maxf(speed_y_scale, 0.01)
+		# Hitung arah di ruang yang sudah disesuaikan, supaya jalannya lurus ke titik
+		var to_adj := Vector2(to.x, to.y / ys)
+		var dist := to_adj.length()
+
+		# Sampai kalau sudah sangat dekat DAN sudah pelan. Tanpa lompat posisi.
+		if dist <= 2.0 and _vel.length() < 20.0:
+			_vel = Vector2.ZERO
+			_advance()
+			_wait = tunggu
 			_set_anim(false)
 			return
-	if _wait > 0.0:
-		_wait -= delta
-		_set_anim(false)
-		return
 
-	var target := _points[_idx]
-	var to := target - _npc.global_position
-	var dir := to.normalized()
-	var v := Vector2(dir.x, dir.y * speed_y_scale) * speed
-	var step := v.length() * delta
+		dir = to_adj / dist
+		# Mulai mengerem lebih awal (60% akselerasi), dan jangan terlalu pelan di ujung
+		var brake := maxf(akselerasi, 1.0) * 0.6
+		var sp := minf(speed, sqrt(2.0 * brake * dist))
+		sp = maxf(sp, minf(speed, 12.0))
+		desired = Vector2(dir.x, dir.y * ys) * sp
 
-	if to.length() <= step:
-		_npc.global_position = target
-		_advance()
-		_wait = tunggu
-		_set_anim(false)
-		return
+	_vel = _vel.move_toward(desired, maxf(akselerasi, 1.0) * delta)
+	_npc.global_position += _vel * delta
 
-	_npc.global_position += v * delta
-	_update_facing(dir)
-	_set_anim(true)
-
+	if desired != Vector2.ZERO:
+		_update_facing(dir)
+	_set_anim(_vel.length() > 5.0)
+	
 
 func _advance() -> void:
 	var n := _points.size()
@@ -91,7 +108,8 @@ func _advance() -> void:
 func _update_facing(dir: Vector2) -> void:
 	if _sprite == null:
 		return
-	if absf(dir.x) > 0.01:
+	# Batas 0.15 supaya tidak berkedip kiri/kanan saat jalan hampir lurus vertikal
+	if absf(dir.x) > 0.15:
 		_sprite.flip_h = (dir.x > 0.0) != asset_menghadap_kanan
 	if dir.y < -0.01:
 		_facing = "up"

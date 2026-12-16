@@ -4,8 +4,30 @@
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="2_2vu4k"]
 [ext_resource type="Texture2D" uid="uid://ds7gxtifuco0r" path="res://aset/map/map2/background.png" id="2_x6071"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="4_67ifn"]
-[ext_resource type="PackedScene" uid="uid://dsnwjmpo0e16m" path="res://scene/charging.tscn" id="4_x6071"]
+[ext_resource type="Shader" uid="uid://cbglvspuxknuv" path="res://shader/slime.gdshader" id="4_wo7gy"]
+[ext_resource type="Texture2D" uid="uid://d3ocgv0arwp2e" path="res://aset/NPC/slime/pink_up.png" id="5_wo7gy"]
+[ext_resource type="Script" uid="uid://sv606lj0a6w" path="res://script/npc_walker.gd" id="6_tv6bo"]
+[ext_resource type="Texture2D" uid="uid://b5vmmckvvxn26" path="res://aset/objek/shadow.png" id="7_gpxrc"]
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_ttrcm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2oftn"]
+shader = ExtResource("4_wo7gy")
+shader_parameter/foot_y = 16.0
+shader_parameter/phase = 0.0
+shader_parameter/tint_color = Color(1.0911151, 1.8247963, 0.95136625, 0.5882353)
+shader_parameter/move_speed = 8.0
+shader_parameter/squash_amount = 0.10000000475
+shader_parameter/volume_keep = 1.0
+shader_parameter/hop_height = 30.0
+shader_parameter/wobble_amount = 0.0
+shader_parameter/wobble_speed = 0.0
+shader_parameter/outline_color = Color(0, 0, 0, 0.5411765)
+shader_parameter/outline_width = 3.0000001425
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, 0)
+shader_parameter/shadow_radius = Vector2(0, 0)
+shader_parameter/shadow_softness = 0.00999999977648
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_csvrm"]
 size = Vector2(278, 20)
@@ -45,10 +67,39 @@ y_sort_enabled = true
 position = Vector2(40.999996, 176.49863)
 scale = Vector2(0.1, 0.1)
 
-[node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("4_x6071")]
-visible = false
-position = Vector2(-59, 81)
-scale = Vector2(0.3, 0.3)
+[node name="Sprite2D" type="Sprite2D" parent="world" unique_id=384104674]
+material = SubResource("ShaderMaterial_2oftn")
+position = Vector2(-127.66357, 235.63354)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_wo7gy")
+flip_h = true
+
+[node name="Node" type="Node" parent="world/Sprite2D" unique_id=1107850094 node_paths=PackedStringArray("rute")]
+script = ExtResource("6_tv6bo")
+rute = NodePath("../../../rute1")
+
+[node name="Sprite2D" type="Sprite2D" parent="world/Sprite2D" unique_id=1105119351]
+modulate = Color(1, 1, 1, 0.5882353)
+scale = Vector2(1, 1.5)
+texture = ExtResource("7_gpxrc")
+offset = Vector2(0, -10)
+
+[node name="Sprite2D2" type="Sprite2D" parent="world" unique_id=306840737]
+material = SubResource("ShaderMaterial_2oftn")
+position = Vector2(270, 96)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("5_wo7gy")
+flip_h = true
+
+[node name="Node" type="Node" parent="world/Sprite2D2" unique_id=1296161177 node_paths=PackedStringArray("rute")]
+script = ExtResource("6_tv6bo")
+rute = NodePath("../../../rute2")
+
+[node name="Sprite2D" type="Sprite2D" parent="world/Sprite2D2" unique_id=1725864701]
+modulate = Color(1, 1, 1, 0.5882353)
+scale = Vector2(1, 1.5)
+texture = ExtResource("7_gpxrc")
+offset = Vector2(0, -10)
 
 [node name="From_Map_3" type="Marker2D" parent="." unique_id=915159251]
 position = Vector2(-17.522125, 366.41412)
@@ -92,3 +143,19 @@ target_name = "Main Hall"
 shape = SubResource("CircleShape2D_2oftn")
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_ttrcm")]
+
+[node name="rute1" type="Node2D" parent="." unique_id=1464330710]
+
+[node name="Marker2D" type="Marker2D" parent="rute1" unique_id=1980159533]
+position = Vector2(4.218048, 245.38358)
+
+[node name="Marker2D2" type="Marker2D" parent="rute1" unique_id=512559823]
+position = Vector2(-173.84778, 247.94936)
+
+[node name="rute2" type="Node2D" parent="." unique_id=835919487]
+
+[node name="Marker2D" type="Marker2D" parent="rute2" unique_id=363234603]
+position = Vector2(209, 125)
+
+[node name="Marker2D2" type="Marker2D" parent="rute2" unique_id=507403429]
+position = Vector2(121, 170)

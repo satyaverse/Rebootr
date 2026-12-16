@@ -10,6 +10,8 @@
 [ext_resource type="Resource" uid="uid://diy2a5ii5q02t" path="res://Dialog/neko.tres" id="8_47xef"]
 [ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="8_v6x5v"]
 [ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="9_nk0jk"]
+[ext_resource type="Texture2D" uid="uid://dlxhx5o604un6" path="res://aset/NPC/neko/idle1.png" id="10_e8c8n"]
+[ext_resource type="PackedScene" uid="uid://0f43qnbeing7" path="res://scene/bubble_marker.tscn" id="11_pp5p7"]
 [ext_resource type="PackedScene" uid="uid://daqgs0ry4ms2w" path="res://scene/itembox.tscn" id="11_s3y66"]
 [ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="11_wnu0g"]
 [ext_resource type="PackedScene" uid="uid://bmc4uhh4fhgy7" path="res://scene/computer.tscn" id="12_l2ite"]
@@ -33,6 +35,7 @@ radius = 17.029387
 
 [sub_resource type="Resource" id="Resource_usow8"]
 script = ExtResource("8_v6x5v")
+nama = "Cink"
 teks = "press W, A, S, D to move. and E to interact. "
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
@@ -53,6 +56,17 @@ script = ExtResource("9_nk0jk")
 baris = Array[ExtResource("8_v6x5v")]([SubResource("Resource_usow8"), SubResource("Resource_81x4b"), SubResource("Resource_nxo20")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_6sx16"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_e8c8n")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hxp0g"]
 shader = ExtResource("11_wnu0g")
 shader_parameter/foot_y = 16.0
@@ -63,9 +77,9 @@ shader_parameter/x_squash = 0.5
 shader_parameter/outline_color = Color(0, 0, 0, 0.39215687)
 shader_parameter/outline_width = 8.0
 shader_parameter/blur = 0.0
-shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
-shader_parameter/shadow_center = Vector2(30, 0)
-shader_parameter/shadow_radius = Vector2(250, 80)
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5372549)
+shader_parameter/shadow_center = Vector2(40, 110)
+shader_parameter/shadow_radius = Vector2(200, 40)
 shader_parameter/shadow_softness = 0.5
 
 [sub_resource type="Resource" id="Resource_cqn4v"]
@@ -110,7 +124,7 @@ polygon = PackedVector2Array(154.27628, -12.330994, 376.27628, -118.33099, 376.2
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1201649457]
 position = Vector2(0, 35)
-polygon = PackedVector2Array(0, -66, 25, -60, -153, 30, -173, 22)
+polygon = PackedVector2Array(0, -66, 25, -60, 4, -53, -6, -58, -15, -53, -16.655594, -38.938194, -153, 30, -173, 22)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1870235656]
 position = Vector2(187, 19)
@@ -143,11 +157,15 @@ glow_time = 0.7
 glow_peak = 0.8
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("7_wehia")]
-position = Vector2(-188, 55.999996)
+position = Vector2(-188.00002, 52.999996)
 scale = Vector2(0.1, 0.1)
 dialog = ExtResource("8_47xef")
 dialog_setelah_intro = SubResource("Resource_47xef")
+frames = SubResource("SpriteFrames_6sx16")
 material_sprite = SubResource("ShaderMaterial_hxp0g")
+
+[node name="BubbleMarker" parent="world/NPC" unique_id=1144722131 instance=ExtResource("11_pp5p7")]
+position = Vector2(229.99998, -259.99994)
 
 [node name="Computer" parent="world" unique_id=79234764 instance=ExtResource("12_l2ite")]
 position = Vector2(-91, 95)

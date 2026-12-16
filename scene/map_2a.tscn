@@ -12,7 +12,12 @@
 [ext_resource type="Resource" uid="uid://bubyj5o7n2ava" path="res://shops/shop_slime.tres" id="7_rgmvo"]
 [ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="8_66d0v"]
 [ext_resource type="Script" uid="uid://sv606lj0a6w" path="res://script/npc_walker.gd" id="8_84706"]
+[ext_resource type="Shader" uid="uid://cbglvspuxknuv" path="res://shader/slime.gdshader" id="8_dx113"]
+[ext_resource type="Texture2D" uid="uid://b5rclipvix5gh" path="res://aset/NPC/slime/pink_down.png" id="9_4tksi"]
+[ext_resource type="Texture2D" uid="uid://de4alil3gyecw" path="res://aset/NPC/slime/slime_hungry.png" id="10_3c6bs"]
+[ext_resource type="Texture2D" uid="uid://b5vmmckvvxn26" path="res://aset/objek/shadow.png" id="11_6sx16"]
 [ext_resource type="PackedScene" uid="uid://0f43qnbeing7" path="res://scene/bubble_marker.tscn" id="11_66d0v"]
+[ext_resource type="Texture2D" uid="uid://8lmh44dgurd8" path="res://aset/NPC/slime/slime_merchant.png" id="12_qilww"]
 [ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="13_6sx16"]
 
 [sub_resource type="Resource" id="Resource_xjtmb"]
@@ -59,9 +64,39 @@ script = ExtResource("5_4tksi")
 baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_qilww")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6sx16"]
+shader = ExtResource("8_dx113")
+shader_parameter/foot_y = 16.0
+shader_parameter/phase = 0.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/move_speed = 10.0
+shader_parameter/squash_amount = 0.10000000475
+shader_parameter/volume_keep = 1.0
+shader_parameter/hop_height = 40.0
+shader_parameter/wobble_amount = 0.0
+shader_parameter/wobble_speed = 0.0
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 4.00000019
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0)
+shader_parameter/shadow_center = Vector2(0, 0)
+shader_parameter/shadow_radius = Vector2(0, 0)
+shader_parameter/shadow_softness = 0.00999999977648
+
 [sub_resource type="Resource" id="Resource_q01ev"]
 script = ExtResource("5_4tksi")
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3c6bs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_4tksi")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 1.0
+}]
 
 [sub_resource type="Resource" id="Resource_cwe1k"]
 script = ExtResource("4_3c6bs")
@@ -74,6 +109,25 @@ script = ExtResource("5_4tksi")
 baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_cwe1k")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dx113"]
+shader = ExtResource("8_dx113")
+shader_parameter/foot_y = 16.0
+shader_parameter/phase = 0.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/move_speed = 6.0
+shader_parameter/squash_amount = 0.10000000475
+shader_parameter/volume_keep = 1.0
+shader_parameter/hop_height = 20.0
+shader_parameter/wobble_amount = 0.0
+shader_parameter/wobble_speed = 1.0
+shader_parameter/outline_color = Color(0, 0, 0, 0.6156863)
+shader_parameter/outline_width = 4.00000019
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0)
+shader_parameter/shadow_center = Vector2(0, 30)
+shader_parameter/shadow_radius = Vector2(100, 25)
+shader_parameter/shadow_softness = 0.5
+
 [sub_resource type="Resource" id="Resource_w0cep"]
 script = ExtResource("4_3c6bs")
 teks = "Oi"
@@ -83,6 +137,36 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 script = ExtResource("5_4tksi")
 baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_w0cep")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qilww"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_3c6bs")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 1.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qmuq2"]
+shader = ExtResource("8_dx113")
+shader_parameter/foot_y = 16.0
+shader_parameter/phase = 0.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/move_speed = 2.5
+shader_parameter/squash_amount = 0.030000001425
+shader_parameter/volume_keep = 1.0
+shader_parameter/hop_height = 0.0
+shader_parameter/wobble_amount = 0.0
+shader_parameter/wobble_speed = 0.0
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 3.0000001425
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, 30)
+shader_parameter/shadow_radius = Vector2(100, 20)
+shader_parameter/shadow_softness = 0.5
 
 [sub_resource type="Resource" id="Resource_6sx16"]
 script = ExtResource("4_3c6bs")
@@ -109,6 +193,36 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 script = ExtResource("5_4tksi")
 baris = Array[ExtResource("4_3c6bs")]([SubResource("Resource_4tksi")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ooiyt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_qilww")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q1v41"]
+shader = ExtResource("8_dx113")
+shader_parameter/foot_y = 16.0
+shader_parameter/phase = 0.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/move_speed = 3.0
+shader_parameter/squash_amount = 0.02000000095
+shader_parameter/volume_keep = 1.0
+shader_parameter/hop_height = 0.0
+shader_parameter/wobble_amount = 0.0
+shader_parameter/wobble_speed = 0.0
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 3.0000001425
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, 40)
+shader_parameter/shadow_radius = Vector2(100, 20)
+shader_parameter/shadow_softness = 0.5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_84706"]
 size = Vector2(351, 31)
@@ -142,6 +256,7 @@ scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_84706")
 
 [node name="world" type="Node2D" parent="." unique_id=537839747]
+y_sort_enabled = true
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("8_66d0v")]
 position = Vector2(51.674862, 42.333553)
@@ -149,6 +264,7 @@ scale = Vector2(0.1, 0.1)
 script = ExtResource("4_84706")
 dialog_acak = Array[ExtResource("5_4tksi")]([SubResource("Resource_2oftn"), SubResource("Resource_52e6d"), SubResource("Resource_84706"), SubResource("Resource_qmuq2")])
 flip_h = true
+material_sprite = SubResource("ShaderMaterial_6sx16")
 
 [node name="Node" type="Node" parent="world/NPC" unique_id=735650337 node_paths=PackedStringArray("rute")]
 script = ExtResource("8_84706")
@@ -157,42 +273,65 @@ speed = 40.0
 tunggu = 2.0
 asset_menghadap_kanan = true
 
+[node name="Sprite2D" type="Sprite2D" parent="world/NPC" unique_id=1576536702]
+modulate = Color(1, 1, 1, 0.78431374)
+y_sort_enabled = true
+texture = ExtResource("11_6sx16")
+offset = Vector2(0, 15)
+
 [node name="NPC4" parent="world" unique_id=509779025 instance=ExtResource("8_66d0v")]
-position = Vector2(140.85185, -102.745445)
-scale = Vector2(0.1, 0.1)
+y_sort_enabled = true
+position = Vector2(133.69016, -83.985054)
+scale = Vector2(0.2, 0.2)
 dialog = SubResource("Resource_q01ev")
 quest = ExtResource("7_84706")
+frames = SubResource("SpriteFrames_3c6bs")
 jeda_hitam = true
 jeda_dialog = SubResource("Resource_vnj7o")
+material_sprite = SubResource("ShaderMaterial_dx113")
 
-[node name="Node" type="Node" parent="world/NPC4" unique_id=1657367377 node_paths=PackedStringArray("rute")]
+[node name="Node" type="Node" parent="world/NPC4" unique_id=726344563 node_paths=PackedStringArray("rute")]
 script = ExtResource("8_84706")
 rute = NodePath("../../../RuteNPC")
-asset_menghadap_kanan = true
+speed = 30.0
+akselerasi = 100.0
+speed_y_scale = 60.0
+
+[node name="Sprite2D" type="Sprite2D" parent="world/NPC4" unique_id=946993105]
+modulate = Color(1, 1, 1, 0.78431374)
+texture = ExtResource("11_6sx16")
+offset = Vector2(0, 10)
 
 [node name="NPC3" parent="world" unique_id=1876401435 instance=ExtResource("8_66d0v")]
-position = Vector2(485.41464, 1.4269255)
-scale = Vector2(0.1, 0.1)
+position = Vector2(462, -12)
+scale = Vector2(0.3, 0.3)
 dialog = SubResource("Resource_37bvx")
 quest = ExtResource("13_6sx16")
-flip_h = true
+frames = SubResource("SpriteFrames_qilww")
+material_sprite = SubResource("ShaderMaterial_qmuq2")
 
 [node name="BubbleMarker" parent="world/NPC3" unique_id=1144722131 instance=ExtResource("11_66d0v")]
-position = Vector2(225.85356, -244.26926)
+visible = false
+position = Vector2(80, -83.33333)
+scale = Vector2(0.35, 0.35)
 
 [node name="NPC2" parent="world" unique_id=636457396 instance=ExtResource("8_66d0v")]
-position = Vector2(-493.94028, 57.939053)
-scale = Vector2(0.1, 0.1)
+position = Vector2(-378, -30)
+scale = Vector2(0.3, 0.3)
 dialog = SubResource("Resource_q1v41")
 shop = ExtResource("7_rgmvo")
 dialog_toko_terbuka = SubResource("Resource_3c6bs")
+frames = SubResource("SpriteFrames_ooiyt")
+flip_h = true
+material_sprite = SubResource("ShaderMaterial_q1v41")
 
 [node name="BubbleMarker" parent="world/NPC2" unique_id=1225278179 instance=ExtResource("11_66d0v")]
-position = Vector2(269.4029, -219.3905)
+position = Vector2(96.46759, -66.4635)
+scale = Vector2(0.35, 0.35)
 mulai_tunda = 0.5
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_sba1c")]
-position = Vector2(-364.88464, 40.337933)
+position = Vector2(311.21814, -15.13391)
 scale = Vector2(0.1, 0.1)
 speed = 200.0
 acceleration = 800.0
@@ -256,10 +395,10 @@ polygon = PackedVector2Array(12, -30, 174.99902, 38.077667, 118, 61, -42, -6)
 position = Vector2(127.06122, -60.295868)
 
 [node name="Marker2D" type="Marker2D" parent="RuteNPC" unique_id=988635185]
-position = Vector2(67.53882, -32.821884)
+position = Vector2(59.99739, -31.386566)
 
 [node name="Marker2D2" type="Marker2D" parent="RuteNPC" unique_id=499823914]
-position = Vector2(-28.307243, -28.156815)
+position = Vector2(-35.06122, -23.704132)
 
 [node name="RuteNPC2" type="Node2D" parent="." unique_id=798095237]
 position = Vector2(28.241837, 62.947235)

@@ -7,9 +7,40 @@
 [ext_resource type="Resource" uid="uid://byq2swyf8p2f8" path="res://quest/berry.tres" id="5_w6c7b"]
 [ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="6_dbyrm"]
 [ext_resource type="Script" uid="uid://sv606lj0a6w" path="res://script/npc_walker.gd" id="6_q03ub"]
+[ext_resource type="Texture2D" uid="uid://d0xmwldqarto8" path="res://aset/NPC/poci_down.png" id="6_vnj7o"]
+[ext_resource type="Texture2D" uid="uid://d0cer3lkpdjfu" path="res://aset/NPC/poci_up.png" id="7_cwe1k"]
 [ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="7_w2k24"]
+[ext_resource type="Shader" uid="uid://cbglvspuxknuv" path="res://shader/slime.gdshader" id="10_cwe1k"]
+[ext_resource type="Texture2D" uid="uid://b5vmmckvvxn26" path="res://aset/objek/shadow.png" id="12_8xskt"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="13_4yk47"]
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="14_65xae"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6ilvc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_vnj7o")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_vnj7o")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_cwe1k")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
 
 [sub_resource type="Resource" id="Resource_7p07x"]
 script = ExtResource("6_dbyrm")
@@ -21,6 +52,25 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 script = ExtResource("7_w2k24")
 baris = Array[ExtResource("6_dbyrm")]([SubResource("Resource_7p07x")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vnj7o"]
+shader = ExtResource("10_cwe1k")
+shader_parameter/foot_y = 16.0
+shader_parameter/phase = 0.0
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/move_speed = 10.0
+shader_parameter/squash_amount = 0.0250000011875
+shader_parameter/volume_keep = 1.0
+shader_parameter/hop_height = 40.0
+shader_parameter/wobble_amount = 0.0
+shader_parameter/wobble_speed = 0.0
+shader_parameter/outline_color = Color(0, 0, 0, 0.5058824)
+shader_parameter/outline_width = 1.0000000475
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, 0)
+shader_parameter/shadow_radius = Vector2(0, 0)
+shader_parameter/shadow_softness = 0.00999999977648
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52e6d"]
 size = Vector2(32.262726, 207.04901)
@@ -43,6 +93,7 @@ texture = ExtResource("2_2anht")
 y_sort_enabled = true
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_kkacl")]
+z_index = 1
 position = Vector2(-115.99999, 127.54427)
 scale = Vector2(0.1, 0.1)
 speed = 200.0
@@ -53,15 +104,36 @@ glow_time = 0.7
 glow_peak = 0.8
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("4_phyna")]
+z_index = 1
+y_sort_enabled = true
 position = Vector2(-252.99998, 171.54427)
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.4, 0.4)
 quest = ExtResource("5_w6c7b")
+frames = SubResource("SpriteFrames_6ilvc")
 jeda_dialog = SubResource("Resource_ljx2r")
+material_sprite = SubResource("ShaderMaterial_vnj7o")
+
+[node name="CollisionShape2D" parent="world/NPC" index="1" unique_id=1037562861]
+position = Vector2(2.4999695, 71.13932)
+polygon = PackedVector2Array(57.5, 25, 41, 43, -45, 42.5, -57.5, 25, -57.5, 2.5, -32.5, -14.9999695, 42.5, -14.9999695, 57.5, 0)
+
+[node name="AreaInteraksi" parent="world/NPC" index="2" unique_id=1663074907]
+visible = true
+
+[node name="CollisionShape2D" parent="world/NPC/AreaInteraksi" index="0" unique_id=73960711]
+position = Vector2(-2.2768974e-05, -33.860672)
 
 [node name="Node" type="Node" parent="world/NPC" unique_id=1691988025 node_paths=PackedStringArray("rute")]
 script = ExtResource("6_q03ub")
 rute = NodePath("../../../RuteNPC2")
-asset_menghadap_kanan = true
+jarak_berhenti = 60.0
+
+[node name="Sprite2D" type="Sprite2D" parent="world/NPC" unique_id=783652818]
+modulate = Color(1, 1, 1, 0.5411765)
+z_as_relative = false
+scale = Vector2(0.4, 0.7)
+texture = ExtResource("12_8xskt")
+offset = Vector2(0, 70)
 
 [node name="Portal" type="Area2D" parent="." unique_id=2073155873]
 position = Vector2(405.66357, -79.20169)
@@ -104,10 +176,12 @@ polygon = PackedVector2Array(-9, 28, 690, 29, 853, -63, 699, -125, 863, -253, 86
 position = Vector2(-212, 87.54428)
 
 [node name="Marker2D" type="Marker2D" parent="RuteNPC2" unique_id=706938666]
-position = Vector2(52, 135)
+position = Vector2(51, 119.45572)
 
 [node name="Marker2D2" type="Marker2D" parent="RuteNPC2" unique_id=906492330]
-position = Vector2(-117, 116)
+position = Vector2(-130, 103.45572)
 
 [node name="Marker2D3" type="Marker2D" parent="RuteNPC2" unique_id=1826512829]
 position = Vector2(-64, 27)
+
+[editable path="world/NPC"]
