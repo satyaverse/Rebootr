@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://bubyj5o7n2ava" path="res://shops/shop_slime.tres" id="7_rgmvo"]
 [ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="8_66d0v"]
 [ext_resource type="Script" uid="uid://sv606lj0a6w" path="res://script/npc_walker.gd" id="8_84706"]
+[ext_resource type="PackedScene" uid="uid://0f43qnbeing7" path="res://scene/bubble_marker.tscn" id="11_66d0v"]
 [ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="13_6sx16"]
 
 [sub_resource type="Resource" id="Resource_xjtmb"]
@@ -176,6 +177,9 @@ dialog = SubResource("Resource_37bvx")
 quest = ExtResource("13_6sx16")
 flip_h = true
 
+[node name="BubbleMarker" parent="world/NPC3" unique_id=1144722131 instance=ExtResource("11_66d0v")]
+position = Vector2(225.85356, -244.26926)
+
 [node name="NPC2" parent="world" unique_id=636457396 instance=ExtResource("8_66d0v")]
 position = Vector2(-493.94028, 57.939053)
 scale = Vector2(0.1, 0.1)
@@ -183,8 +187,12 @@ dialog = SubResource("Resource_q1v41")
 shop = ExtResource("7_rgmvo")
 dialog_toko_terbuka = SubResource("Resource_3c6bs")
 
+[node name="BubbleMarker" parent="world/NPC2" unique_id=1225278179 instance=ExtResource("11_66d0v")]
+position = Vector2(269.4029, -219.3905)
+mulai_tunda = 0.5
+
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_sba1c")]
-position = Vector2(351.90097, 73.32235)
+position = Vector2(-364.88464, 40.337933)
 scale = Vector2(0.1, 0.1)
 speed = 200.0
 acceleration = 800.0
@@ -194,14 +202,14 @@ glow_time = 0.7
 glow_peak = 0.8
 
 [node name="portal" type="Area2D" parent="." unique_id=768037417]
-position = Vector2(465.6159, 236.65958)
+position = Vector2(-22.137619, 261.52582)
 script = ExtResource("4_8p432")
 target_scene = "uid://byjnaf24lgc6w"
 target_spawn = "From_Map_2a"
 target_name = "Research center"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="portal" unique_id=432704538]
-position = Vector2(-127.615906, 26.840424)
+position = Vector2(1.1289368, 0.56448364)
 shape = SubResource("RectangleShape2D_84706")
 
 [node name="portal2" type="Area2D" parent="." unique_id=1832976321]
@@ -218,16 +226,17 @@ position = Vector2(-0.4529419, 1.0444641)
 shape = SubResource("CircleShape2D_84706")
 
 [node name="From_Map_2" type="Marker2D" parent="." unique_id=1945628091]
-position = Vector2(409.71393, 243.31454)
+position = Vector2(-41.894196, 250.23634)
 
 [node name="From_Map_2b" type="Marker2D" parent="." unique_id=927502837]
 position = Vector2(254, -76)
 
 [node name="Border" type="StaticBody2D" parent="." unique_id=1381863636]
+visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Border" unique_id=498002624]
 position = Vector2(-465.7271, 256.0625)
-polygon = PackedVector2Array(45.72711, 34.9375, 984.7271, 27.9375, 988.3297, -65.36975, 940.7271, -81.0625, 986.7271, -105.0625, 994.7271, -231.0625, 1000.7271, 42.9375, -82.27289, 49.9375, -71.27289, -559.0625, 997.7271, -556.0625, 1002.7271, -230.0625, 828.7271, -282.0625, 820.7271, -302.0625, 782.7271, -313.0625, 782.7271, -337.0625, 684.7271, -364.0625, 628.9164, -347.48215, 496.7271, -383.0625, 390.7271, -329.0625, 156.72711, -264.0625, 103.72711, -274.0625, -60.27289, -228.0625, -63.27289, -113.0625, -4.272888, -84.0625, -62.79001, -63.190582, -63.29512, -30.106049)
+polygon = PackedVector2Array(45.72711, 34.9375, 761.7271, 32.9375, 989.7271, -63.0625, 940.7271, -81.0625, 986.7271, -105.0625, 994.7271, -231.0625, 1000.7271, 42.9375, -82.27289, 49.9375, -71.27289, -559.0625, 997.7271, -556.0625, 1002.7271, -230.0625, 828.7271, -282.0625, 820.7271, -302.0625, 782.7271, -313.0625, 782.7271, -337.0625, 684.7271, -364.0625, 628.9164, -347.48215, 496.7271, -383.0625, 390.7271, -329.0625, 156.72711, -264.0625, 103.72711, -274.0625, -60.27289, -228.0625, -63.27289, -113.0625, -4.272888, -84.0625, -62.79001, -63.190582, -63.29512, -30.106049)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Border" unique_id=409120346]
 position = Vector2(354, 176)
@@ -255,26 +264,11 @@ position = Vector2(-28.307243, -28.156815)
 [node name="RuteNPC2" type="Node2D" parent="." unique_id=798095237]
 position = Vector2(28.241837, 62.947235)
 
-[node name="Marker2D" type="Marker2D" parent="RuteNPC2" unique_id=1570839399]
-position = Vector2(134.11899, 36.63437)
-
-[node name="Marker2D5" type="Marker2D" parent="RuteNPC2" unique_id=1952592498]
-position = Vector2(178.2044, -13.039337)
-
 [node name="Marker2D2" type="Marker2D" parent="RuteNPC2" unique_id=1643485750]
-position = Vector2(111.1449, -58.98752)
-
-[node name="Marker2D7" type="Marker2D" parent="RuteNPC2" unique_id=1251377054]
-position = Vector2(14.281189, -68.92226)
+position = Vector2(137.84451, -54.02014)
 
 [node name="Marker2D3" type="Marker2D" parent="RuteNPC2" unique_id=1548330874]
-position = Vector2(-86.30806, -60.229355)
-
-[node name="Marker2D6" type="Marker2D" parent="RuteNPC2" unique_id=104042420]
-position = Vector2(-135.36082, -13.039337)
-
-[node name="Marker2D4" type="Marker2D" parent="RuteNPC2" unique_id=597595510]
-position = Vector2(-93.13818, 37.25528)
+position = Vector2(-85.06621, -54.02014)
 
 [node name="Marker2D8" type="Marker2D" parent="RuteNPC2" unique_id=188681562]
 position = Vector2(13.660278, 49.673706)

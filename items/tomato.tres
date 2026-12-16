@@ -8,6 +8,7 @@ script = ExtResource("1_b6cp4")
 id = &"tomato"
 display_name = "Tomato"
 icon = ExtResource("1_oqbll")
+description = "ordinary tomato"
 max_stack = 30
 item_type = &"crop"
 sell_price = 3

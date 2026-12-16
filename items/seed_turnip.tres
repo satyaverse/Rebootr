@@ -7,9 +7,9 @@
 [resource]
 script = ExtResource("1_s3hfa")
 id = &"seed_turnip"
-display_name = "benih lobak"
+display_name = "Turnip Seed"
 icon = ExtResource("2_tu8wx")
-description = "ordinary seed, nothing special"
+description = "irradiated seed. Fast Growing"
 max_stack = 99
 item_type = &"seed"
 buy_price = 10

@@ -7,9 +7,9 @@
 [resource]
 script = ExtResource("2_p1n5o")
 id = &"quest_seed_turnip"
-display_name = "Turnip Seed"
+display_name = "Irradiated Seed"
 icon = ExtResource("2_wkpci")
-description = "i meet hungry aliens, he wants me to grow some turnip for him."
+description = "i meet hungry slime, he wants me to grow some turnip for him."
 max_stack = 99
 item_type = &"seed"
 is_quest = true

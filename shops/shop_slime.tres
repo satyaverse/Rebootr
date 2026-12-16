@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://d38ruaesebxsx" path="res://items/seed_tomato.tres" id="3_2fnvp"]
 [ext_resource type="Script" uid="uid://rbmw3tabx5gk" path="res://script/shop_unlock.gd" id="4_a8jtj"]
 [ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="5_1m7s2"]
+[ext_resource type="Resource" uid="uid://cjj1tfbihow0p" path="res://items/seed_corn.tres" id="6_nhumw"]
 [ext_resource type="Script" uid="uid://b08wbaqnn8dbe" path="res://script/shop_tier.gd" id="6_u8dxo"]
 [ext_resource type="Resource" uid="uid://c2xf30w0w3d2v" path="res://items/honeydrop.tres" id="7_nhumw"]
 [ext_resource type="Resource" uid="uid://rwasp1vi1mso" path="res://items/seed_Noodleaf.tres" id="8_ajv7m"]
@@ -74,7 +75,7 @@ metadata/_custom_type_script = "uid://b08wbaqnn8dbe"
 script = ExtResource("1_0nmyg")
 shop_name = "Bontet Shop"
 id = "toko_slime"
-items = Array[ExtResource("1_d7h1t")]([ExtResource("2_1m7s2"), ExtResource("3_2fnvp")])
+items = Array[ExtResource("1_d7h1t")]([ExtResource("2_1m7s2"), ExtResource("3_2fnvp"), ExtResource("6_nhumw")])
 tiers = Array[ExtResource("6_u8dxo")]([SubResource("Resource_3daav"), SubResource("Resource_djicu")])
 quest_buka_toko = ExtResource("5_1m7s2")
 dialog_tutup = SubResource("Resource_nhumw")

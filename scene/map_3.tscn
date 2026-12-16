@@ -125,6 +125,12 @@ flip_h = true
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_314tu")]
 position = Vector2(138.99998, -222.79112)
 scale = Vector2(0.1, 0.1)
+speed = 200.0
+acceleration = 800.0
+friction = 600.0
+low_health_speed_multiplier = 0.5
+glow_time = 0.7
+glow_peak = 0.8
 
 [node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("12_e0wnb")]
 y_sort_enabled = true

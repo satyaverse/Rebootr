@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://cx8u45fqpq3yu"]
+
+[ext_resource type="Script" uid="uid://cwj33nvjoq8s3" path="res://script/crop_data.gd" id="1_0g46b"]
+[ext_resource type="Resource" uid="uid://csk81q2ad87rp" path="res://items/corn.tres" id="1_5pnoh"]
+[ext_resource type="Texture2D" uid="uid://diqqnh21er7w0" path="res://aset/crops/seed.png" id="3_7u5tq"]
+[ext_resource type="Texture2D" uid="uid://ck384u84vxrho" path="res://aset/crops/corn/corn1.png" id="4_sl3ca"]
+[ext_resource type="Texture2D" uid="uid://bxt21a2q5rss8" path="res://aset/crops/corn/corn2.png" id="5_7ug4h"]
+[ext_resource type="Texture2D" uid="uid://bjjqao5img6pm" path="res://aset/crops/corn/corn3.png" id="6_ucdfp"]
+
+[resource]
+script = ExtResource("1_0g46b")
+stage_textures = Array[Texture2D]([ExtResource("3_7u5tq"), ExtResource("4_sl3ca"), ExtResource("5_7ug4h"), ExtResource("6_ucdfp")])
+harvest_item = ExtResource("1_5pnoh")
+harvest_amount = 3
+allowed_maps = Array[String](["uid://xf21y83nw8gh"])
+metadata/_custom_type_script = "uid://cwj33nvjoq8s3"

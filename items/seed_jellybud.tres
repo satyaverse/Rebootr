@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_fkome")
 id = &"seed_jellybud"
-display_name = "seed jelly"
+display_name = "jelly seed"
 icon = ExtResource("2_oqwqo")
 max_stack = 99
 item_type = &"seed"

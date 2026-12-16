@@ -25,11 +25,11 @@ radius = 180.04443
 script = ExtResource("1_54ctn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=351001696]
-position = Vector2(-1, 144)
+position = Vector2(-1, 154)
 sprite_frames = SubResource("SpriteFrames_2oftn")
 animation = &"idle"
 frame_progress = 0.26572865
-offset = Vector2(2, -144)
+offset = Vector2(2, -154)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419025975]
 position = Vector2(0, 80)

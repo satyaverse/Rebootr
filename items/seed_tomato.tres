@@ -7,8 +7,9 @@
 [resource]
 script = ExtResource("1_u67uq")
 id = &"seed_tomato"
-display_name = "seed tomato"
+display_name = "Tomato Seed"
 icon = ExtResource("2_8macb")
+description = "Fast Growing."
 max_stack = 99
 item_type = &"seed"
 buy_price = 10

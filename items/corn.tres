@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://csk81q2ad87rp"]
+
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_0wppq"]
+[ext_resource type="Texture2D" uid="uid://do0cnntufp34k" path="res://aset/crops/corn/corn.png" id="1_sffi1"]
+
+[resource]
+script = ExtResource("1_0wppq")
+id = &"corn"
+display_name = "Corn"
+icon = ExtResource("1_sffi1")
+description = "ordinary corn."
+max_stack = 20
+item_type = &"crop"
+sell_price = 5
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"
