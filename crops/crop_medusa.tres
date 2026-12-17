@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://bhe12cjsewch8"]
+
+[ext_resource type="Resource" uid="uid://dtgypdlrtf5r0" path="res://items/medusa.tres" id="1_pbcvd"]
+[ext_resource type="Script" uid="uid://cwj33nvjoq8s3" path="res://script/crop_data.gd" id="2_lrdnn"]
+[ext_resource type="Shader" uid="uid://dt3mcblbj2mln" path="res://shader/crop_wave.gdshader" id="3_rg245"]
+[ext_resource type="Texture2D" uid="uid://diqqnh21er7w0" path="res://aset/crops/seed.png" id="4_d20pk"]
+[ext_resource type="Texture2D" uid="uid://c6kjl7w8l06vh" path="res://aset/crops/Noodleaf/medusa1.png" id="5_7knbu"]
+[ext_resource type="Texture2D" uid="uid://bq1kyq4ntjpfu" path="res://aset/crops/Noodleaf/medusa.png" id="6_jrx11"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_npdcl"]
+shader = ExtResource("3_rg245")
+shader_parameter/wave_px = 3.0
+shader_parameter/wave_freq = 8.0
+shader_parameter/wave_speed = 3.0
+shader_parameter/wave_phase_scale = 0.02
+shader_parameter/push_radius = 30.0
+shader_parameter/push_strength = 30.0
+shader_parameter/foot_offset = Vector2(0, 0)
+
+[resource]
+script = ExtResource("2_lrdnn")
+stage_textures = Array[Texture2D]([ExtResource("4_d20pk"), ExtResource("5_7knbu"), ExtResource("6_jrx11")])
+harvest_item = ExtResource("1_pbcvd")
+shader_material = SubResource("ShaderMaterial_npdcl")
+allowed_maps = Array[String](["uid://xf21y83nw8gh", "uid://cmy2scx6b5erc"])
+metadata/_custom_type_script = "uid://cwj33nvjoq8s3"

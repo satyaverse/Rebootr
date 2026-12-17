@@ -271,6 +271,9 @@ initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_37bvx"), S
 [node name="From_Map_2" type="Marker2D" parent="." unique_id=1052865517]
 position = Vector2(67.73462, -346.95267)
 
+[node name="From_Map_3b" type="Marker2D" parent="." unique_id=1854970836]
+position = Vector2(387, -115)
+
 [node name="From_Map_6" type="Marker2D" parent="." unique_id=914574882]
 position = Vector2(444.52008, 289.14108)
 
@@ -330,10 +333,9 @@ shape = SubResource("CircleShape2D_aeoad")
 [node name="Portal5" type="Area2D" parent="." unique_id=319086460]
 position = Vector2(406, -124)
 script = ExtResource("5_314tu")
-target_scene = "uid://baet1s28p2elt"
+target_scene = "uid://cmy2scx6b5erc"
 target_spawn = "From_Map_3"
 target_name = "GreenHouse"
-flag_syarat = "quest"
 dialog_terkunci = SubResource("Resource_d7j1y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portal5" unique_id=451898219]

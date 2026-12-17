@@ -12,5 +12,5 @@ script = ExtResource("1_0g46b")
 stage_textures = Array[Texture2D]([ExtResource("3_7u5tq"), ExtResource("4_sl3ca"), ExtResource("5_7ug4h"), ExtResource("6_ucdfp")])
 harvest_item = ExtResource("1_5pnoh")
 harvest_amount = 3
-allowed_maps = Array[String](["uid://xf21y83nw8gh"])
+allowed_maps = Array[String](["uid://xf21y83nw8gh", "uid://cmy2scx6b5erc"])
 metadata/_custom_type_script = "uid://cwj33nvjoq8s3"

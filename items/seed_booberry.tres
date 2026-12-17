@@ -9,6 +9,7 @@ script = ExtResource("1_tamjw")
 id = &"seed_booberry"
 display_name = "Booberry seed"
 icon = ExtResource("2_lf5ax")
+description = "Only grow in Greenhouse"
 max_stack = 99
 item_type = &"seed"
 buy_price = 10

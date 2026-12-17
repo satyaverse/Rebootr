@@ -29,6 +29,44 @@ shader_parameter/shadow_center = Vector2(0, 0)
 shader_parameter/shadow_radius = Vector2(0, 0)
 shader_parameter/shadow_softness = 0.00999999977648
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gpxrc"]
+shader = ExtResource("4_wo7gy")
+shader_parameter/foot_y = 16.0
+shader_parameter/phase = 0.0
+shader_parameter/tint_color = Color(1.0911151, 1.8247963, 0.95136625, 0.5882353)
+shader_parameter/move_speed = 7.0
+shader_parameter/squash_amount = 0.10000000475
+shader_parameter/volume_keep = 1.0
+shader_parameter/hop_height = 30.0
+shader_parameter/wobble_amount = 0.0
+shader_parameter/wobble_speed = 0.0
+shader_parameter/outline_color = Color(0, 0, 0, 0.5411765)
+shader_parameter/outline_width = 3.0000001425
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, 0)
+shader_parameter/shadow_radius = Vector2(0, 0)
+shader_parameter/shadow_softness = 0.00999999977648
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tv6bo"]
+shader = ExtResource("4_wo7gy")
+shader_parameter/foot_y = 16.0
+shader_parameter/phase = 0.0
+shader_parameter/tint_color = Color(1.0911151, 1.8247963, 0.95136625, 0.5882353)
+shader_parameter/move_speed = 6.0
+shader_parameter/squash_amount = 0.10000000475
+shader_parameter/volume_keep = 1.0
+shader_parameter/hop_height = 30.0
+shader_parameter/wobble_amount = 0.0
+shader_parameter/wobble_speed = 0.0
+shader_parameter/outline_color = Color(0, 0, 0, 0.5411765)
+shader_parameter/outline_width = 3.0000001425
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, 0)
+shader_parameter/shadow_radius = Vector2(0, 0)
+shader_parameter/shadow_softness = 0.00999999977648
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_csvrm"]
 size = Vector2(278, 20)
 
@@ -64,10 +102,12 @@ polygon = PackedVector2Array(333.2397, -87.471115, 499.2397, -186.47112, 708.239
 y_sort_enabled = true
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("2_2vu4k")]
+z_index = 1
 position = Vector2(40.999996, 176.49863)
 scale = Vector2(0.1, 0.1)
 
 [node name="Sprite2D" type="Sprite2D" parent="world" unique_id=384104674]
+z_index = 1
 material = SubResource("ShaderMaterial_2oftn")
 position = Vector2(-127.66357, 235.63354)
 scale = Vector2(0.1, 0.1)
@@ -80,12 +120,14 @@ rute = NodePath("../../../rute1")
 
 [node name="Sprite2D" type="Sprite2D" parent="world/Sprite2D" unique_id=1105119351]
 modulate = Color(1, 1, 1, 0.5882353)
+z_as_relative = false
 scale = Vector2(1, 1.5)
 texture = ExtResource("7_gpxrc")
-offset = Vector2(0, -10)
+offset = Vector2(0, -20)
 
 [node name="Sprite2D2" type="Sprite2D" parent="world" unique_id=306840737]
-material = SubResource("ShaderMaterial_2oftn")
+z_index = 1
+material = SubResource("ShaderMaterial_gpxrc")
 position = Vector2(270, 96)
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("5_wo7gy")
@@ -97,9 +139,25 @@ rute = NodePath("../../../rute2")
 
 [node name="Sprite2D" type="Sprite2D" parent="world/Sprite2D2" unique_id=1725864701]
 modulate = Color(1, 1, 1, 0.5882353)
+z_as_relative = false
 scale = Vector2(1, 1.5)
 texture = ExtResource("7_gpxrc")
-offset = Vector2(0, -10)
+offset = Vector2(0, -20)
+
+[node name="Sprite2D3" type="Sprite2D" parent="world" unique_id=322531706]
+z_index = 1
+material = SubResource("ShaderMaterial_tv6bo")
+position = Vector2(-262.2864, 88.304016)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("5_wo7gy")
+flip_h = true
+
+[node name="Sprite2D" type="Sprite2D" parent="world/Sprite2D3" unique_id=1168832974]
+modulate = Color(1, 1, 1, 0.5882353)
+z_as_relative = false
+scale = Vector2(1, 1.5)
+texture = ExtResource("7_gpxrc")
+offset = Vector2(0, -20)
 
 [node name="From_Map_3" type="Marker2D" parent="." unique_id=915159251]
 position = Vector2(-17.522125, 366.41412)

@@ -26,5 +26,5 @@ stage_textures = Array[Texture2D]([ExtResource("4_a0w5c"), ExtResource("5_rvikw"
 harvest_item = ExtResource("1_ljx2r")
 harvest_amount = 5
 shader_material = SubResource("ShaderMaterial_x7akb")
-allowed_maps = Array[String](["uid://xf21y83nw8gh"])
+allowed_maps = Array[String](["uid://cmy2scx6b5erc"])
 metadata/_custom_type_script = "uid://cwj33nvjoq8s3"

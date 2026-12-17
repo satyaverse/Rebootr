@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://dp0qj765d23gm" path="res://quest/broken_drone.tres" id="8_ybfuq"]
 [ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="9_kpoan"]
 [ext_resource type="Texture2D" uid="uid://i0u7ay8dqrlp" path="res://aset/NPC/dino/dino2.png" id="10_37bvx"]
+[ext_resource type="PackedScene" uid="uid://0f43qnbeing7" path="res://scene/bubble_marker.tscn" id="12_w0cep"]
 
 [sub_resource type="Resource" id="Resource_xjtmb"]
 script = ExtResource("6_kpoan")
@@ -132,7 +133,13 @@ jeda_hitam = true
 jeda_dialog = SubResource("Resource_84706")
 material_sprite = SubResource("ShaderMaterial_6sexs")
 
+[node name="BubbleMarker" parent="world/NPC" unique_id=1144722131 instance=ExtResource("12_w0cep")]
+position = Vector2(-9.999989, -126.66665)
+scale = Vector2(0.35, 0.35)
+mulai_tunda = 0.5
+
 [node name="border" type="StaticBody2D" parent="." unique_id=1897921646]
+visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border" unique_id=610125791]
 position = Vector2(-186.89996, -378.00006)

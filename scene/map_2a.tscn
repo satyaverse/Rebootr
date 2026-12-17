@@ -311,7 +311,6 @@ frames = SubResource("SpriteFrames_qilww")
 material_sprite = SubResource("ShaderMaterial_qmuq2")
 
 [node name="BubbleMarker" parent="world/NPC3" unique_id=1144722131 instance=ExtResource("11_66d0v")]
-visible = false
 position = Vector2(80, -83.33333)
 scale = Vector2(0.35, 0.35)
 

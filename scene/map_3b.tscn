@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cmy2scx6b5erc"]
+
+[ext_resource type="Script" uid="uid://b0tqe2qj74ovl" path="res://script/map_3.gd" id="1_8b7pq"]
+[ext_resource type="Texture2D" uid="uid://d1g4dcp0qy2c7" path="res://aset/map/map3/3b.png" id="2_giqu0"]
+[ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="13_jfk40"]
+[ext_resource type="Script" uid="uid://by5o8xpkq57ow" path="res://script/farm_field.gd" id="15_axdd0"]
+[ext_resource type="PackedScene" uid="uid://djg2o4siryvlk" path="res://scene/farm_plot.tscn" id="16_rkcu8"]
+[ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="24_63hwp"]
+[ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="25_uk08b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aeoad"]
+radius = 35.03307
+
+[node name="map_3b" type="Node2D" unique_id=530974543]
+script = ExtResource("1_8b7pq")
+override_camera_limit = true
+map_rect = Rect2i(-220, -160, 440, 320)
+map_title = "Research Field"
+
+[node name="background" type="Sprite2D" parent="." unique_id=796827667]
+modulate = Color(0.8862616, 0.88626146, 0.8862615, 1)
+z_index = -2
+position = Vector2(0.99999994, -4.9999995)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_giqu0")
+
+[node name="world" type="Node2D" parent="." unique_id=1056944288]
+y_sort_enabled = true
+
+[node name="player" parent="world" unique_id=178593524 instance=ExtResource("13_jfk40")]
+position = Vector2(-56.937374, 46.297543)
+scale = Vector2(0.1, 0.1)
+speed = 200.0
+acceleration = 800.0
+friction = 600.0
+low_health_speed_multiplier = 0.5
+glow_time = 0.7
+glow_peak = 0.8
+
+[node name="FarmField" type="Node2D" parent="world" unique_id=1604029846]
+y_sort_enabled = true
+position = Vector2(13, 0)
+script = ExtResource("15_axdd0")
+plot_scene = ExtResource("16_rkcu8")
+columns = 5
+rows = 5
+
+[node name="From_Map_3" type="Marker2D" parent="." unique_id=1052865517]
+position = Vector2(-100.73753, 113.147095)
+
+[node name="Portal" type="Area2D" parent="." unique_id=1808565192]
+position = Vector2(-126.183395, 137.43631)
+script = ExtResource("24_63hwp")
+target_scene = "uid://xf21y83nw8gh"
+target_spawn = "From_Map_3b"
+target_name = "Research Field"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=717923227]
+position = Vector2(-0.21421814, 1.5155334)
+shape = SubResource("CircleShape2D_aeoad")
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("25_uk08b")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=757208113]
+position = Vector2(-218.30699, 71.271805)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=359221155]
+polygon = PackedVector2Array(4.3069916, -7.271805, 242.30699, -112.271805, 7.3069916, 3.7281952, 207.30699, 106.728195, 430.307, -10.271805, 210.30699, -116.271805, 446.307, -11.271805, 209.30699, 116.728195, 3.3069916, 12.728195)
