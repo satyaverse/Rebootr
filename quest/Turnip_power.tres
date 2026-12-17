@@ -9,13 +9,13 @@
 [sub_resource type="Resource" id="Resource_tcl8o"]
 script = ExtResource("1_p4ebl")
 nama = "Kipli"
-teks = "Do you have fuel ?"
+teks = "Did you bring 20 Turnip ?"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_l3osf"]
 script = ExtResource("1_p4ebl")
 nama = "{nama}"
-teks = "I'll get you some"
+teks = "Not yet, I'll get you some"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_kn325"]

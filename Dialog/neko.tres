@@ -47,18 +47,7 @@ nama = "Cink"
 teks = "You can press Tab to open Inventory"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
-[sub_resource type="Resource" id="Resource_j01oc"]
-script = ExtResource("1_8lm8b")
-nama = "Cink"
-teks = "Here are some turnips. Hope they're useful to you!"
-metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
-
-[sub_resource type="Resource" id="Resource_e8c8n"]
-script = ExtResource("1_8lm8b")
-teks = "Thank you"
-metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
-
 [resource]
 script = ExtResource("2_oj3h8")
-baris = Array[ExtResource("1_8lm8b")]([SubResource("Resource_x2nqy"), SubResource("Resource_18win"), SubResource("Resource_jsti8"), SubResource("Resource_7unvb"), SubResource("Resource_i868h"), SubResource("Resource_32nbw"), SubResource("Resource_olo3k"), SubResource("Resource_47xef"), SubResource("Resource_j01oc"), SubResource("Resource_e8c8n")])
+baris = Array[ExtResource("1_8lm8b")]([SubResource("Resource_x2nqy"), SubResource("Resource_18win"), SubResource("Resource_jsti8"), SubResource("Resource_7unvb"), SubResource("Resource_i868h"), SubResource("Resource_32nbw"), SubResource("Resource_olo3k"), SubResource("Resource_47xef")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"

@@ -62,7 +62,7 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 [sub_resource type="Resource" id="Resource_p2nih"]
 script = ExtResource("6_kpoan")
 nama = "{nama}"
-teks = "Fair prize ?"
+teks = "ok, now i can start farming."
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_84706"]
@@ -114,12 +114,6 @@ scale = Vector2(0.3, 0.3)
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_5l638")]
 position = Vector2(190.92793, -31.950743)
 scale = Vector2(0.1, 0.1)
-speed = 200.0
-acceleration = 800.0
-friction = 600.0
-low_health_speed_multiplier = 0.5
-glow_time = 0.7
-glow_peak = 0.8
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("5_sg6l5")]
 position = Vector2(150, -133)
@@ -132,6 +126,12 @@ frames = SubResource("SpriteFrames_52e6d")
 jeda_hitam = true
 jeda_dialog = SubResource("Resource_84706")
 material_sprite = SubResource("ShaderMaterial_6sexs")
+
+[node name="AreaInteraksi" parent="world/NPC" index="2" unique_id=1663074907]
+visible = true
+
+[node name="CollisionShape2D" parent="world/NPC/AreaInteraksi" index="0" unique_id=73960711]
+position = Vector2(-20.00001, -39.999996)
 
 [node name="BubbleMarker" parent="world/NPC" unique_id=1144722131 instance=ExtResource("12_w0cep")]
 position = Vector2(-9.999989, -126.66665)
@@ -188,3 +188,5 @@ target_name = "Backyard"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=169506077]
 position = Vector2(0.93573, 1.7700043)
 shape = SubResource("RectangleShape2D_2oftn")
+
+[editable path="world/NPC"]

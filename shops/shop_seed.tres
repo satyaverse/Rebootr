@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://hymi1l7rxynd" path="res://items/booberry.tres" id="8_w27ig"]
 [ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="9_8mk6f"]
 [ext_resource type="Resource" uid="uid://b2ly8usp0gemy" path="res://quest/questes.tres" id="9_w27ig"]
+[ext_resource type="Script" uid="uid://b08wbaqnn8dbe" path="res://script/shop_tier.gd" id="12_8mk6f"]
 
 [sub_resource type="Resource" id="Resource_rcs5h"]
 script = ExtResource("7_o7jdk")

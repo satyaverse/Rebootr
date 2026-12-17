@@ -10,7 +10,7 @@ const PLAYER_OFFSET_Y := 0.0      # panel inventory (kanan)
 const CLOSE_SIZE := 24.0
 const CLOSE_MARGIN := 4.0
 const MESSAGE_TIME := 1.5
-const QTY_BIG_STEP := 5           # atas/bawah = tambah/kurang sebanyak ini
+const QTY_BIG_STEP := 10          # atas/bawah = tambah/kurang sebanyak ini
 const QTY_START_MAX := false      # true = jumlah awal langsung maksimal, false = mulai dari 1
 
 enum Pane { CRATE, PLAYER }
@@ -47,6 +47,7 @@ var _opened_frame := -1
 var _opened_ms := 0
 var _tip_armed := false   # false = label nama disembunyikan sampai pemain menekan arah
 var _backdrop: Control
+
 
 func _ready() -> void:
 	layer = 55
@@ -257,13 +258,13 @@ func open(crate: Inventory, title: String) -> void:
 	_rebuild_grid(_crate_grid, crate_slots, crate_inv.size, Pane.CRATE)
 	_rebuild_grid(_player_grid, player_slots, player_inv.size, Pane.PLAYER)
 
-	side = Pane.PLAYER
+	side = Pane.CRATE
 	index = 0
 	mode = Mode.BROWSE
 	_qty_panel.visible = false
 	_backdrop.visible = false
 	_msg = ""
-	_tip_armed = false
+	_tip_armed = true
 
 	if not crate_inv.inventory_changed.is_connected(_refresh):
 		crate_inv.inventory_changed.connect(_refresh)
@@ -477,11 +478,12 @@ func _start_pick() -> void:
 	var s = _inv_of(side).slots[index]
 	if s == null:
 		return
+
 	_src_side = side
 	_src_index = index
 
 	if s.amount <= 1:
-		_begin_move(1)
+		_transfer_item(1)
 		return
 
 	mode = Mode.QUANTITY
@@ -491,8 +493,8 @@ func _start_pick() -> void:
 	_qty_panel.visible = true
 	_refresh()
 	_update_qty()
-
-
+	
+	
 func _begin_move(amount: int) -> void:
 	_move_qty = amount
 	mode = Mode.MOVE
@@ -577,9 +579,11 @@ func _on_qty_submitted(_t: String) -> void:
 func _confirm_quantity() -> void:
 	if mode != Mode.QUANTITY:
 		return
+
 	_qty_edit.release_focus()
 	_qty_panel.visible = false
-	_begin_move(_qty)
+	mode = Mode.BROWSE
+	_transfer_item(_qty)
 
 
 func _cancel_quantity() -> void:
@@ -667,3 +671,53 @@ func _clear_flash(token: int) -> void:
 	_msg = ""
 	if visible and crate_inv != null:
 		_update_info()
+
+func _transfer_item(amount: int) -> void:
+	var from_inv := _inv_of(_src_side)
+	var to_side := Pane.CRATE if _src_side == Pane.PLAYER else Pane.PLAYER
+	var to_inv := _inv_of(to_side)
+
+	var source = from_inv.slots[_src_index]
+	if source == null:
+		_refresh()
+		return
+
+	var item: ItemData = source.item
+
+	# Pastikan seluruh jumlah bisa ditampung sebelum memindahkan.
+	if not to_inv.can_fit(item, amount):
+		_flash("Inventory Full")
+		_refresh()
+		return
+
+	var remaining := amount
+
+	# Prioritas pertama: stack dengan item sejenis.
+	for i in to_inv.slots.size():
+		var target = to_inv.slots[i]
+		if target == null or target.item != item:
+			continue
+
+		var space: int = item.max_stack - target.amount
+		var qty: int = mini(remaining, space)
+
+		if qty > 0:
+			from_inv.move_to(_src_index, to_inv, i, qty)
+			remaining -= qty
+
+		if remaining <= 0:
+			break
+
+	# Prioritas kedua: slot kosong.
+	for i in to_inv.slots.size():
+		if remaining <= 0:
+			break
+		if to_inv.slots[i] != null:
+			continue
+
+		var qty: int = mini(remaining, item.max_stack)
+		from_inv.move_to(_src_index, to_inv, i, qty)
+		remaining -= qty
+
+	mode = Mode.BROWSE
+	_refresh()

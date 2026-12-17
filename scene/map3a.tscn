@@ -25,10 +25,13 @@
 [ext_resource type="Resource" uid="uid://denjgbniqx17s" path="res://computers/log_06.tres" id="18_qo84e"]
 [ext_resource type="PackedScene" uid="uid://daqgs0ry4ms2w" path="res://scene/itembox.tscn" id="19_mni7r"]
 [ext_resource type="Script" uid="uid://cxvwylalaoqo8" path="res://script/loot_entry.gd" id="20_yk1k3"]
-[ext_resource type="Resource" uid="uid://bd4j73e10hchg" path="res://items/broken_drone.tres" id="21_v0o4y"]
 [ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="22_rmy4m"]
 [ext_resource type="Resource" uid="uid://cnhisev6wvg07" path="res://computers/log_flaminhot.tres" id="26_341d2"]
 [ext_resource type="Resource" uid="uid://dtvqxr65yggm3" path="res://computers/Yummy.tres" id="27_28nwk"]
+[ext_resource type="Shader" uid="uid://cbglvspuxknuv" path="res://shader/slime.gdshader" id="28_f234a"]
+[ext_resource type="Texture2D" uid="uid://d3ocgv0arwp2e" path="res://aset/NPC/slime/pink_up.png" id="29_sdfgn"]
+[ext_resource type="Script" uid="uid://sv606lj0a6w" path="res://script/npc_walker.gd" id="30_n8r3q"]
+[ext_resource type="Texture2D" uid="uid://b5vmmckvvxn26" path="res://aset/objek/shadow.png" id="31_ijkjf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2oftn"]
 radius = 30.570513
@@ -150,11 +153,6 @@ script = ExtResource("6_xfecx")
 baris = Array[ExtResource("5_mc02o")]([SubResource("Resource_wxsyp")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
-[sub_resource type="Resource" id="Resource_xg3vt"]
-script = ExtResource("20_yk1k3")
-item = ExtResource("21_v0o4y")
-metadata/_custom_type_script = "uid://cxvwylalaoqo8"
-
 [sub_resource type="Resource" id="Resource_i7p8w"]
 script = ExtResource("20_yk1k3")
 item = ExtResource("22_rmy4m")
@@ -166,6 +164,26 @@ script = ExtResource("12_4lde2")
 judul_komputer = "Discovery"
 logs = Array[ExtResource("11_r2hr6")]([ExtResource("26_341d2"), ExtResource("27_28nwk")])
 metadata/_custom_type_script = "uid://dbtdkkx6bq8ro"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_818j1"]
+shader = ExtResource("28_f234a")
+shader_parameter/foot_y = 16.0
+shader_parameter/phase = 0.0
+shader_parameter/moving = 1.0
+shader_parameter/tint_color = Color(1.8247963, 1.8247963, 1.8247963, 0.5882353)
+shader_parameter/move_speed = 7.0
+shader_parameter/squash_amount = 0.10000000475
+shader_parameter/volume_keep = 1.0
+shader_parameter/hop_height = 30.0
+shader_parameter/wobble_amount = 0.0
+shader_parameter/wobble_speed = 0.0
+shader_parameter/outline_color = Color(0, 0, 0, 0.5411765)
+shader_parameter/outline_width = 3.0000001425
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, 0)
+shader_parameter/shadow_radius = Vector2(0, 0)
+shader_parameter/shadow_softness = 0.00999999977648
 
 [node name="Map3a" type="Node2D" unique_id=726779200]
 script = ExtResource("1_341d2")
@@ -247,11 +265,30 @@ dialog_sesudah = SubResource("Resource_blwr2")
 [node name="itembox" parent="world" unique_id=1274618115 instance=ExtResource("19_mni7r")]
 position = Vector2(322.6987, -30.939774)
 slot_count = 2
-initial_items = Array[ExtResource("20_yk1k3")]([SubResource("Resource_xg3vt"), SubResource("Resource_i7p8w")])
+initial_items = Array[ExtResource("20_yk1k3")]([SubResource("Resource_i7p8w")])
 
 [node name="Computer3" parent="world" unique_id=508114472 instance=ExtResource("10_r8e7k")]
 position = Vector2(-211.6657, 64.90408)
 data = SubResource("Resource_sn5w6")
+
+[node name="Sprite2D3" type="Sprite2D" parent="world" unique_id=1492317856]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_818j1")
+position = Vector2(-207, 146)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("29_sdfgn")
+flip_h = true
+
+[node name="Node" type="Node" parent="world/Sprite2D3" unique_id=51062004 node_paths=PackedStringArray("rute")]
+script = ExtResource("30_n8r3q")
+rute = NodePath("../../../rute1")
+
+[node name="Sprite2D" type="Sprite2D" parent="world/Sprite2D3" unique_id=1656299078]
+modulate = Color(1, 1, 1, 0.5882353)
+z_as_relative = false
+scale = Vector2(1, 1.5)
+texture = ExtResource("31_ijkjf")
+offset = Vector2(0, -20)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("4_d7j1y")]
 
@@ -275,3 +312,14 @@ polygon = PackedVector2Array(-190, 94, -161, 104, -217, 120, -242, 108)
 [node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="border2" unique_id=656602406]
 position = Vector2(144, 157)
 polygon = PackedVector2Array(-6, -9, 13, -1, -9.261307, 11.366272, -25, 1)
+
+[node name="rute1" type="Node2D" parent="." unique_id=496645341]
+
+[node name="Marker2D" type="Marker2D" parent="rute1" unique_id=111374745]
+position = Vector2(-172, 177)
+
+[node name="Marker2D2" type="Marker2D" parent="rute1" unique_id=1091675288]
+position = Vector2(-340, 182)
+
+[node name="Marker2D3" type="Marker2D" parent="rute1" unique_id=1726576651]
+position = Vector2(-302, 116)

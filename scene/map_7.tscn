@@ -275,7 +275,6 @@ shape = SubResource("RectangleShape2D_4cw27")
 position = Vector2(-637.8901, 264.58002)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_q2nf0")]
-visible = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1174389442]
 visible = false

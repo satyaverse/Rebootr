@@ -94,6 +94,7 @@ metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 shader = ExtResource("9_8176f")
 shader_parameter/foot_y = 16.0
 shader_parameter/phase = 0.0
+shader_parameter/moving = 1.0
 shader_parameter/tint_color = Color(0.5254902, 1, 1, 1)
 shader_parameter/move_speed = 10.0
 shader_parameter/squash_amount = 0.10000000475
@@ -266,12 +267,6 @@ speed = 30.0
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_314tu")]
 position = Vector2(-448.99997, -29)
 scale = Vector2(0.1, 0.1)
-speed = 200.0
-acceleration = 800.0
-friction = 600.0
-low_health_speed_multiplier = 0.5
-glow_time = 0.7
-glow_peak = 0.8
 
 [node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("12_e0wnb")]
 y_sort_enabled = true
@@ -404,6 +399,7 @@ position = Vector2(-52, -431)
 polygon = PackedVector2Array(-536, -9, 354, 1, 624, 340, 577, 352, 534, 347, 494, 333, 495, 316, 440, 296, 415, 304, 376, 290, 351, 255, 359, 194, 346, 173, 321, 157, 286, 169, 245, 128, 189, 60, -10, 55, -10, 90, 18, 103, 51, 150, 56, 176, 25, 201, -318, 337, -486, 273, -517, 397, -516, 520, -371, 538, -257, 607, -377, 633, -226, 721, -146, 701, -98, 757, 6, 809, 29, 853, 346, 858, 433, 808, 473, 815, 619, 698, 545, 666, 507, 628, 613, 484, 620, 339, 629, 867, -530, 876)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("6_k0ccv")]
+visible = true
 
 [node name="Node2D" type="Node2D" parent="." unique_id=63929128]
 

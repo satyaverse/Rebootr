@@ -30,12 +30,6 @@ y_sort_enabled = true
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("13_jfk40")]
 position = Vector2(-56.937374, 46.297543)
 scale = Vector2(0.1, 0.1)
-speed = 200.0
-acceleration = 800.0
-friction = 600.0
-low_health_speed_multiplier = 0.5
-glow_time = 0.7
-glow_peak = 0.8
 
 [node name="FarmField" type="Node2D" parent="world" unique_id=1604029846]
 y_sort_enabled = true
@@ -60,6 +54,7 @@ position = Vector2(-0.21421814, 1.5155334)
 shape = SubResource("CircleShape2D_aeoad")
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("25_uk08b")]
+visible = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=757208113]
 position = Vector2(-218.30699, 71.271805)
