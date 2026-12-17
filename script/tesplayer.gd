@@ -15,7 +15,6 @@ extends CharacterBody2D
 @export var glow_peak := 0.8                    # kecerahan puncak (0-1)
 
 
-
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var charge_fx: AnimatedSprite2D = $ChargeFx
 @onready var bubble: AnimatedSprite2D = $Bubble
@@ -67,6 +66,12 @@ func _ready() -> void:
 		InventoryUi.inventory.add_item(corn, 4)
 	else:
 		push_warning("Item tidak ditemukan di ItemDB")
+		
+	var gk := ItemDB.get_item(&"greenhouse_key")
+	if gk != null:
+		InventoryUi.inventory.add_item(gk, 1)
+	else:
+		push_warning("Item tidak ditemukan di ItemDB")	
 		
 	var cb := ItemDB.get_item(&"circuit_board")
 	if cb != null:

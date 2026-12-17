@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bkfg3uffmb4eh"]
+
+[ext_resource type="Texture2D" uid="uid://b4r5jwnjb24pt" path="res://aset/item/greenhouse_key.png" id="1_8hbv8"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_qco46"]
+
+[resource]
+script = ExtResource("1_qco46")
+id = &"greenhouse_key"
+display_name = "Greenhouse Key"
+icon = ExtResource("1_8hbv8")
+is_quest = true
+can_use = false
+can_drop = false
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

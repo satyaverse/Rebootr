@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cdwill7kcbqxm" path="res://script/map_2.gd" id="1_ihsq2"]
 [ext_resource type="Texture2D" uid="uid://o4bcdamupbae" path="res://aset/map/map2/data.jpeg" id="2_xgpfj"]
+[ext_resource type="PackedScene" uid="uid://bh2q8ixmwj1xd" path="res://scene/pickup_item.tscn" id="3_k12ji"]
+[ext_resource type="Resource" uid="uid://bkfg3uffmb4eh" path="res://items/greenhouse_key.tres" id="4_ix0uo"]
 [ext_resource type="Script" uid="uid://baqaexdrhc46x" path="res://script/ending_server.gd" id="8_evrx8"]
 [ext_resource type="Script" uid="uid://dm5j8igtilxgq" path="res://script/quest_data.gd" id="9_ihsq2"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="9_j80kk"]
@@ -16,6 +18,16 @@
 [ext_resource type="Resource" uid="uid://byq2swyf8p2f8" path="res://quest/berry.tres" id="13_flrwf"]
 [ext_resource type="Resource" uid="uid://b84bxc0frbt5m" path="res://quest/back_online_2.tres" id="14_g11mo"]
 [ext_resource type="Resource" uid="uid://vtiwim6g5bae" path="res://quest/back_online_3.tres" id="15_g11mo"]
+
+[sub_resource type="Resource" id="Resource_t22lb"]
+script = ExtResource("11_g11mo")
+teks = "Greenhouse Key acquired"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_ix0uo"]
+script = ExtResource("12_flrwf")
+baris = Array[ExtResource("11_g11mo")]([SubResource("Resource_t22lb")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2oftn"]
 shader = ExtResource("10_gj4o2")
@@ -94,15 +106,18 @@ texture = ExtResource("2_xgpfj")
 
 [node name="world" type="Node2D" parent="." unique_id=537839747]
 
+[node name="PickupItem" parent="world" unique_id=428338828 instance=ExtResource("3_k12ji")]
+position = Vector2(62.913666, -111.952484)
+pickup_id = "greenhouse_key"
+item = ExtResource("4_ix0uo")
+respawn_minutes = 0.0
+world_size = 100.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_ix0uo")
+
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("9_j80kk")]
-position = Vector2(351.90097, 73.32235)
+position = Vector2(213.1137, -56.98379)
 scale = Vector2(0.1, 0.1)
-speed = 200.0
-acceleration = 800.0
-friction = 600.0
-low_health_speed_multiplier = 0.5
-glow_time = 0.7
-glow_peak = 0.8
 
 [node name="Node2D" type="Node2D" parent="." unique_id=608616788]
 visible = false
@@ -185,6 +200,7 @@ position = Vector2(468.2779, 14.382538)
 polygon = PackedVector2Array(25.722107, -160.38254, 70.72211, -111.38254, 71.72211, 53.617462, -21.277893, 17.617462, -77.27789, 34.617462, -92.27789, 29.617462, 8.722107, -128.38254, 10.722107, -146.38254)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("13_4rei6")]
+visible = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1269016950]
 position = Vector2(-98.5596, -37.257446)

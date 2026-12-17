@@ -17,7 +17,8 @@ enum Mode { LOOP, PING_PONG }
 @export var asset_menghadap_kanan := false
 ## NPC berhenti kalau jarak ke player kurang dari ini (pixel). 0 = tidak pernah berhenti karena jarak.
 @export var jarak_berhenti := 30.0
-
+## Seberapa cepat gerak slime menyala/mati (makin besar makin cepat).
+@export var shader_halus := 6.0
 
 var _npc: Node2D
 var _sprite: AnimatedSprite2D
@@ -28,6 +29,8 @@ var _wait := 0.0
 var _facing := "down"
 var _player: Node2D
 var _vel := Vector2.ZERO
+var _pernah_gerak := false
+var _moving_amt := 0.0
 
 
 func _ready() -> void:
@@ -91,7 +94,9 @@ func _physics_process(delta: float) -> void:
 
 	if desired != Vector2.ZERO:
 		_update_facing(dir)
-	_set_anim(_vel.length() > 5.0)
+	var bergerak := _vel.length() > 5.0
+	_set_anim(bergerak)
+	_kirim_ke_shader(delta, bergerak)
 	
 
 func _advance() -> void:
@@ -120,10 +125,45 @@ func _update_facing(dir: Vector2) -> void:
 func _set_anim(moving: bool) -> void:
 	if _sprite == null or _sprite.sprite_frames == null:
 		return
-	var nama := ("walk_" if moving else "idle_") + _facing
-	if not _sprite.sprite_frames.has_animation(nama):
-		if moving or not _sprite.sprite_frames.has_animation("idle"):
+	var frames := _sprite.sprite_frames
+
+	if moving:
+		_pernah_gerak = true
+		var arah := "up" if _facing == "up" else "down"
+		var nama := ""
+		if frames.has_animation(arah):
+			nama = arah
+		elif frames.has_animation("walk_" + arah):
+			nama = "walk_" + arah
+		if nama == "":
 			return
-		nama = "idle"
-	if _sprite.animation != nama:
-		_sprite.play(nama)
+		if _sprite.animation != nama:
+			_sprite.play(nama)
+		elif not _sprite.is_playing():
+			_sprite.play(nama)
+	else:
+		if _pernah_gerak:
+			# Pertahankan animasi terakhir: berhenti di frame pertama
+			if _sprite.is_playing():
+				_sprite.pause()
+				_sprite.frame = 0
+		else:
+			# Belum pernah gerak: pakai idle
+			var nama := ""
+			if frames.has_animation("idle"):
+				nama = "idle"
+			elif frames.has_animation("idle_" + _facing):
+				nama = "idle_" + _facing
+			if nama != "" and _sprite.animation != nama:
+				_sprite.play(nama)
+
+func _kirim_ke_shader(delta: float, bergerak: bool) -> void:
+	if _sprite == null:
+		return
+	var mat := _sprite.material as ShaderMaterial
+	if mat == null:
+		return
+	var target := 1.0 if bergerak else 0.0
+	_moving_amt = move_toward(_moving_amt, target, shader_halus * delta)
+	mat.set_shader_parameter("moving", _moving_amt)
+	

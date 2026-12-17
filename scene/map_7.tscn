@@ -20,8 +20,11 @@
 [ext_resource type="Shader" uid="uid://g7ljwvxnq1cr" path="res://shader/npc_breath.gdshader" id="14_xlp3m"]
 [ext_resource type="PackedScene" uid="uid://0f43qnbeing7" path="res://scene/bubble_marker.tscn" id="15_yltvo"]
 [ext_resource type="Script" uid="uid://cx81rnbogwy13" path="res://script/shade.gd" id="17_kakdb"]
+[ext_resource type="Script" uid="uid://by1sx1d7ovqp6" path="res://script/dialog_line.gd" id="21_c7sxv"]
+[ext_resource type="Texture2D" uid="uid://blconk1ibq0e4" path="res://aset/NPC/alien/alien.png" id="21_gwwl5"]
 [ext_resource type="Shader" uid="uid://cbglvspuxknuv" path="res://shader/slime.gdshader" id="21_qk6hg"]
 [ext_resource type="Texture2D" uid="uid://d3ocgv0arwp2e" path="res://aset/NPC/slime/pink_up.png" id="22_gwwl5"]
+[ext_resource type="Script" uid="uid://cnbuo4c0yv8u7" path="res://script/dialog_data.gd" id="22_v58x7"]
 [ext_resource type="Script" uid="uid://sv606lj0a6w" path="res://script/npc_walker.gd" id="23_ikp3c"]
 [ext_resource type="Texture2D" uid="uid://b5vmmckvvxn26" path="res://aset/objek/shadow.png" id="24_c7sxv"]
 
@@ -64,6 +67,7 @@ size = Vector2(316.6665, 129.99998)
 shader = ExtResource("21_qk6hg")
 shader_parameter/foot_y = 16.0
 shader_parameter/phase = 0.0
+shader_parameter/moving = 1.0
 shader_parameter/tint_color = Color(1.0911151, 1.8247963, 0.95136625, 0.5882353)
 shader_parameter/move_speed = 8.0
 shader_parameter/squash_amount = 0.10000000475
@@ -78,6 +82,46 @@ shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
 shader_parameter/shadow_center = Vector2(0, 0)
 shader_parameter/shadow_radius = Vector2(0, 0)
 shader_parameter/shadow_softness = 0.00999999977648
+
+[sub_resource type="Resource" id="Resource_ikp3c"]
+script = ExtResource("21_c7sxv")
+nama = "Blampe"
+teks = "Where's Poci? I forgot to bring him some berries. Now he's sulking."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_gwwl5"]
+script = ExtResource("22_v58x7")
+baris = Array[ExtResource("21_c7sxv")]([SubResource("Resource_ikp3c")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6wifh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_gwwl5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c7sxv"]
+shader = ExtResource("14_xlp3m")
+shader_parameter/foot_y = 16.0
+shader_parameter/breath_amount = 0.02000000095
+shader_parameter/breath_speed = 3.0
+shader_parameter/phase = 0.0
+shader_parameter/x_squash = 0.5
+shader_parameter/outline_color = Color(0, 0, 0, 0.4392157)
+shader_parameter/outline_width = 2.000000095
+shader_parameter/blur = 0.0
+shader_parameter/shadow_color = Color(0, 0, 0, 0.4)
+shader_parameter/shadow_center = Vector2(0, 50)
+shader_parameter/shadow_radius = Vector2(50, 25)
+shader_parameter/shadow_softness = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c7sxv"]
+size = Vector2(402.50037, 130.00009)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rn6mc"]
 shader = ExtResource("3_7ttyy")
@@ -140,10 +184,10 @@ scale = Vector2(0.4, 0.4)
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_4ggsg")]
 y_sort_enabled = true
-position = Vector2(375, 58.821774)
+position = Vector2(-344, 119)
 scale = Vector2(0.10000001, 0.10000001)
 
-[node name="Sprite2D2" type="Sprite2D" parent="world" unique_id=733196657]
+[node name="slime" type="Sprite2D" parent="world" unique_id=733196657]
 material = SubResource("ShaderMaterial_v58x7")
 position = Vector2(154, 159)
 scale = Vector2(0.15, 0.15)
@@ -151,15 +195,43 @@ texture = ExtResource("22_gwwl5")
 offset = Vector2(2.7852783, -44.76953)
 flip_h = true
 
-[node name="Node" type="Node" parent="world/Sprite2D2" unique_id=1183112977 node_paths=PackedStringArray("rute")]
+[node name="Node" type="Node" parent="world/slime" unique_id=1183112977 node_paths=PackedStringArray("rute")]
 script = ExtResource("23_ikp3c")
 rute = NodePath("../../../rute2")
 
-[node name="Sprite2D" type="Sprite2D" parent="world/Sprite2D2" unique_id=1270443473]
+[node name="Sprite2D" type="Sprite2D" parent="world/slime" unique_id=1270443473]
 modulate = Color(1, 1, 1, 0.39215687)
 scale = Vector2(1, 1.5)
 texture = ExtResource("24_c7sxv")
 offset = Vector2(0, -50)
+
+[node name="NPC2" parent="world" unique_id=1018676834 instance=ExtResource("4_8h5pa")]
+y_sort_enabled = true
+position = Vector2(-575.8299, 11)
+scale = Vector2(0.4, 0.4)
+dialog = SubResource("Resource_gwwl5")
+frames = SubResource("SpriteFrames_6wifh")
+flip_h = true
+material_sprite = SubResource("ShaderMaterial_c7sxv")
+
+[node name="CollisionShape2D" parent="world/NPC2" index="1" unique_id=1037562861]
+position = Vector2(9.574706, 60)
+polygon = PackedVector2Array(42.5, 49.999992, -42.5, 52.499992, -79, 27, -57.5, -25, 55, -25, 65, 22.5)
+
+[node name="AreaInteraksi" parent="world/NPC2" index="2" unique_id=1663074907]
+visible = true
+position = Vector2(-0.42526242, 20.000008)
+
+[node name="CollisionShape2D" parent="world/NPC2/AreaInteraksi" index="0" unique_id=73960711]
+position = Vector2(19.375, 67.499985)
+scale = Vector2(0.49999967, 0.49999967)
+shape = SubResource("RectangleShape2D_c7sxv")
+
+[node name="BubbleMarker" parent="world/NPC2" unique_id=1632910488 instance=ExtResource("15_yltvo")]
+z_index = 2
+y_sort_enabled = true
+position = Vector2(47.074707, -100)
+scale = Vector2(0.3, 0.3)
 
 [node name="ship" type="Sprite2D" parent="." unique_id=1749283986]
 modulate = Color(1, 1, 0.78431374, 1)
@@ -203,6 +275,7 @@ shape = SubResource("RectangleShape2D_4cw27")
 position = Vector2(-637.8901, 264.58002)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_q2nf0")]
+visible = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1174389442]
 visible = false
@@ -229,3 +302,4 @@ position = Vector2(355.84998, -162.17491)
 position = Vector2(-179.63223, 42.046097)
 
 [editable path="world/NPC"]
+[editable path="world/NPC2"]

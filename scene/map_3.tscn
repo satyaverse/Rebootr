@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_314tu"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="5_314tu"]
 [ext_resource type="Script" uid="uid://by5o8xpkq57ow" path="res://script/farm_field.gd" id="5_npdcl"]
+[ext_resource type="Resource" uid="uid://71m8pbrb5vl1" path="res://items/mushroom1.tres" id="5_u78j1"]
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="6_k0ccv"]
 [ext_resource type="PackedScene" uid="uid://bh2q8ixmwj1xd" path="res://scene/pickup_item.tscn" id="7_5uy20"]
 [ext_resource type="PackedScene" uid="uid://djg2o4siryvlk" path="res://scene/farm_plot.tscn" id="7_uoq4y"]
@@ -25,6 +26,18 @@
 [ext_resource type="Resource" uid="uid://csk81q2ad87rp" path="res://items/corn.tres" id="18_c10rq"]
 [ext_resource type="Resource" uid="uid://cjj1tfbihow0p" path="res://items/seed_corn.tres" id="19_8176f"]
 [ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="19_d55re"]
+[ext_resource type="Resource" uid="uid://bkfg3uffmb4eh" path="res://items/greenhouse_key.tres" id="25_ftalm"]
+
+[sub_resource type="Resource" id="Resource_mgy4a"]
+script = ExtResource("13_03lre")
+nama = "{nama}"
+teks = "A mushroom!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_4c2ko"]
+script = ExtResource("14_e0wnb")
+baris = Array[ExtResource("13_03lre")]([SubResource("Resource_mgy4a")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="Resource" id="Resource_xjtmb"]
 script = ExtResource("13_03lre")
@@ -64,17 +77,6 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 [sub_resource type="Resource" id="Resource_xsq07"]
 script = ExtResource("14_e0wnb")
 baris = Array[ExtResource("13_03lre")]([SubResource("Resource_q01ev"), SubResource("Resource_28nwk")])
-metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
-
-[sub_resource type="Resource" id="Resource_ftalm"]
-script = ExtResource("13_03lre")
-nama = "Pom"
-teks = "Poci loves berries"
-metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
-
-[sub_resource type="Resource" id="Resource_6wifh"]
-script = ExtResource("14_e0wnb")
-baris = Array[ExtResource("13_03lre")]([SubResource("Resource_ftalm")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="Resource" id="Resource_u78j1"]
@@ -165,12 +167,28 @@ size = Vector2(283, 20)
 
 [sub_resource type="Resource" id="Resource_xqydw"]
 script = ExtResource("13_03lre")
+nama = "{nama}"
 teks = "I dont have the key"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_d7j1y"]
 script = ExtResource("14_e0wnb")
 baris = Array[ExtResource("13_03lre")]([SubResource("Resource_xqydw")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_vmgbj"]
+script = ExtResource("13_03lre")
+teks = "Using Greenhouse Key . . ."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_hnf07"]
+script = ExtResource("13_03lre")
+teks = "Greenhouse door unlocked !"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_3jo5q"]
+script = ExtResource("14_e0wnb")
+baris = Array[ExtResource("13_03lre")]([SubResource("Resource_vmgbj"), SubResource("Resource_hnf07")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [node name="map_3" type="Node2D" unique_id=530974543]
@@ -188,12 +206,35 @@ texture = ExtResource("2_csvrm")
 
 [node name="PickupItem" parent="." unique_id=428338828 instance=ExtResource("7_5uy20")]
 modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
-position = Vector2(-517, -69.96835)
+position = Vector2(-512, -81)
 scale = Vector2(0.6, 0.6)
 pickup_id = "Fern"
 item = ExtResource("8_uoq4y")
 respawn_minutes = 0.1
 world_size = 80.0
+sprite_lift = 0.0
+
+[node name="Mushroom" parent="." unique_id=1472370162 instance=ExtResource("7_5uy20")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(553, -89)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_1"
+item = ExtResource("5_u78j1")
+respawn_minutes = 1.0
+world_size = 40.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_4c2ko")
+
+[node name="Mushroom2" parent="." unique_id=2106888928 instance=ExtResource("7_5uy20")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(-549.6881, -86.816284)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_1"
+item = ExtResource("5_u78j1")
+respawn_minutes = 1.0
+world_size = 40.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_4c2ko")
 
 [node name="world" type="Node2D" parent="." unique_id=1056944288]
 y_sort_enabled = true
@@ -203,7 +244,7 @@ y_sort_enabled = true
 position = Vector2(180.10793, -223.33803)
 scale = Vector2(0.1, 0.1)
 script = ExtResource("14_p0k1e")
-dialog_acak = Array[ExtResource("14_e0wnb")]([SubResource("Resource_2oftn"), SubResource("Resource_xsq07"), SubResource("Resource_6wifh"), SubResource("Resource_2uq0b")])
+dialog_acak = Array[ExtResource("14_e0wnb")]([SubResource("Resource_2oftn"), SubResource("Resource_xsq07"), SubResource("Resource_2uq0b")])
 flip_h = true
 material_sprite = SubResource("ShaderMaterial_e8c8n")
 
@@ -223,7 +264,7 @@ rute = NodePath("../../../Node2D")
 speed = 30.0
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_314tu")]
-position = Vector2(138.99998, -222.79112)
+position = Vector2(-448.99997, -29)
 scale = Vector2(0.1, 0.1)
 speed = 200.0
 acceleration = 800.0
@@ -262,7 +303,7 @@ crate_title = "Barrel"
 initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_3ob2s"), SubResource("Resource_eic5m")])
 
 [node name="itembox3" parent="world" unique_id=1100022231 instance=ExtResource("9_gyrmo")]
-position = Vector2(-487, -147)
+position = Vector2(-477, -168)
 crate_id = null
 slot_count = null
 crate_title = "Crates"
@@ -337,6 +378,8 @@ target_scene = "uid://cmy2scx6b5erc"
 target_spawn = "From_Map_3"
 target_name = "GreenHouse"
 dialog_terkunci = SubResource("Resource_d7j1y")
+item_kunci = ExtResource("25_ftalm")
+dialog_buka = SubResource("Resource_3jo5q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portal5" unique_id=451898219]
 position = Vector2(0.51000977, 1.3867188)

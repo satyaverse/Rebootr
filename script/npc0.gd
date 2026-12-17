@@ -6,6 +6,8 @@ extends CharacterBody2D
 @export var dialog_setelah_shop: DialogData    # dialog setelah toko ditutup (opsional)
 @export var dialog_toko_terbuka: DialogData    # dialog saat toko sudah terbuka (opsional)
 @export var quest: QuestData            # diisi = NPC ini jadi NPC quest
+## Teks saat inventory penuh (quest tidak bisa dimulai / reward tidak muat).
+@export var teks_penuh := "Inventory is full."
 
 @export var frames: SpriteFrames
 @export var animasi_default: StringName = &"idle"
@@ -223,6 +225,10 @@ func _buka_toko() -> void:
 		await get_tree().process_frame
 		await _putar_dialog(d)
 
+func _dialog_penuh() -> void:
+	DialogBox.mulai([{"nama": "", "teks": teks_penuh}])
+	await DialogBox.selesai
+
 # ---------------- QUEST ----------------
 
 func _mulai_quest() -> void:
@@ -232,7 +238,7 @@ func _mulai_quest() -> void:
 	if status == GameState.QuestStatus.BELUM:
 		# Cek ruang dulu, supaya item quest tidak hilang kalau inventory penuh
 		if quest.item_diberi != null and not inv.can_fit(quest.item_diberi, quest.jumlah_diberi):
-			print("Inventory penuh")
+			await _dialog_penuh()
 			return
 		await _putar_dialog(quest.dialog_tawaran)
 		if quest.item_diberi != null:
@@ -254,7 +260,7 @@ func _mulai_quest() -> void:
 		if punya_item and punya_biaya:
 			# Cek ruang reward dulu (dihitung setelah item diminta diambil)
 			if quest.item_reward != null and not _ruang_setelah_serah(inv):
-				print("Inventory penuh, tidak muat untuk reward")
+				await _dialog_penuh()
 				return
 			inv.remove_item(quest.item_diminta.id, quest.jumlah_diminta)
 			if ada_biaya:

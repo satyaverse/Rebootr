@@ -149,12 +149,6 @@ y_sort_enabled = true
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_cowo5")]
 position = Vector2(57, 40.999996)
 scale = Vector2(0.1, 0.1)
-speed = 200.0
-acceleration = 800.0
-friction = 600.0
-low_health_speed_multiplier = 0.5
-glow_time = 0.7
-glow_peak = 0.8
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("7_wehia")]
 position = Vector2(-188.00002, 52.999996)

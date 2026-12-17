@@ -2,6 +2,8 @@ shader_type canvas_item;
 
 uniform float foot_y = 16.0;
 uniform float phase = 0.0;
+// Diisi oleh npc_walker. 0 = diam, 1 = bergerak. Jangan diubah manual.
+uniform float moving : hint_range(0.0, 1.0) = 1.0;
 
 // Warna badan slime. Putih = warna asli gambar. Alpha = transparansi badan.
 uniform vec4 tint_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
@@ -43,16 +45,16 @@ void vertex() {
 	float above = foot_y - VERTEX.y;
 
 	// Squash and stretch dari titik kaki
-	float y_scale = 1.0 + s * squash_amount;
+	float y_scale = 1.0 + s * squash_amount * moving;
 	float x_scale = mix(1.0, 1.0 / y_scale, volume_keep);
 	VERTEX.y = foot_y + (VERTEX.y - foot_y) * y_scale;
 	VERTEX.x *= x_scale;
 
 	// Goyang jelly: makin ke atas makin bergoyang
-	VERTEX.x += above * wobble_amount * sin(t * 2.0 * wobble_speed);
+	VERTEX.x += above * wobble_amount * moving * sin(t * 2.0 * wobble_speed);
 
 	// Lompat kecil saat memanjang
-	VERTEX.y -= max(s, 0.0) * hop_height;
+	VERTEX.y -= max(s, 0.0) * hop_height * moving;
 }
 
 void fragment() {

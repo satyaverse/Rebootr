@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://71m8pbrb5vl1"]
+
+[ext_resource type="Texture2D" uid="uid://cpwbtmws6ujn0" path="res://aset/item/mushroom1.png" id="1_4c2ko"]
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_i47mo"]
+
+[resource]
+script = ExtResource("1_i47mo")
+id = &"mushroom_1"
+display_name = "Mushroom"
+icon = ExtResource("1_4c2ko")
+max_stack = 99
+can_use = false
+sell_price = 3
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

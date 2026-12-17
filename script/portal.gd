@@ -10,6 +10,13 @@ extends Area2D
 ## Dialog yang diputar saat portal terkunci. Kosong = diam saja.
 @export var dialog_terkunci: DialogData
 
+@export_group("Kunci Item")
+## Item yang membuka portal ini (sekali pakai). Kosong = portal tidak pakai kunci.
+@export var item_kunci: ItemData
+@export var jumlah_kunci := 1
+## Dialog yang diputar saat kunci dipakai dan portal terbuka. Kosong = tanpa dialog.
+@export var dialog_buka: DialogData
+
 var _player_inside := false
 var _player: Node2D = null
 
@@ -17,12 +24,26 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
+# Nama flag otomatis dari path scene dan nama node portal.
+func _flag_kunci() -> String:
+	var scene := get_tree().current_scene
+	var path := scene.scene_file_path if scene != null else ""
+	return "kunci_" + path + "_" + str(name)
+
 func _terbuka() -> bool:
+	# Portal berkunci: terbuka hanya setelah kunci dipakai (flag tersimpan)
+	if item_kunci != null:
+		return GameState.has_flag(_flag_kunci())
 	if flag_syarat != "" and not GameState.has_flag(flag_syarat):
 		return false
 	if quest_syarat != null and not GameState.quest_selesai(quest_syarat.id):
 		return false
 	return true
+
+func _punya_kunci() -> bool:
+	if item_kunci == null:
+		return false
+	return InventoryUi.inventory.has_item(item_kunci.id, jumlah_kunci)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
@@ -34,7 +55,7 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		_player_inside = false
-		body.hide_bubble()             # <- TEMPAT 2: bubble hilang saat keluar area
+		body.hide_bubble()
 		_player = null
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -49,7 +70,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not _terbuka():
 		get_viewport().set_input_as_handled()
-		_dialog_terkunci()
+		if _punya_kunci():
+			_buka_dengan_kunci()
+		else:
+			_dialog_terkunci()
 		return
 
 	get_viewport().set_input_as_handled()
@@ -64,11 +88,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	GameState.spawn_point = target_spawn
 	SceneTransition.change_scene(target_scene, target_name)
 
+# Pakai kunci: item dikurangi, flag disimpan, dialog diputar. Pindah map lewat E berikutnya.
+func _buka_dengan_kunci() -> void:
+	InventoryUi.inventory.remove_item(item_kunci.id, jumlah_kunci)
+	GameState.set_flag(_flag_kunci())
+	await _putar_dialog(dialog_buka)
+
 func _dialog_terkunci() -> void:
-	if dialog_terkunci == null:
+	await _putar_dialog(dialog_terkunci)
+
+func _putar_dialog(d: DialogData) -> void:
+	if d == null:
 		return
 	var data := []
-	for b in dialog_terkunci.baris:
+	for b in d.baris:
 		if b == null:
 			continue
 		data.append({"nama": b.nama, "teks": b.teks})

@@ -14,6 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://b5vmmckvvxn26" path="res://aset/objek/shadow.png" id="12_8xskt"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="13_4yk47"]
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="14_65xae"]
+[ext_resource type="PackedScene" uid="uid://bh2q8ixmwj1xd" path="res://scene/pickup_item.tscn" id="14_kkacl"]
+[ext_resource type="Resource" uid="uid://71m8pbrb5vl1" path="res://items/mushroom1.tres" id="15_jcfi6"]
+[ext_resource type="Resource" uid="uid://da2mtyumfdn42" path="res://items/mushroom2.tres" id="16_jcfi6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6ilvc"]
 animations = [{
@@ -57,6 +60,7 @@ metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 shader = ExtResource("10_cwe1k")
 shader_parameter/foot_y = 16.0
 shader_parameter/phase = 0.0
+shader_parameter/moving = 1.0
 shader_parameter/tint_color = Color(1, 1, 1, 1)
 shader_parameter/move_speed = 10.0
 shader_parameter/squash_amount = 0.0250000011875
@@ -78,6 +82,17 @@ size = Vector2(32.262726, 207.04901)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4cw27"]
 size = Vector2(193, 22)
 
+[sub_resource type="Resource" id="Resource_mgy4a"]
+script = ExtResource("6_dbyrm")
+nama = "{nama}"
+teks = "A mushroom!"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_g255x"]
+script = ExtResource("7_w2k24")
+baris = Array[ExtResource("6_dbyrm")]([SubResource("Resource_mgy4a")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
 [node name="map8" type="Node2D" unique_id=1665269517]
 script = ExtResource("1_8xskt")
 override_camera_limit = true
@@ -94,24 +109,23 @@ y_sort_enabled = true
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_kkacl")]
 z_index = 1
-position = Vector2(-115.99999, 127.54427)
+y_sort_enabled = true
+position = Vector2(-126.00118, 125.52088)
 scale = Vector2(0.1, 0.1)
-speed = 200.0
-acceleration = 800.0
-friction = 600.0
-low_health_speed_multiplier = 0.5
-glow_time = 0.7
-glow_peak = 0.8
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("4_phyna")]
 z_index = 1
 y_sort_enabled = true
-position = Vector2(-252.99998, 171.54427)
+position = Vector2(-263.22476, 144.14851)
 scale = Vector2(0.4, 0.4)
 quest = ExtResource("5_w6c7b")
 frames = SubResource("SpriteFrames_6ilvc")
 jeda_dialog = SubResource("Resource_ljx2r")
 material_sprite = SubResource("ShaderMaterial_vnj7o")
+
+[node name="AnimatedSprite2D" parent="world/NPC" index="0" unique_id=351001696]
+position = Vector2(-1.9381104, 79.62872)
+offset = Vector2(2.9381104, -79.62872)
 
 [node name="CollisionShape2D" parent="world/NPC" index="1" unique_id=1037562861]
 position = Vector2(2.4999695, 71.13932)
@@ -119,14 +133,15 @@ polygon = PackedVector2Array(57.5, 25, 41, 43, -45, 42.5, -57.5, 25, -57.5, 2.5,
 
 [node name="AreaInteraksi" parent="world/NPC" index="2" unique_id=1663074907]
 visible = true
+scale = Vector2(0.5, 0.5)
 
 [node name="CollisionShape2D" parent="world/NPC/AreaInteraksi" index="0" unique_id=73960711]
-position = Vector2(-2.2768974e-05, -33.860672)
+position = Vector2(1.1237869, 4.2574587)
 
 [node name="Node" type="Node" parent="world/NPC" unique_id=1691988025 node_paths=PackedStringArray("rute")]
 script = ExtResource("6_q03ub")
 rute = NodePath("../../../RuteNPC2")
-jarak_berhenti = 60.0
+jarak_berhenti = 50.0
 
 [node name="Sprite2D" type="Sprite2D" parent="world/NPC" unique_id=783652818]
 modulate = Color(1, 1, 1, 0.5411765)
@@ -163,8 +178,6 @@ position = Vector2(382.98703, -74.011444)
 [node name="From_Map_3" type="Marker2D" parent="." unique_id=191964059]
 position = Vector2(-17.258835, -276.86642)
 
-[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("14_65xae")]
-
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=577771876]
 position = Vector2(-305, 282)
 
@@ -176,12 +189,48 @@ polygon = PackedVector2Array(-9, 28, 690, 29, 853, -63, 699, -125, 863, -253, 86
 position = Vector2(-212, 87.54428)
 
 [node name="Marker2D" type="Marker2D" parent="RuteNPC2" unique_id=706938666]
-position = Vector2(51, 119.45572)
+position = Vector2(-124, 94.45572)
 
 [node name="Marker2D2" type="Marker2D" parent="RuteNPC2" unique_id=906492330]
-position = Vector2(-130, 103.45572)
+position = Vector2(84, 130.45572)
 
 [node name="Marker2D3" type="Marker2D" parent="RuteNPC2" unique_id=1826512829]
-position = Vector2(-64, 27)
+position = Vector2(-57, 13.455719)
+
+[node name="Mushroom2" parent="." unique_id=428338828 instance=ExtResource("14_kkacl")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(-384, -222.00002)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_2"
+item = ExtResource("15_jcfi6")
+respawn_minutes = 1.0
+world_size = 40.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_g255x")
+
+[node name="Mushroom4" parent="." unique_id=1403356629 instance=ExtResource("14_kkacl")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(234, -297)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_4"
+item = ExtResource("15_jcfi6")
+respawn_minutes = 1.0
+world_size = 40.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_g255x")
+
+[node name="Mushroom3" parent="." unique_id=205550079 instance=ExtResource("14_kkacl")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(189, -297)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_3"
+item = ExtResource("16_jcfi6")
+respawn_minutes = 1.0
+world_size = 40.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_g255x")
+
+[node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("14_65xae")]
+visible = true
 
 [editable path="world/NPC"]
