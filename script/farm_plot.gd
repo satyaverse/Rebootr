@@ -25,7 +25,7 @@ extends Area2D
 @export var grow_start_scale := 0.3
 
 const ACTIONS: Array[String] = ["plant", "water", "level"]
-const LABELS := {"plant": "Plant", "water": "Water", "level": "Level"}
+const LABELS := {"plant": "Plant", "water": "Water", "level": "Remove"}
 
 @onready var sprite: Sprite2D = $Sprite2D          # tanah
 @onready var crop_sprite: Sprite2D = $CropSprite   # tanaman
@@ -374,7 +374,7 @@ func _is_enabled(action: String) -> bool:
 		"water":
 			return _crop != null and not _ripe
 		"level":
-			return _crop == null
+			return true
 	return false
 
 
@@ -386,10 +386,15 @@ func _make_entries() -> void:
 			var nama := _seed_label(s)
 			var jumlah := InventoryUi.inventory.count_item(s.id)
 			_menu_entries.append({"text": "%s (%d)" % [nama, jumlah], "enabled": _can_plant(s), "id": s})
+	elif _menu_mode == "confirm":
+		_menu_entries.append({"text": "Remove?", "enabled": false, "id": "header"})
+		_menu_entries.append({"text": "No", "enabled": true, "id": "no"})
+		_menu_entries.append({"text": "Yes", "enabled": true, "id": "yes"})
 	else:
 		for a in ACTIONS:
 			_menu_entries.append({"text": LABELS[a], "enabled": _is_enabled(a), "id": a})
-
+			
+	
 # Nama yang tampil di daftar benih: nama hasil panen (Turnip), bukan nama benih (Seed Turnip).
 func _seed_label(seed_item: ItemData) -> String:
 	if seed_item.crop != null and seed_item.crop.harvest_item != null:
@@ -456,7 +461,7 @@ func _build_menu() -> void:
 	_menu_panel = PanelContainer.new()
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color(0.08, 0.08, 0.1, 0.92)
-	st.border_color = Color(1, 1, 1, 0.8)
+	st.border_color = Color(0.9, 0.9, 0.8)
 	st.set_border_width_all(2)
 	st.set_corner_radius_all(6)
 	st.set_content_margin_all(8)
@@ -545,12 +550,12 @@ func _on_backdrop_input(event: InputEvent) -> void:
 		_menu_cancel()
 
 func _menu_cancel() -> void:
-	if _menu_mode == "seeds":
+	if _menu_mode == "seeds" or _menu_mode == "confirm":
 		_menu_mode = "actions"   # kembali ke menu aksi
 		_show_menu()
 	else:
 		_close_menu()
-
+		
 func _menu_confirm() -> void:
 	if _menu_entries.is_empty():
 		return
@@ -565,6 +570,16 @@ func _menu_confirm() -> void:
 		_try_plant(seed_item)
 		return
 
+	# Konfirmasi Remove
+	if _menu_mode == "confirm":
+		if e["id"] == "yes":
+			_close_menu()
+			_level()
+		else:
+			_menu_mode = "actions"
+			_show_menu()
+		return
+
 	# Menu aksi
 	match e["id"]:
 		"plant":
@@ -574,5 +589,5 @@ func _menu_confirm() -> void:
 			_close_menu()
 			_water()
 		"level":
-			_close_menu()
-			_level()
+			_menu_mode = "confirm"   # tanya dulu sebelum menghapus
+			_show_menu()
