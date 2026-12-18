@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bje1igau8vunq" path="res://scene/npc.tscn" id="4_8h5pa"]
 [ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="5_rbtsi"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="5_ta1wl"]
-[ext_resource type="Resource" uid="uid://rwasp1vi1mso" path="res://items/seed_Noodleaf.tres" id="6_q2nf0"]
+[ext_resource type="Resource" uid="uid://rwasp1vi1mso" path="res://items/seed_Medusa.tres" id="6_q2nf0"]
 [ext_resource type="Script" uid="uid://rbmw3tabx5gk" path="res://script/shop_unlock.gd" id="6_ta1wl"]
 [ext_resource type="Resource" uid="uid://s2yrs3ilvyrv" path="res://items/seed_jellybud.tres" id="7_50644"]
 [ext_resource type="Resource" uid="uid://dyll6lin7qudw" path="res://quest/Turnip_power.tres" id="7_lc1m5"]

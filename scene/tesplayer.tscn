@@ -263,7 +263,6 @@ radius = 85.28775
 
 [node name="player" type="CharacterBody2D" unique_id=178593524 groups=["player"]]
 script = ExtResource("1_pk3qy")
-spawn_y_offset = 10.0
 front_offset = Vector2(52, 60)
 
 [node name="Bubble" type="AnimatedSprite2D" parent="." unique_id=1819346040]

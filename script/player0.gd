@@ -54,6 +54,25 @@ func _ready() -> void:
 		anim.flip_h = GameState.player_flip_h
 		anim.play("idle_" + facing if anim.sprite_frames.has_animation("idle_" + facing) else "walk_" + facing)
 	
+	var t := ItemDB.get_item(&"turnip")
+	if t != null:
+		InventoryUi.inventory.add_item(t, 10)
+	else:
+		push_warning("Item tidak ditemukan di ItemDB")
+	
+	var c := ItemDB.get_item(&"corn")
+	if c != null:
+		InventoryUi.inventory.add_item(c, 10)
+	else:
+		push_warning("Item tidak ditemukan di ItemDB")
+	
+	
+	var to := ItemDB.get_item(&"tomato")
+	if to != null:
+		InventoryUi.inventory.add_item(to, 10)
+	else:
+		push_warning("Item tidak ditemukan di ItemDB")
+	
 	_apply_spawn_offset.call_deferred()
 
 # Dijalankan di akhir frame, setelah skrip map selesai menaruh player

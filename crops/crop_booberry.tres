@@ -22,6 +22,7 @@ shader_parameter/top_alpha = 0.6000000285
 
 [resource]
 script = ExtResource("2_7p07x")
+grow_minutes = 5.0
 stage_textures = Array[Texture2D]([ExtResource("4_a0w5c"), ExtResource("5_rvikw"), ExtResource("6_obja5"), ExtResource("7_sxpwg")])
 harvest_item = ExtResource("1_ljx2r")
 harvest_amount = 5

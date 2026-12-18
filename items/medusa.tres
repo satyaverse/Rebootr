@@ -10,5 +10,5 @@ display_name = "medusa"
 icon = ExtResource("1_028pk")
 max_stack = 30
 item_type = &"crop"
-sell_price = 5
+sell_price = 30
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

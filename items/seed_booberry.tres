@@ -12,6 +12,6 @@ icon = ExtResource("2_lf5ax")
 description = "Only grow in Greenhouse"
 max_stack = 99
 item_type = &"seed"
-buy_price = 10
+buy_price = 100
 crop = ExtResource("1_kds8s")
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

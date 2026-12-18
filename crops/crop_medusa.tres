@@ -19,6 +19,7 @@ shader_parameter/foot_offset = Vector2(0, 0)
 
 [resource]
 script = ExtResource("2_lrdnn")
+grow_minutes = 2.0
 stage_textures = Array[Texture2D]([ExtResource("4_d20pk"), ExtResource("5_7knbu"), ExtResource("6_jrx11")])
 harvest_item = ExtResource("1_pbcvd")
 shader_material = SubResource("ShaderMaterial_npdcl")

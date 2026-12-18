@@ -10,5 +10,5 @@ display_name = "Boo Berry"
 icon = ExtResource("1_1mk1m")
 max_stack = 50
 item_type = &"crop"
-sell_price = 5
+sell_price = 30
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

@@ -226,6 +226,17 @@ world_size = 40.0
 sprite_lift = 0.0
 dialog_ambil = SubResource("Resource_4c2ko")
 
+[node name="Mushroom3" parent="." unique_id=905926901 instance=ExtResource("7_5uy20")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(562, -85)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_1"
+item = ExtResource("5_u78j1")
+respawn_minutes = 1.0
+world_size = 30.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_4c2ko")
+
 [node name="Mushroom2" parent="." unique_id=2106888928 instance=ExtResource("7_5uy20")]
 modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
 position = Vector2(-549.6881, -86.816284)
@@ -234,6 +245,37 @@ pickup_id = "Mushroom_1"
 item = ExtResource("5_u78j1")
 respawn_minutes = 1.0
 world_size = 40.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_4c2ko")
+
+[node name="Mushroom4" parent="." unique_id=1704567354 instance=ExtResource("7_5uy20")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(-561, 31.000002)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_1"
+item = ExtResource("5_u78j1")
+respawn_minutes = 1.0
+world_size = 30.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_4c2ko")
+
+[node name="Mushroom5" parent="." unique_id=1727828769 instance=ExtResource("7_5uy20")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(-556, -81)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_1"
+item = ExtResource("5_u78j1")
+respawn_minutes = 1.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_4c2ko")
+
+[node name="Mushroom6" parent="." unique_id=377214757 instance=ExtResource("7_5uy20")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(-544, -82)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_1"
+item = ExtResource("5_u78j1")
+respawn_minutes = 1.0
 sprite_lift = 0.0
 dialog_ambil = SubResource("Resource_4c2ko")
 
@@ -265,7 +307,7 @@ rute = NodePath("../../../Node2D")
 speed = 30.0
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_314tu")]
-position = Vector2(-448.99997, -29)
+position = Vector2(-496.78046, -30.944212)
 scale = Vector2(0.1, 0.1)
 
 [node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("12_e0wnb")]
@@ -399,7 +441,6 @@ position = Vector2(-52, -431)
 polygon = PackedVector2Array(-536, -9, 354, 1, 624, 340, 577, 352, 534, 347, 494, 333, 495, 316, 440, 296, 415, 304, 376, 290, 351, 255, 359, 194, 346, 173, 321, 157, 286, 169, 245, 128, 189, 60, -10, 55, -10, 90, 18, 103, 51, 150, 56, 176, 25, 201, -318, 337, -486, 273, -517, 397, -516, 520, -371, 538, -257, 607, -377, 633, -226, 721, -146, 701, -98, 757, 6, 809, 29, 853, 346, 858, 433, 808, 473, 815, 619, 698, 545, 666, 507, 628, 613, 484, 620, 339, 629, 867, -530, 876)
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("6_k0ccv")]
-visible = true
 
 [node name="Node2D" type="Node2D" parent="." unique_id=63929128]
 

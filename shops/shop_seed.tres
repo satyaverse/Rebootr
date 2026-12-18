@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://dbsyt3lwffm45" path="res://items/seed_honeydrop.tres" id="2_hhp8s"]
 [ext_resource type="Script" uid="uid://du5g0e7aeanjp" path="res://script/shop_data.gd" id="2_jymak"]
 [ext_resource type="Resource" uid="uid://d38ruaesebxsx" path="res://items/seed_tomato.tres" id="3_60i1t"]
-[ext_resource type="Resource" uid="uid://rwasp1vi1mso" path="res://items/seed_Noodleaf.tres" id="4_o7jdk"]
+[ext_resource type="Resource" uid="uid://rwasp1vi1mso" path="res://items/seed_Medusa.tres" id="4_o7jdk"]
 [ext_resource type="Resource" uid="uid://b8nvti6og3iyn" path="res://items/seed_turnip.tres" id="5_w27ig"]
 [ext_resource type="Resource" uid="uid://s2yrs3ilvyrv" path="res://items/seed_jellybud.tres" id="7_8iooa"]
 [ext_resource type="Script" uid="uid://rbmw3tabx5gk" path="res://script/shop_unlock.gd" id="7_o7jdk"]

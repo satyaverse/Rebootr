@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bsu5spcdbb1rx"]
+
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_5ensf"]
+[ext_resource type="Texture2D" uid="uid://dgrwbny1yl7n7" path="res://aset/item/salads.png" id="1_ci7vm"]
+
+[resource]
+script = ExtResource("1_5ensf")
+id = &"salad"
+display_name = "Salad"
+icon = ExtResource("1_ci7vm")
+description = "Recover small energy"
+orb_refill = 15.0
+sell_price = 36
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

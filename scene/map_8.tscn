@@ -110,7 +110,7 @@ y_sort_enabled = true
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_kkacl")]
 z_index = 1
 y_sort_enabled = true
-position = Vector2(-126.00118, 125.52088)
+position = Vector2(94.35454, -250.85701)
 scale = Vector2(0.1, 0.1)
 
 [node name="NPC" parent="world" unique_id=243142897 instance=ExtResource("4_phyna")]
@@ -208,6 +208,17 @@ world_size = 40.0
 sprite_lift = 0.0
 dialog_ambil = SubResource("Resource_g255x")
 
+[node name="Mushroom5" parent="." unique_id=1173525650 instance=ExtResource("14_kkacl")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(-376, -216)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_2"
+item = ExtResource("15_jcfi6")
+respawn_minutes = 1.0
+world_size = 30.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_g255x")
+
 [node name="Mushroom4" parent="." unique_id=1403356629 instance=ExtResource("14_kkacl")]
 modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
 position = Vector2(234, -297)
@@ -216,6 +227,27 @@ pickup_id = "Mushroom_4"
 item = ExtResource("15_jcfi6")
 respawn_minutes = 1.0
 world_size = 40.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_g255x")
+
+[node name="Mushroom7" parent="." unique_id=1718714518 instance=ExtResource("14_kkacl")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(246, -299)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_4"
+item = ExtResource("15_jcfi6")
+respawn_minutes = 1.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_g255x")
+
+[node name="Mushroom6" parent="." unique_id=1389435523 instance=ExtResource("14_kkacl")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+position = Vector2(215.00002, -294)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_4"
+item = ExtResource("15_jcfi6")
+respawn_minutes = 1.0
+world_size = 25.0
 sprite_lift = 0.0
 dialog_ambil = SubResource("Resource_g255x")
 
@@ -231,6 +263,5 @@ sprite_lift = 0.0
 dialog_ambil = SubResource("Resource_g255x")
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("14_65xae")]
-visible = true
 
 [editable path="world/NPC"]

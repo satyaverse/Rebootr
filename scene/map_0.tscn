@@ -109,7 +109,7 @@ metadata/_custom_type_script = "uid://cxvwylalaoqo8"
 [sub_resource type="Resource" id="Resource_52e6d"]
 script = ExtResource("12_wnu0g")
 item = ExtResource("13_l2ite")
-amount = 20
+amount = 36
 metadata/_custom_type_script = "uid://cxvwylalaoqo8"
 
 [sub_resource type="Resource" id="Resource_8lm8b"]

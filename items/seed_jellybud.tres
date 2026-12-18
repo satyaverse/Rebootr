@@ -11,6 +11,6 @@ display_name = "jelly seed"
 icon = ExtResource("2_oqwqo")
 max_stack = 99
 item_type = &"seed"
-buy_price = 10
+buy_price = 30
 crop = ExtResource("1_px72o")
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

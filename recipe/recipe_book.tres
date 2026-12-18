@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3 uid="uid://dasktuxy3a1tv"]
+
+[ext_resource type="Resource" uid="uid://ca5xo75e2o5of" path="res://recipe/salad.tres" id="2_5jldl"]
+[ext_resource type="Script" uid="uid://03mgrxwxgq0t" path="res://script/recipe_data.gd" id="2_my77l"]
+[ext_resource type="Script" uid="uid://bebx13wvvrofr" path="res://script/recipe_book.gd" id="2_t7ao4"]
+[ext_resource type="Resource" uid="uid://dmm7hgg7xenxi" path="res://recipe/popcorn.tres" id="3_5jldl"]
+
+[resource]
+script = ExtResource("2_t7ao4")
+resep = Array[ExtResource("2_my77l")]([ExtResource("2_5jldl"), ExtResource("3_5jldl")])
+metadata/_custom_type_script = "uid://bebx13wvvrofr"

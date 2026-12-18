@@ -108,7 +108,7 @@ flip_h = true
 
 [node name="Mushroom" parent="." unique_id=428338828 instance=ExtResource("3_4uhhv")]
 modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
-position = Vector2(-264, 170)
+position = Vector2(-262, 170)
 scale = Vector2(0.6, 0.6)
 pickup_id = "Mushroom_1"
 item = ExtResource("4_bv86p")
@@ -230,7 +230,6 @@ target_name = "Main Hall"
 shape = SubResource("CircleShape2D_2oftn")
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("7_ttrcm")]
-visible = true
 
 [node name="rute1" type="Node2D" parent="." unique_id=1464330710]
 

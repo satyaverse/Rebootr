@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bxairgeb51ir6"]
+
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_ehc3c"]
+[ext_resource type="Texture2D" uid="uid://dnvv0k3dlkfqt" path="res://aset/item/popcorn.png" id="1_sxum0"]
+
+[resource]
+script = ExtResource("1_ehc3c")
+id = &"popcorn"
+display_name = "Popcorn"
+icon = ExtResource("1_sxum0")
+sell_price = 32
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

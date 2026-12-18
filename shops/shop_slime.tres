@@ -11,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://cjj1tfbihow0p" path="res://items/seed_corn.tres" id="6_nhumw"]
 [ext_resource type="Script" uid="uid://b08wbaqnn8dbe" path="res://script/shop_tier.gd" id="6_u8dxo"]
 [ext_resource type="Resource" uid="uid://c2xf30w0w3d2v" path="res://items/honeydrop.tres" id="7_nhumw"]
-[ext_resource type="Resource" uid="uid://rwasp1vi1mso" path="res://items/seed_Noodleaf.tres" id="8_ajv7m"]
+[ext_resource type="Resource" uid="uid://rwasp1vi1mso" path="res://items/seed_Medusa.tres" id="8_ajv7m"]
 [ext_resource type="Script" uid="uid://c7itnx56ixe6y" path="res://script/shop_req.gd" id="9_hcx85"]
 [ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="10_lq2f0"]
 [ext_resource type="Resource" uid="uid://0hbjxb7s4lsc" path="res://items/tomato.tres" id="11_45l3a"]

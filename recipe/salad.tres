@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://ca5xo75e2o5of"]
+
+[ext_resource type="Script" uid="uid://cv1g8610n10yh" path="res://script/recipe_bahan.gd" id="1_ap4nv"]
+[ext_resource type="Script" uid="uid://03mgrxwxgq0t" path="res://script/recipe_data.gd" id="2_kepp8"]
+[ext_resource type="Resource" uid="uid://0hbjxb7s4lsc" path="res://items/tomato.tres" id="2_va7g2"]
+[ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="3_gyr8h"]
+[ext_resource type="Resource" uid="uid://bsu5spcdbb1rx" path="res://items/salad.tres" id="4_y3kpu"]
+
+[sub_resource type="Resource" id="Resource_bxr2c"]
+script = ExtResource("1_ap4nv")
+item = ExtResource("2_va7g2")
+metadata/_custom_type_script = "uid://cv1g8610n10yh"
+
+[sub_resource type="Resource" id="Resource_va7g2"]
+script = ExtResource("1_ap4nv")
+item = ExtResource("3_gyr8h")
+metadata/_custom_type_script = "uid://cv1g8610n10yh"
+
+[resource]
+script = ExtResource("2_kepp8")
+bahan = Array[ExtResource("1_ap4nv")]([SubResource("Resource_bxr2c"), SubResource("Resource_va7g2")])
+hasil = ExtResource("4_y3kpu")
+metadata/_custom_type_script = "uid://03mgrxwxgq0t"
