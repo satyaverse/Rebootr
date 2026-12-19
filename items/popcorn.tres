@@ -8,5 +8,6 @@ script = ExtResource("1_ehc3c")
 id = &"popcorn"
 display_name = "Popcorn"
 icon = ExtResource("1_sxum0")
+can_use = false
 sell_price = 32
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

@@ -10,4 +10,6 @@ display_name = "Broken Drone"
 icon = ExtResource("1_0pjsn")
 description = "it's Broken ! i'll fine someone to fix it !"
 is_quest = true
+can_use = false
+can_drop = false
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

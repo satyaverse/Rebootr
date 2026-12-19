@@ -11,6 +11,7 @@ display_name = "Medusa seed"
 icon = ExtResource("2_yx113")
 max_stack = 99
 item_type = &"seed"
+can_use = false
 buy_price = 20
 crop = ExtResource("1_k3qyv")
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

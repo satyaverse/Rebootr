@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1r3ou0teun5w"]
 
-[ext_resource type="Script" uid="uid://djxs8g8pfbxnp" path="res://script/player0.gd" id="1_pk3qy"]
+[ext_resource type="Script" uid="uid://d03rxot8x45e8" path="res://script/tesplayer.gd" id="1_pk3qy"]
 [ext_resource type="Texture2D" uid="uid://b3byox2enp61s" path="res://aset/bubble/charge.png" id="2_2pa0f"]
 [ext_resource type="Texture2D" uid="uid://8ocsukshgecx" path="res://aset/icon/charge1.png" id="2_m5rd7"]
 [ext_resource type="Shader" uid="uid://dypt8lxc6d583" path="res://shader/player.gdshader" id="2_qi1xa"]
@@ -263,7 +263,6 @@ radius = 85.28775
 
 [node name="player" type="CharacterBody2D" unique_id=178593524 groups=["player"]]
 script = ExtResource("1_pk3qy")
-front_offset = Vector2(52, 60)
 
 [node name="Bubble" type="AnimatedSprite2D" parent="." unique_id=1819346040]
 visible = false

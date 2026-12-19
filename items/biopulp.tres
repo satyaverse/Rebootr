@@ -9,6 +9,7 @@ id = &"biopulp"
 display_name = "Bio pulp"
 icon = ExtResource("1_mk1pl")
 description = "eww !"
+max_stack = 99
 can_use = false
 sell_price = 1
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

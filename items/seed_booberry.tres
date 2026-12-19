@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://566u1g5yhjke" path="res://crops/crop_booberry.tres" id="1_kds8s"]
 [ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_tamjw"]
-[ext_resource type="Texture2D" uid="uid://bfeosr3040dix" path="res://aset/item/seedbag.png" id="2_lf5ax"]
+[ext_resource type="Texture2D" uid="uid://cpcea01xgr1u6" path="res://aset/item/seed_berry.png" id="2_lf5ax"]
 
 [resource]
 script = ExtResource("1_tamjw")
@@ -12,6 +12,7 @@ icon = ExtResource("2_lf5ax")
 description = "Only grow in Greenhouse"
 max_stack = 99
 item_type = &"seed"
+can_use = false
 buy_price = 100
 crop = ExtResource("1_kds8s")
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

@@ -11,5 +11,6 @@ icon = ExtResource("1_sffi1")
 description = "ordinary corn."
 max_stack = 20
 item_type = &"crop"
+can_use = false
 sell_price = 5
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

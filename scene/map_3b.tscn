@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmy2scx6b5erc"]
 
 [ext_resource type="Script" uid="uid://b0tqe2qj74ovl" path="res://script/map_3.gd" id="1_8b7pq"]
-[ext_resource type="Texture2D" uid="uid://d1g4dcp0qy2c7" path="res://aset/map/map3/3b.png" id="2_giqu0"]
+[ext_resource type="Texture2D" uid="uid://mbf07fic8p45" path="res://aset/maps/3/3b.png" id="2_ixylp"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="13_jfk40"]
 [ext_resource type="Script" uid="uid://by5o8xpkq57ow" path="res://script/farm_field.gd" id="15_axdd0"]
 [ext_resource type="PackedScene" uid="uid://djg2o4siryvlk" path="res://scene/farm_plot.tscn" id="16_rkcu8"]
@@ -22,7 +22,7 @@ modulate = Color(0.8862616, 0.88626146, 0.8862615, 1)
 z_index = -2
 position = Vector2(0.99999994, -4.9999995)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_giqu0")
+texture = ExtResource("2_ixylp")
 
 [node name="world" type="Node2D" parent="." unique_id=1056944288]
 y_sort_enabled = true
@@ -54,7 +54,6 @@ position = Vector2(-0.21421814, 1.5155334)
 shape = SubResource("CircleShape2D_aeoad")
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("25_uk08b")]
-visible = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=757208113]
 position = Vector2(-218.30699, 71.271805)

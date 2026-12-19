@@ -10,5 +10,6 @@ display_name = "Honeydrop"
 icon = ExtResource("1_mnqbk")
 max_stack = 10
 item_type = &"crop"
+can_use = false
 sell_price = 20
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

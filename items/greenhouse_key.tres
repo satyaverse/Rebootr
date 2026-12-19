@@ -8,6 +8,7 @@ script = ExtResource("1_qco46")
 id = &"greenhouse_key"
 display_name = "Greenhouse Key"
 icon = ExtResource("1_8hbv8")
+description = "Key to open Greenhouse"
 is_quest = true
 can_use = false
 can_drop = false

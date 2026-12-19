@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://r6c87rfsgqao"]
 
 [ext_resource type="Script" uid="uid://bervrub7qt6kl" path="res://script/map_4.gd" id="1_aeoad"]
-[ext_resource type="Texture2D" uid="uid://vl7uw2nmc03d" path="res://aset/map/map6/6.jpeg" id="2_37bvx"]
+[ext_resource type="Texture2D" uid="uid://cb01t3w5pjp0i" path="res://aset/map/map6/6s.png" id="2_w0cep"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="3_5l638"]
 [ext_resource type="PackedScene" uid="uid://dsnwjmpo0e16m" path="res://scene/charging.tscn" id="4_sg6l5"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="5_kpoan"]
@@ -98,9 +98,8 @@ map_rect = Rect2i(-350, -350, 700, 700)
 map_title = "Crash Site"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=202425296]
-modulate = Color(0.9098039, 1, 0.8235294, 1)
 scale = Vector2(0.7, 0.7)
-texture = ExtResource("2_37bvx")
+texture = ExtResource("2_w0cep")
 offset = Vector2(0.075, 0)
 
 [node name="world" type="Node2D" parent="." unique_id=530514687]

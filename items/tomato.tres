@@ -11,5 +11,6 @@ icon = ExtResource("1_oqbll")
 description = "ordinary tomato"
 max_stack = 30
 item_type = &"crop"
+can_use = false
 sell_price = 3
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

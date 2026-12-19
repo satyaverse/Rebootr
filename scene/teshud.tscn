@@ -8,10 +8,12 @@
 radius = 90.0
 
 [node name="HUD" type="CanvasLayer" unique_id=1345747912]
+visible = false
 script = ExtResource("1_ur68m")
 metadata/_edit_vertical_guides_ = [-230.0]
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=65181477]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -27,6 +29,7 @@ visibility_mode = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="inventory" type="TouchScreenButton" parent="." unique_id=318687618]
+visible = false
 modulate = Color(1, 1, 1, 0.627451)
 position = Vector2(586.00006, 46)
 scale = Vector2(0.5, 0.5)
@@ -36,6 +39,7 @@ action = "toggle_inventory"
 visibility_mode = 1
 
 [node name="interact" type="TouchScreenButton" parent="." unique_id=828968930]
+visible = false
 modulate = Color(1, 1, 1, 0.627451)
 position = Vector2(554, 259)
 texture_normal = ExtResource("2_8b5ll")

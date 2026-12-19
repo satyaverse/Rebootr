@@ -11,5 +11,6 @@ icon = ExtResource("1_b2kxk")
 description = "just small fern, worth nothing"
 max_stack = 5
 item_type = &"consumable"
+can_use = false
 sell_price = 1
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

@@ -21,6 +21,7 @@
 [ext_resource type="Resource" uid="uid://dd46qj5frrv4q" path="res://items/aurum.tres" id="13_l2ite"]
 [ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="19_ebd3u"]
 [ext_resource type="Resource" uid="uid://bd4j73e10hchg" path="res://items/broken_drone.tres" id="19_frsnm"]
+[ext_resource type="Resource" uid="uid://b8nvti6og3iyn" path="res://items/seed_turnip.tres" id="21_gwj3a"]
 
 [sub_resource type="Resource" id="Resource_5pjno"]
 script = ExtResource("8_v6x5v")
@@ -128,6 +129,12 @@ item = ExtResource("19_ebd3u")
 amount = 3
 metadata/_custom_type_script = "uid://cxvwylalaoqo8"
 
+[sub_resource type="Resource" id="Resource_mk1pl"]
+script = ExtResource("12_wnu0g")
+item = ExtResource("21_gwj3a")
+amount = 3
+metadata/_custom_type_script = "uid://cxvwylalaoqo8"
+
 [node name="map0" type="Node2D" unique_id=1902151931]
 script = ExtResource("1_cowo5")
 override_camera_limit = true
@@ -215,6 +222,6 @@ position = Vector2(-47, -9)
 scale = Vector2(0.5, 0.5)
 slot_count = 4
 crate_title = "Box"
-initial_items = Array[ExtResource("12_wnu0g")]([SubResource("Resource_52e6d"), SubResource("Resource_ebd3u")])
+initial_items = Array[ExtResource("12_wnu0g")]([SubResource("Resource_52e6d"), SubResource("Resource_ebd3u"), SubResource("Resource_mk1pl")])
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("1_kxanr")]

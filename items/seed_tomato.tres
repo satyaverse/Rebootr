@@ -2,7 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://t8rjphwhnlpr" path="res://crops/crop_tomato.tres" id="1_m8j8k"]
 [ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_u67uq"]
-[ext_resource type="Texture2D" uid="uid://bfeosr3040dix" path="res://aset/item/seedbag.png" id="2_8macb"]
+[ext_resource type="Texture2D" uid="uid://b5usvs6gst3qp" path="res://aset/item/seed_tomato.png" id="2_8macb"]
 
 [resource]
 script = ExtResource("1_u67uq")
@@ -12,6 +12,7 @@ icon = ExtResource("2_8macb")
 description = "Fast Growing."
 max_stack = 99
 item_type = &"seed"
+can_use = false
 buy_price = 10
 crop = ExtResource("1_m8j8k")
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

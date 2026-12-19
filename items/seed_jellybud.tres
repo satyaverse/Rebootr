@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_fkome"]
 [ext_resource type="Resource" uid="uid://b1dhto4rlkioe" path="res://crops/crop_Jellybud.tres" id="1_px72o"]
-[ext_resource type="Texture2D" uid="uid://bfeosr3040dix" path="res://aset/item/seedbag.png" id="2_oqwqo"]
+[ext_resource type="Texture2D" uid="uid://dcea6uifm17gm" path="res://aset/item/seed_jelly.png" id="2_oqwqo"]
 
 [resource]
 script = ExtResource("1_fkome")
@@ -11,6 +11,7 @@ display_name = "jelly seed"
 icon = ExtResource("2_oqwqo")
 max_stack = 99
 item_type = &"seed"
+can_use = false
 buy_price = 30
 crop = ExtResource("1_px72o")
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

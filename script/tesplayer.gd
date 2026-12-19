@@ -53,7 +53,7 @@ func _ready() -> void:
 		facing = GameState.player_facing
 		anim.flip_h = GameState.player_flip_h
 		anim.play("idle_" + facing if anim.sprite_frames.has_animation("idle_" + facing) else "walk_" + facing)
-
+	
 	# TES SEMENTARA: hapus blok ini setelah selesai tes
 	var turnip := ItemDB.get_item(&"turnip")
 	if turnip != null:

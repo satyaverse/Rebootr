@@ -12,6 +12,7 @@ icon = ExtResource("2_uttox")
 description = "Fast Growing"
 max_stack = 99
 item_type = &"seed"
+can_use = false
 buy_price = 10
 crop = ExtResource("1_pvg0b")
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"
