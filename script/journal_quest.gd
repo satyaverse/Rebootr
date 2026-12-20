@@ -9,12 +9,11 @@ extends Resource
 
 ## Berapa tahap yang sudah tercapai, dihitung dari atas dan berhenti di tahap pertama yang belum.
 func jumlah_tercapai() -> int:
-	var n := 0
-	for t in tahap:
-		if t == null or not t.terpenuhi():
-			break
-		n += 1
-	return n
+	for i in range(tahap.size() - 1, -1, -1):
+		var t := tahap[i]
+		if t != null and t.terpenuhi():
+			return i + 1
+	return 0
 
 
 ## Quest tampil di jurnal kalau tahap pertama sudah tercapai.

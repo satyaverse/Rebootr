@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://3ncndmstbyu0" path="res://script/journal_quest.gd" id="1_uv0te"]
 [ext_resource type="Script" uid="uid://dxa1xhybcudoc" path="res://script/journal_tahap.gd" id="2_m5l73"]
 [ext_resource type="Resource" uid="uid://dp0qj765d23gm" path="res://quest/broken_drone.tres" id="3_m5l73"]
+[ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="4_5ug4d"]
+[ext_resource type="Resource" uid="uid://riseu3wons1y" path="res://items/quest_seed_turnip.tres" id="4_lefk7"]
+[ext_resource type="Resource" uid="uid://bh52v5f78mtj0" path="res://items/quest_turnip.tres" id="5_4incm"]
 
 [sub_resource type="Resource" id="Resource_befwd"]
 script = ExtResource("2_m5l73")
@@ -31,6 +34,13 @@ flag_syarat = "fix_drone"
 status_quest = 0
 metadata/_custom_type_script = "uid://dxa1xhybcudoc"
 
+[sub_resource type="Resource" id="Resource_eic5m"]
+script = ExtResource("2_m5l73")
+teks = "I've met Arz at his workshop. He claims he can fix the drone for 50 Aurum."
+quest_syarat = ExtResource("3_m5l73")
+status_quest = 0
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
 [sub_resource type="Resource" id="Resource_0o82y"]
 script = ExtResource("2_m5l73")
 teks = "It fixed ! now i can start farming."
@@ -40,10 +50,38 @@ metadata/_custom_type_script = "uid://dxa1xhybcudoc"
 [sub_resource type="Resource" id="Resource_2ppu0"]
 script = ExtResource("1_uv0te")
 judul = "Broken Drone"
-tahap = Array[ExtResource("2_m5l73")]([SubResource("Resource_57ea0"), SubResource("Resource_0o82y")])
+tahap = Array[ExtResource("2_m5l73")]([SubResource("Resource_57ea0"), SubResource("Resource_eic5m"), SubResource("Resource_0o82y")])
+metadata/_custom_type_script = "uid://3ncndmstbyu0"
+
+[sub_resource type="Resource" id="Resource_5ug4d"]
+script = ExtResource("2_m5l73")
+teks = "A hungry slime wants some turnips. it gave me seeds to grow them."
+quest_syarat = ExtResource("4_5ug4d")
+status_quest = 0
+item_syarat = ExtResource("4_lefk7")
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_lefk7"]
+script = ExtResource("2_m5l73")
+teks = "Now I just need to give this turnip to the slime."
+quest_syarat = ExtResource("4_5ug4d")
+status_quest = 0
+item_syarat = ExtResource("5_4incm")
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_4incm"]
+script = ExtResource("2_m5l73")
+teks = "The slime is full now. It told me that one of its friends might be interested in trading with me."
+quest_syarat = ExtResource("4_5ug4d")
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_m5l73"]
+script = ExtResource("1_uv0te")
+judul = "A little something to eat"
+tahap = Array[ExtResource("2_m5l73")]([SubResource("Resource_5ug4d"), SubResource("Resource_lefk7"), SubResource("Resource_4incm")])
 metadata/_custom_type_script = "uid://3ncndmstbyu0"
 
 [resource]
 script = ExtResource("1_daau1")
-quests = Array[ExtResource("1_uv0te")]([SubResource("Resource_11ney"), SubResource("Resource_2ppu0")])
+quests = Array[ExtResource("1_uv0te")]([SubResource("Resource_11ney"), SubResource("Resource_2ppu0"), SubResource("Resource_m5l73")])
 metadata/_custom_type_script = "uid://b66r7vwpwmktl"

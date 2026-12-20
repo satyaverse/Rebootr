@@ -205,7 +205,7 @@ func _buat_isi(q: JournalQuest, selesai: bool) -> Control:
 	var teks := q.daftar_teks()
 	for k in teks.size():
 		var l := Label.new()
-		l.text = _isi_nama(teks[k])
+		l.text = "•  " + _isi_nama(teks[k])
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.add_theme_font_size_override("font_size", 10)

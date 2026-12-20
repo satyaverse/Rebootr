@@ -91,7 +91,7 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 [sub_resource type="Resource" id="Resource_van8y"]
 script = ExtResource("1_nypeo")
 nama = "Bobo"
-teks = "here turnip seed, you can plant on the research field"
+teks = "here turnip seeds, you can plant on the research field"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_wgorc"]

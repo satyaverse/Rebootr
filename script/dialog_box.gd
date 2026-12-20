@@ -16,7 +16,8 @@ func _ready() -> void:
 	box.anchor_right = 1.0
 	box.offset_left = 8     # margin kiri
 	box.offset_right = -8   # margin kanan (harus negatif)
-	box.offset_top = 8     # margin atas (positif = turun)
+	box.offset_top = 4    # margin atas (positif = turun)
+	teks.add_theme_constant_override("line_separation", -4)
 
 
 func mulai(data: Array) -> void:
