@@ -8,6 +8,8 @@ extends CharacterBody2D
 @export var quest: QuestData            # diisi = NPC ini jadi NPC quest
 ## Teks saat inventory penuh (quest tidak bisa dimulai / reward tidak muat).
 @export var teks_penuh := "Inventory is full."
+## Flag yang dinyalakan setelah dialog NPC ini selesai diputar. Kosong = tidak ada flag.
+@export var flag_setelah_bicara := ""
 
 @export var frames: SpriteFrames
 @export var animasi_default: StringName = &"idle"
@@ -19,6 +21,7 @@ extends CharacterBody2D
 
 ## Balik gambar NPC secara horizontal (hadap kiri/kanan).
 @export var flip_h := false
+
 
 
 @export_group("Jeda Hitam")
@@ -124,6 +127,8 @@ func mulai_dialog() -> bool:
 		var ada := await _putar_dialog(d)
 		if not ada:
 			return false
+		if flag_setelah_bicara != "":
+			GameState.set_flag(flag_setelah_bicara)
 
 		if shop != null and _toko_terbuka():
 			await _buka_toko()

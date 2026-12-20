@@ -115,11 +115,7 @@ func _ready() -> void:
 	else:
 		push_warning("Item tidak ditemukan di ItemDB")
 	
-	var drone := ItemDB.get_item(&"broken_drone")
-	if drone != null:
-		InventoryUi.inventory.add_item(drone, 1)
-	else:
-		push_warning("Item tidak ditemukan di ItemDB")
+	
 	_apply_spawn_offset.call_deferred()
 
 # Dijalankan di akhir frame, setelah skrip map selesai menaruh player

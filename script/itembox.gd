@@ -6,6 +6,9 @@ extends Area2D
 @export var crate_title := "Crate"
 ## Isi awal crate (misalnya hadiah Aurum). Dipakai hanya kalau crate belum pernah disimpan.
 @export var initial_items: Array[LootEntry] = []
+## Pemicu quest: item tertentu yang diambil dari itembox ini menyalakan flag dan memutar dialog.
+@export var pemicu: Array[ItemPemicu] = []
+
 
 var inventory: Inventory
 var _key := ""
@@ -108,3 +111,35 @@ func _open_ui() -> void:
 func _on_ui_closed() -> void:
 	_open = false
 	_update_bubble()
+	_cek_pemicu()
+
+
+# Dipanggil tiap itembox ditutup. Pemicu yang flag-nya sudah menyala dilewati,
+# jadi setelah semua pemicu jalan, cek ini hanya satu lookup flag per pemicu.
+func _cek_pemicu() -> void:
+	if pemicu.is_empty():
+		return
+	for p in pemicu:
+		if p == null or p.item == null or p.flag == "":
+			continue
+		if GameState.has_flag(p.flag):
+			continue
+		if not InventoryUi.inventory.has_item(p.item.id, 1):
+			continue
+		GameState.set_flag(p.flag)
+		await _putar_dialog_pemicu(p.dialog)
+
+
+func _putar_dialog_pemicu(d: DialogData) -> void:
+	if d == null:
+		return
+	var data := []
+	for b in d.baris:
+		if b == null:
+			continue
+		data.append({"nama": b.nama, "teks": b.teks})
+	if data.is_empty():
+		return
+	await get_tree().process_frame   # beri waktu itembox menutup dulu
+	DialogBox.mulai(data)
+	await DialogBox.selesai

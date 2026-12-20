@@ -27,6 +27,7 @@
 [ext_resource type="Resource" uid="uid://cjj1tfbihow0p" path="res://items/seed_corn.tres" id="19_8176f"]
 [ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="19_d55re"]
 [ext_resource type="Resource" uid="uid://bkfg3uffmb4eh" path="res://items/greenhouse_key.tres" id="25_ftalm"]
+[ext_resource type="Texture2D" uid="uid://dt4of2vpjo8kw" path="res://aset/maps/3/3-layer-1.png" id="27_eic5m"]
 
 [sub_resource type="Resource" id="Resource_mgy4a"]
 script = ExtResource("13_03lre")
@@ -130,6 +131,17 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 [sub_resource type="Resource" id="Resource_2ie34"]
 script = ExtResource("14_e0wnb")
 baris = Array[ExtResource("13_03lre")]([SubResource("Resource_20bvm")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_rj00i"]
+script = ExtResource("13_03lre")
+nama = "Bolo"
+teks = "You can buy seed from merchant"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_53eod"]
+script = ExtResource("14_e0wnb")
+baris = Array[ExtResource("13_03lre")]([SubResource("Resource_rj00i")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u78j1"]
@@ -292,20 +304,6 @@ dialog_ambil = SubResource("Resource_4c2ko")
 [node name="CollisionShape2D" parent="Mushroom2" index="1" unique_id=1452424956]
 position = Vector2(0, 13.333328)
 
-[node name="Mushroom4" parent="." unique_id=1704567354 instance=ExtResource("7_5uy20")]
-modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
-position = Vector2(-561, 31.000002)
-scale = Vector2(0.6, 0.6)
-pickup_id = "Mushroom_1"
-item = ExtResource("5_u78j1")
-respawn_minutes = 1.0
-world_size = 30.0
-sprite_lift = 0.0
-dialog_ambil = SubResource("Resource_4c2ko")
-
-[node name="CollisionShape2D" parent="Mushroom4" index="1" unique_id=1452424956]
-position = Vector2(11.666666, 23.33333)
-
 [node name="Mushroom5" parent="." unique_id=1727828769 instance=ExtResource("7_5uy20")]
 modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
 position = Vector2(-556, -81)
@@ -358,7 +356,7 @@ y_sort_enabled = true
 position = Vector2(-98, -193)
 scale = Vector2(0.1, 0.1)
 script = ExtResource("14_p0k1e")
-dialog_acak = Array[ExtResource("14_e0wnb")]([SubResource("Resource_6ilvc"), SubResource("Resource_2ie34")])
+dialog_acak = Array[ExtResource("14_e0wnb")]([SubResource("Resource_6ilvc"), SubResource("Resource_2ie34"), SubResource("Resource_53eod")])
 flip_h = true
 material_sprite = SubResource("ShaderMaterial_u78j1")
 
@@ -373,7 +371,7 @@ texture = ExtResource("11_3ob2s")
 offset = Vector2(0, -30)
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_314tu")]
-position = Vector2(375.15717, 192.2802)
+position = Vector2(-464.73416, 9.307582)
 scale = Vector2(0.1, 0.1)
 
 [node name="charging" parent="world" unique_id=1149643443 instance=ExtResource("12_e0wnb")]
@@ -385,7 +383,7 @@ skew = 0.10471976
 
 [node name="FarmField" type="Node2D" parent="world" unique_id=1604029846]
 y_sort_enabled = true
-position = Vector2(35, -165)
+position = Vector2(35, -189)
 script = ExtResource("5_npdcl")
 plot_scene = ExtResource("7_uoq4y")
 columns = 15
@@ -393,22 +391,18 @@ rows = 15
 
 [node name="itembox" parent="world" unique_id=1274618115 instance=ExtResource("9_gyrmo")]
 position = Vector2(-26, -261)
-crate_id = null
 slot_count = 15
 crate_title = "Stacked Crate"
 initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_jd6jk"), SubResource("Resource_h5st8")])
 
 [node name="itembox2" parent="world" unique_id=451330952 instance=ExtResource("9_gyrmo")]
 position = Vector2(-370, -123)
-crate_id = null
 slot_count = 10
 crate_title = "Barrel"
 initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_3ob2s"), SubResource("Resource_kwf2p")])
 
 [node name="itembox3" parent="world" unique_id=1100022231 instance=ExtResource("9_gyrmo")]
 position = Vector2(-477, -168)
-crate_id = null
-slot_count = null
 crate_title = "Crates"
 initial_items = Array[ExtResource("10_03lre")]([SubResource("Resource_37bvx"), SubResource("Resource_d55re"), SubResource("Resource_8176f"), SubResource("Resource_vq4d7")])
 
@@ -503,21 +497,17 @@ shape = SubResource("CircleShape2D_aeoad")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Border" unique_id=1419365891]
 position = Vector2(-52, -431)
-polygon = PackedVector2Array(-536, -9, 354, 1, 624, 340, 577, 352, 534, 347, 494, 333, 495, 316, 440, 296, 415, 304, 376, 290, 351, 255, 359, 194, 346, 173, 321, 157, 286, 169, 245, 128, 189, 60, -10, 55, -10, 90, 18, 103, 51, 150, 56, 176, 25, 201, -318, 337, -486, 273, -517, 397, -516, 520, -380, 541, -282, 585, -256, 606, -300, 627, -341.85016, 653.48474, -251, 704, -198, 696, -146, 701, -98, 757, 6, 809, 68, 858, 346, 858, 433, 808, 473, 815, 619, 698, 492, 665, 485.2277, 642.1278, 520, 620, 554.2738, 563.77893, 598, 547, 613, 484, 620, 339, 629, 867, -530, 876)
+polygon = PackedVector2Array(-536, -9, 354, 1, 624, 340, 577, 352, 534, 347, 494, 333, 495, 316, 440, 296, 415, 304, 376, 290, 351, 255, 359, 194, 346, 173, 321, 157, 286, 169, 245, 128, 189, 60, -10, 55, -10, 90, 18, 103, 51, 150, 56, 176, 25, 201, -318, 337, -486, 273, -517, 397, -518, 434, -448, 472, -448, 498, -516, 503, -491.65244, 526.83514, -380, 541, -282, 585, -256, 606, -300, 627, -341.85016, 653.48474, -251, 704, -198, 696, -146, 701, -98, 757, 6, 809, 68, 858, 346, 858, 433, 808, 473, 815, 619, 698, 492, 665, 485.2277, 642.1278, 520, 620, 554.2738, 563.77893, 598, 547, 613, 484, 620, 339, 629, 867, -530, 876)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Border" unique_id=53365098]
 position = Vector2(949.7253, 99.75)
 scale = Vector2(2.6875005, 1.875)
-polygon = PackedVector2Array(-564.73486, -112.93334, -554.3163, -112.93334, -540.17676, -103.86667, -538.68835, -85.73334, -543.1535, -87.86667, -564.73486, -86.8)
-
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Border" unique_id=1188249031]
-position = Vector2(943.00006, 229)
-scale = Vector2(2.6875005, 1.875)
-polygon = PackedVector2Array(-565.2092, -112.00001, -539.9069, -110.40001, -537.6744, -85.86667, -540.27905, -88, -558.5116, -88.53334)
+polygon = PackedVector2Array(-564.73486, -112.93334, -554.3163, -112.93334, -540.17676, -103.86667, -539.0605, -83.600006, -546.13025, -86.26668, -564.73486, -86.8)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1116203220]
 position = Vector2(0.99999994, -4.9999995)
 scale = Vector2(0.8, 0.8)
+texture = ExtResource("27_eic5m")
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("6_k0ccv")]
 
@@ -530,4 +520,3 @@ position = Vector2(282.22638, -158.26555)
 position = Vector2(159.06845, -222.92346)
 
 [editable path="Mushroom2"]
-[editable path="Mushroom4"]

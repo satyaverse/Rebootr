@@ -22,6 +22,7 @@
 [ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="19_ebd3u"]
 [ext_resource type="Resource" uid="uid://bd4j73e10hchg" path="res://items/broken_drone.tres" id="19_frsnm"]
 [ext_resource type="Resource" uid="uid://b8nvti6og3iyn" path="res://items/seed_turnip.tres" id="21_gwj3a"]
+[ext_resource type="Script" uid="uid://batrqy3t6thdw" path="res://script/item_pemicu.gd" id="21_wkfn6"]
 
 [sub_resource type="Resource" id="Resource_5pjno"]
 script = ExtResource("8_v6x5v")
@@ -39,13 +40,19 @@ radius = 17.029387
 [sub_resource type="Resource" id="Resource_usow8"]
 script = ExtResource("8_v6x5v")
 nama = "Cink"
-teks = "press W, A, S, D to move. and E to interact. "
+teks = "Press W, A, S, D to move. and E to interact. "
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_81x4b"]
 script = ExtResource("8_v6x5v")
 nama = "Cink"
-teks = "press Tab to open Inventory"
+teks = "Press Tab to open Inventory"
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_m5l73"]
+script = ExtResource("8_v6x5v")
+nama = "Cink"
+teks = "Press Q to see your story progress."
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_nxo20"]
@@ -56,7 +63,7 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_47xef"]
 script = ExtResource("9_nk0jk")
-baris = Array[ExtResource("8_v6x5v")]([SubResource("Resource_usow8"), SubResource("Resource_81x4b"), SubResource("Resource_nxo20")])
+baris = Array[ExtResource("8_v6x5v")]([SubResource("Resource_usow8"), SubResource("Resource_81x4b"), SubResource("Resource_m5l73"), SubResource("Resource_nxo20")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6sx16"]
@@ -123,6 +130,24 @@ script = ExtResource("12_wnu0g")
 item = ExtResource("19_ebd3u")
 metadata/_custom_type_script = "uid://cxvwylalaoqo8"
 
+[sub_resource type="Resource" id="Resource_57ea0"]
+script = ExtResource("8_v6x5v")
+nama = "{nama}"
+teks = "I've found a broken drone. Maybe I can find someone to fix it."
+metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
+
+[sub_resource type="Resource" id="Resource_wkfn6"]
+script = ExtResource("9_nk0jk")
+baris = Array[ExtResource("8_v6x5v")]([SubResource("Resource_57ea0")])
+metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="Resource" id="Resource_gwj3a"]
+script = ExtResource("21_wkfn6")
+item = ExtResource("19_frsnm")
+flag = "fix_drone"
+dialog = SubResource("Resource_wkfn6")
+metadata/_custom_type_script = "uid://batrqy3t6thdw"
+
 [sub_resource type="Resource" id="Resource_ebd3u"]
 script = ExtResource("12_wnu0g")
 item = ExtResource("19_ebd3u")
@@ -185,6 +210,7 @@ position = Vector2(-188.00002, 52.999996)
 scale = Vector2(0.1, 0.1)
 dialog = ExtResource("8_47xef")
 dialog_setelah_intro = SubResource("Resource_47xef")
+flag_setelah_bicara = "awake_mulai"
 frames = SubResource("SpriteFrames_6sx16")
 material_sprite = SubResource("ShaderMaterial_hxp0g")
 
@@ -216,6 +242,7 @@ scale = Vector2(0.5, 0.5)
 slot_count = 3
 crate_title = "Box"
 initial_items = Array[ExtResource("12_wnu0g")]([SubResource("Resource_52e6d"), SubResource("Resource_8lm8b"), SubResource("Resource_65tn7")])
+pemicu = Array[ExtResource("21_wkfn6")]([SubResource("Resource_gwj3a")])
 
 [node name="itembox3" parent="." unique_id=577465608 instance=ExtResource("11_s3y66")]
 position = Vector2(-47, -9)

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="JournalBook" format=3 uid="uid://cqlowj2x3a08"]
+
+[ext_resource type="Script" uid="uid://b66r7vwpwmktl" path="res://script/journal_book.gd" id="1_daau1"]
+[ext_resource type="Script" uid="uid://3ncndmstbyu0" path="res://script/journal_quest.gd" id="1_uv0te"]
+[ext_resource type="Script" uid="uid://dxa1xhybcudoc" path="res://script/journal_tahap.gd" id="2_m5l73"]
+[ext_resource type="Resource" uid="uid://dp0qj765d23gm" path="res://quest/broken_drone.tres" id="3_m5l73"]
+
+[sub_resource type="Resource" id="Resource_befwd"]
+script = ExtResource("2_m5l73")
+teks = "Hmm... nothing comes to mind. Let's look around. Maybe I'll remember something."
+flag_syarat = "awake_mulai"
+status_quest = 0
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_0xx53"]
+script = ExtResource("2_m5l73")
+teks = "So... they used to call me {nama}. i need to explore more. I wonder what else I can remember."
+flag_syarat = "warehouse_com"
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_11ney"]
+script = ExtResource("1_uv0te")
+judul = "Awake"
+tahap = Array[ExtResource("2_m5l73")]([SubResource("Resource_befwd"), SubResource("Resource_0xx53")])
+metadata/_custom_type_script = "uid://3ncndmstbyu0"
+
+[sub_resource type="Resource" id="Resource_57ea0"]
+script = ExtResource("2_m5l73")
+teks = "I've  found a broken drone, maybe i can find someone to fix it"
+flag_syarat = "fix_drone"
+status_quest = 0
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_0o82y"]
+script = ExtResource("2_m5l73")
+teks = "It fixed ! now i can start farming."
+quest_syarat = ExtResource("3_m5l73")
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_2ppu0"]
+script = ExtResource("1_uv0te")
+judul = "Broken Drone"
+tahap = Array[ExtResource("2_m5l73")]([SubResource("Resource_57ea0"), SubResource("Resource_0o82y")])
+metadata/_custom_type_script = "uid://3ncndmstbyu0"
+
+[resource]
+script = ExtResource("1_daau1")
+quests = Array[ExtResource("1_uv0te")]([SubResource("Resource_11ney"), SubResource("Resource_2ppu0")])
+metadata/_custom_type_script = "uid://b66r7vwpwmktl"

@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 ## Daftar dialog. Tiap interaksi dipilih satu secara acak.
 @export var dialog_acak: Array[DialogData] = []
+## Flag yang dinyalakan setelah dialog NPC ini selesai diputar. Kosong = tidak ada flag.
+@export var flag_setelah_bicara := ""
 
 @export var frames: SpriteFrames
 @export var animasi_default: StringName = &"idle"
@@ -98,7 +100,9 @@ func mulai_dialog() -> bool:
 	if player != null:
 		player.release_bubble(self)
 
-	await _putar_dialog(d)
+	var ada := await _putar_dialog(d)
+	if ada and flag_setelah_bicara != "":
+		GameState.set_flag(flag_setelah_bicara)
 
 	await get_tree().process_frame
 	if player_dekat and player != null:
