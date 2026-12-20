@@ -26,7 +26,6 @@
 [ext_resource type="Resource" uid="uid://csk81q2ad87rp" path="res://items/corn.tres" id="18_c10rq"]
 [ext_resource type="Resource" uid="uid://cjj1tfbihow0p" path="res://items/seed_corn.tres" id="19_8176f"]
 [ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="19_d55re"]
-[ext_resource type="Texture2D" uid="uid://dt4of2vpjo8kw" path="res://aset/maps/3/3-layer-1.png" id="25_eic5m"]
 [ext_resource type="Resource" uid="uid://bkfg3uffmb4eh" path="res://items/greenhouse_key.tres" id="25_ftalm"]
 
 [sub_resource type="Resource" id="Resource_mgy4a"]
@@ -519,7 +518,6 @@ polygon = PackedVector2Array(-565.2092, -112.00001, -539.9069, -110.40001, -537.
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1116203220]
 position = Vector2(0.99999994, -4.9999995)
 scale = Vector2(0.8, 0.8)
-texture = ExtResource("25_eic5m")
 
 [node name="HUD" parent="." unique_id=1345747912 instance=ExtResource("6_k0ccv")]
 
