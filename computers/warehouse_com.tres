@@ -5,9 +5,20 @@
 [ext_resource type="Resource" uid="uid://c5pi8t72ueyma" path="res://computers/log_01.tres" id="2_o4p8y"]
 [ext_resource type="Resource" uid="uid://d23j4sefxc84c" path="res://computers/log_02.tres" id="3_5pjno"]
 
+[sub_resource type="Resource" id="Resource_2188i"]
+script = ExtResource("1_xy4jk")
+id = "log_00"
+judul = "Log 00 : Starting Point"
+pengirim = "doc"
+tanggal = "Dec 2026"
+isi = "We've finally arrived on this island. Now we'll begin our experiments by collecting specimens.
+
+We'll expand our camp, starting with the construction of a warehouse and a laboratory."
+metadata/_custom_type_script = "uid://1q2gfxd83yc8"
+
 [resource]
 script = ExtResource("2_4tw1o")
 judul_komputer = "Warehouse PC"
-logs = Array[ExtResource("1_xy4jk")]([ExtResource("2_o4p8y"), ExtResource("3_5pjno")])
+logs = Array[ExtResource("1_xy4jk")]([SubResource("Resource_2188i"), ExtResource("2_o4p8y"), ExtResource("3_5pjno")])
 flag_id = "warehouse_com"
 metadata/_custom_type_script = "uid://dbtdkkx6bq8ro"

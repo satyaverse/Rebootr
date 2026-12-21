@@ -44,7 +44,7 @@ static func isi(inv: Inventory) -> Dictionary:
 ## True kalau campuran persis sama dengan resep (urutan tidak penting).
 static func cocok(campuran: Dictionary, r: RecipeData) -> bool:
 	print("CEK resep, campuran = ", campuran)
-	if r == null or r.hasil == null or r.bahan.size() < 2:
+	if r == null or r.hasil == null or r.bahan.size() < 1:
 		print("  resep tidak valid (kosong / hasil kosong / bahan < 2)")
 		return false
 	var perlu := {}

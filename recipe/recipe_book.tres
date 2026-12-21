@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://03mgrxwxgq0t" path="res://script/recipe_data.gd" id="2_my77l"]
 [ext_resource type="Script" uid="uid://bebx13wvvrofr" path="res://script/recipe_book.gd" id="2_t7ao4"]
 [ext_resource type="Resource" uid="uid://dmm7hgg7xenxi" path="res://recipe/popcorn.tres" id="3_5jldl"]
+[ext_resource type="Resource" uid="uid://el510anojklh" path="res://recipe/jelly.tres" id="4_2trx6"]
 
 [resource]
 script = ExtResource("2_t7ao4")
-resep = Array[ExtResource("2_my77l")]([ExtResource("2_5jldl"), ExtResource("3_5jldl")])
+resep = Array[ExtResource("2_my77l")]([ExtResource("2_5jldl"), ExtResource("3_5jldl"), ExtResource("4_2trx6")])
 metadata/_custom_type_script = "uid://bebx13wvvrofr"

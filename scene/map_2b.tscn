@@ -107,13 +107,17 @@ texture = ExtResource("2_xgpfj")
 [node name="world" type="Node2D" parent="." unique_id=537839747]
 
 [node name="PickupItem" parent="world" unique_id=428338828 instance=ExtResource("3_k12ji")]
-position = Vector2(62.913666, -111.952484)
+position = Vector2(60.000004, -127.00001)
 pickup_id = "greenhouse_key"
 item = ExtResource("4_ix0uo")
 respawn_minutes = 0.0
 world_size = 100.0
 sprite_lift = 0.0
 dialog_ambil = SubResource("Resource_ix0uo")
+
+[node name="CollisionShape2D" parent="world/PickupItem" index="1" unique_id=1452424956]
+position = Vector2(-3.3333473, 20.000027)
+scale = Vector2(1.2, 1.2)
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("9_j80kk")]
 position = Vector2(213.1137, -56.98379)
@@ -216,7 +220,7 @@ flag_restored = "restored"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=2046702119]
 position = Vector2(7.559601, 17.257446)
-polygon = PackedVector2Array(33.5596, -55.742554, 71, -38, 26.357239, -23.042984, -189.4404, 49.257446, -226.4404, 31.257446)
+polygon = PackedVector2Array(33.5596, -55.742554, 71, -38, -189.4404, 49.257446, -226.4404, 31.257446)
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=11251255]
 position = Vector2(-17.417603, 146.81464)
@@ -235,3 +239,5 @@ quest = ExtResource("15_g11mo")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1137069551]
 position = Vector2(-2.8531494, 2.9517212)
 shape = SubResource("CircleShape2D_2oftn")
+
+[editable path="world/PickupItem"]

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://el510anojklh"]
+
+[ext_resource type="Script" uid="uid://cv1g8610n10yh" path="res://script/recipe_bahan.gd" id="1_ulo2b"]
+[ext_resource type="Resource" uid="uid://djddqydjetdnp" path="res://items/biopulp.tres" id="2_j0mnc"]
+[ext_resource type="Script" uid="uid://03mgrxwxgq0t" path="res://script/recipe_data.gd" id="2_yh6x1"]
+[ext_resource type="Resource" uid="uid://s2yrs3ilvyrv" path="res://items/seed_jellybud.tres" id="3_a4sdv"]
+
+[sub_resource type="Resource" id="Resource_j0mnc"]
+script = ExtResource("1_ulo2b")
+item = ExtResource("2_j0mnc")
+jumlah = 3
+metadata/_custom_type_script = "uid://cv1g8610n10yh"
+
+[resource]
+script = ExtResource("2_yh6x1")
+bahan = Array[ExtResource("1_ulo2b")]([SubResource("Resource_j0mnc")])
+hasil = ExtResource("3_a4sdv")
+metadata/_custom_type_script = "uid://03mgrxwxgq0t"
