@@ -184,7 +184,7 @@ scale = Vector2(0.4, 0.4)
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("3_4ggsg")]
 y_sort_enabled = true
-position = Vector2(-344, 119)
+position = Vector2(460, 100)
 scale = Vector2(0.10000001, 0.10000001)
 
 [node name="slime" type="Sprite2D" parent="world" unique_id=733196657]

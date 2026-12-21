@@ -62,7 +62,7 @@ metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 [sub_resource type="Resource" id="Resource_pp5p7"]
 script = ExtResource("11_g11mo")
 nama = "{nama}"
-teks = "“It needs a passkey. I wonder who might know it?”"
+teks = "It needs a passkey. I wonder who might know it?"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_7unvb"]
@@ -210,10 +210,13 @@ quest_passkey = ExtResource("13_flrwf")
 dialog_rusak = SubResource("Resource_2oftn")
 dialog_passkey = SubResource("Resource_7unvb")
 dialog_ending = SubResource("Resource_xsq07")
+flag_rusak = "rusak"
+flag_passkey = "password"
+flag_restored = "restored"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=2046702119]
 position = Vector2(7.559601, 17.257446)
-polygon = PackedVector2Array(33.5596, -55.742554, 71, -38, -189.4404, 49.257446, -226.4404, 31.257446)
+polygon = PackedVector2Array(33.5596, -55.742554, 71, -38, 26.357239, -23.042984, -189.4404, 49.257446, -226.4404, 31.257446)
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=11251255]
 position = Vector2(-17.417603, 146.81464)

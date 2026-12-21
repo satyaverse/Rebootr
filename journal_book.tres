@@ -7,6 +7,11 @@
 [ext_resource type="Resource" uid="uid://bydp1iabkmyr" path="res://quest/first_plant.tres" id="4_5ug4d"]
 [ext_resource type="Resource" uid="uid://riseu3wons1y" path="res://items/quest_seed_turnip.tres" id="4_lefk7"]
 [ext_resource type="Resource" uid="uid://bh52v5f78mtj0" path="res://items/quest_turnip.tres" id="5_4incm"]
+[ext_resource type="Resource" uid="uid://bkfg3uffmb4eh" path="res://items/greenhouse_key.tres" id="7_0lxdr"]
+[ext_resource type="Resource" uid="uid://byq2swyf8p2f8" path="res://quest/berry.tres" id="8_0fjmr"]
+[ext_resource type="Resource" uid="uid://dyll6lin7qudw" path="res://quest/Turnip_power.tres" id="9_h0gml"]
+[ext_resource type="Resource" uid="uid://bjbgooqo7nwji" path="res://items/turnip.tres" id="10_k10c5"]
+[ext_resource type="Resource" uid="uid://bthobumhawtj0" path="res://quest/back_online_1.tres" id="11_k10c5"]
 
 [sub_resource type="Resource" id="Resource_befwd"]
 script = ExtResource("2_m5l73")
@@ -81,7 +86,107 @@ judul = "A little something to eat"
 tahap = Array[ExtResource("2_m5l73")]([SubResource("Resource_5ug4d"), SubResource("Resource_lefk7"), SubResource("Resource_4incm")])
 metadata/_custom_type_script = "uid://3ncndmstbyu0"
 
+[sub_resource type="Resource" id="Resource_d72w6"]
+script = ExtResource("2_m5l73")
+teks = "The greenhouse locked. i need to find a way inside."
+flag_syarat = "try_opengh"
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_wkfn6"]
+script = ExtResource("2_m5l73")
+teks = "I've found the key! Now I can finally enter the greenhouse."
+item_syarat = ExtResource("7_0lxdr")
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_17n5l"]
+script = ExtResource("1_uv0te")
+judul = "Unlocking Nature"
+tahap = Array[ExtResource("2_m5l73")]([SubResource("Resource_d72w6"), SubResource("Resource_wkfn6")])
+metadata/_custom_type_script = "uid://3ncndmstbyu0"
+
+[sub_resource type="Resource" id="Resource_exlpt"]
+script = ExtResource("2_m5l73")
+teks = "What's that thing wrapped in white? Why is it jumping around?"
+quest_syarat = ExtResource("8_0fjmr")
+status_quest = 0
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_h0gml"]
+script = ExtResource("2_m5l73")
+teks = "Poor Poci. He must be really hungry. He told me the password is 1234."
+quest_syarat = ExtResource("8_0fjmr")
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_k10c5"]
+script = ExtResource("1_uv0te")
+judul = "An Unusual Encounter"
+tahap = Array[ExtResource("2_m5l73")]([SubResource("Resource_exlpt"), SubResource("Resource_h0gml")])
+metadata/_custom_type_script = "uid://3ncndmstbyu0"
+
+[sub_resource type="Resource" id="Resource_khhck"]
+script = ExtResource("2_m5l73")
+teks = "The Alien Merchant told me he needs 20 turnips to fuel his ship."
+quest_syarat = ExtResource("9_h0gml")
+status_quest = 0
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_a8f6u"]
+script = ExtResource("2_m5l73")
+teks = "Now i have 20 Turnip, i should give it to Kipli"
+item_syarat = ExtResource("10_k10c5")
+jumlah_item = 20
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_b0mdr"]
+script = ExtResource("2_m5l73")
+teks = "After I helped him, Kipli wanted to trade with me. He sells unusual items."
+quest_syarat = ExtResource("9_h0gml")
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_0fjmr"]
+script = ExtResource("1_uv0te")
+judul = "Turnip Power"
+tahap = Array[ExtResource("2_m5l73")]([SubResource("Resource_khhck"), SubResource("Resource_a8f6u"), SubResource("Resource_b0mdr")])
+metadata/_custom_type_script = "uid://3ncndmstbyu0"
+
+[sub_resource type="Resource" id="Resource_7p07x"]
+script = ExtResource("2_m5l73")
+teks = "The elevator is busted. Broto can fix it if I bring him a Power Core."
+quest_syarat = ExtResource("11_k10c5")
+status_quest = 0
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_a0w5c"]
+script = ExtResource("2_m5l73")
+teks = "Now i can go to Data Center."
+quest_syarat = ExtResource("11_k10c5")
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_idwq7"]
+script = ExtResource("2_m5l73")
+teks = "The server is down. I think I can fix it by replacing some of its parts."
+flag_syarat = "rusak"
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_atdej"]
+script = ExtResource("2_m5l73")
+teks = "i wonder who knows the server password"
+flag_syarat = "password"
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_f2qdr"]
+script = ExtResource("2_m5l73")
+teks = "The server is back online! If I sync with it, I might remember everything."
+flag_syarat = "restored"
+metadata/_custom_type_script = "uid://dxa1xhybcudoc"
+
+[sub_resource type="Resource" id="Resource_ljx2r"]
+script = ExtResource("1_uv0te")
+judul = "Back Online"
+tahap = Array[ExtResource("2_m5l73")]([SubResource("Resource_7p07x"), SubResource("Resource_a0w5c"), SubResource("Resource_idwq7"), SubResource("Resource_atdej"), SubResource("Resource_f2qdr")])
+metadata/_custom_type_script = "uid://3ncndmstbyu0"
+
 [resource]
 script = ExtResource("1_daau1")
-quests = Array[ExtResource("1_uv0te")]([SubResource("Resource_11ney"), SubResource("Resource_2ppu0"), SubResource("Resource_m5l73")])
+quests = Array[ExtResource("1_uv0te")]([SubResource("Resource_11ney"), SubResource("Resource_2ppu0"), SubResource("Resource_m5l73"), SubResource("Resource_17n5l"), SubResource("Resource_k10c5"), SubResource("Resource_0fjmr"), SubResource("Resource_ljx2r")])
 metadata/_custom_type_script = "uid://b66r7vwpwmktl"

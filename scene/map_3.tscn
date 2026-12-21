@@ -475,6 +475,7 @@ target_scene = "uid://cmy2scx6b5erc"
 target_spawn = "From_Map_3"
 target_name = "GreenHouse"
 dialog_terkunci = SubResource("Resource_d7j1y")
+flag_diakses = "try_opengh"
 item_kunci = ExtResource("25_ftalm")
 dialog_buka = SubResource("Resource_3jo5q")
 

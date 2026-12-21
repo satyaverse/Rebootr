@@ -9,6 +9,8 @@ extends Area2D
 @export var quest_syarat: QuestData
 ## Dialog yang diputar saat portal terkunci. Kosong = diam saja.
 @export var dialog_terkunci: DialogData
+## Flag yang dinyalakan saat player pertama kali mencoba pintu ini dalam keadaan terkunci. Kosong = tidak ada flag.
+@export var flag_diakses := ""
 
 @export_group("Kunci Item")
 ## Item yang membuka portal ini (sekali pakai). Kosong = portal tidak pakai kunci.
@@ -70,6 +72,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not _terbuka():
 		get_viewport().set_input_as_handled()
+		if flag_diakses != "" and not GameState.has_flag(flag_diakses):
+			GameState.set_flag(flag_diakses)
 		if _punya_kunci():
 			_buka_dengan_kunci()
 		else:
