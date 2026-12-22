@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://cb7mryuxiu478"]
+
+[ext_resource type="Script" uid="uid://cv1g8610n10yh" path="res://script/recipe_bahan.gd" id="1_2oj4f"]
+[ext_resource type="Script" uid="uid://03mgrxwxgq0t" path="res://script/recipe_data.gd" id="2_j6wh1"]
+
+[resource]
+script = ExtResource("2_j6wh1")
+metadata/_custom_type_script = "uid://03mgrxwxgq0t"

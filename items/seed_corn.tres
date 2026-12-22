@@ -2,14 +2,14 @@
 
 [ext_resource type="Resource" uid="uid://cx8u45fqpq3yu" path="res://crops/crop_corn.tres" id="1_pvg0b"]
 [ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_r4vpl"]
-[ext_resource type="Texture2D" uid="uid://bfeosr3040dix" path="res://aset/item/seedbag.png" id="2_uttox"]
+[ext_resource type="Texture2D" uid="uid://c24q6qlsshtnl" path="res://aset/item/seed_corn.png" id="2_uttox"]
 
 [resource]
 script = ExtResource("1_r4vpl")
 id = &"seed_corn"
 display_name = "Corn Seed"
 icon = ExtResource("2_uttox")
-description = "Fast Growing"
+description = "Modified seed. Fast Growing"
 max_stack = 99
 item_type = &"seed"
 can_use = false

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c4he7l50dbx58"]
+
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_1ogi7"]
+[ext_resource type="Texture2D" uid="uid://cw357u3xlkooq" path="res://aset/crops/turnip/flame-turnip.png" id="1_bubr6"]
+
+[resource]
+script = ExtResource("1_1ogi7")
+id = &"flame_turnip"
+display_name = "Flame Turnip"
+icon = ExtResource("1_bubr6")
+description = "Recover large amount of energy"
+orb_refill = 70.0
+sell_price = 100
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

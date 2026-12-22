@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://knnx487xgyqt"]
+
+[ext_resource type="Script" uid="uid://b8ckm0jrb2bvr" path="res://script/item_data.gd" id="1_fq2rj"]
+[ext_resource type="Texture2D" uid="uid://dueo6q2by5pip" path="res://aset/item/spageti.png" id="1_w6cb5"]
+
+[resource]
+script = ExtResource("1_fq2rj")
+id = &"spageti"
+display_name = "Spaghetti"
+icon = ExtResource("1_w6cb5")
+description = "Recovers a moderate amount of energy."
+orb_refill = 40.0
+sell_price = 50
+metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"

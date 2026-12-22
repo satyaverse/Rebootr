@@ -214,11 +214,14 @@ metadata/_custom_type_script = "uid://cxvwylalaoqo8"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gyrmo"]
 size = Vector2(152.25, 20.999939)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_aeoad"]
-radius = 35.03307
+[sub_resource type="CircleShape2D" id="CircleShape2D_eic5m"]
+radius = 37.64448
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2oftn"]
 size = Vector2(283, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2uq0b"]
+radius = 44.450256
 
 [sub_resource type="Resource" id="Resource_xqydw"]
 script = ExtResource("13_03lre")
@@ -245,6 +248,9 @@ metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 script = ExtResource("14_e0wnb")
 baris = Array[ExtResource("13_03lre")]([SubResource("Resource_vmgbj"), SubResource("Resource_hnf07")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aeoad"]
+radius = 35.03307
 
 [node name="map_3" type="Node2D" unique_id=530974543]
 script = ExtResource("1_6lgsu")
@@ -443,8 +449,8 @@ target_spawn = "From_Map_3"
 target_name = "Workshop"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portal2" unique_id=1345645981]
-position = Vector2(0.51000977, 1.3867188)
-shape = SubResource("CircleShape2D_aeoad")
+position = Vector2(0.14614868, -14.405701)
+shape = SubResource("CircleShape2D_eic5m")
 
 [node name="Portal6" type="Area2D" parent="." unique_id=616877379]
 position = Vector2(109, 402)
@@ -465,8 +471,8 @@ target_spawn = "From_Map_3"
 target_name = "Warehouse"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portal3" unique_id=873991049]
-position = Vector2(0.51000977, 1.3867188)
-shape = SubResource("CircleShape2D_aeoad")
+position = Vector2(-0.0982666, -4.8936462)
+shape = SubResource("CircleShape2D_2uq0b")
 
 [node name="Portal5" type="Area2D" parent="." unique_id=319086460]
 position = Vector2(406, -124)

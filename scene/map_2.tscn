@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cdwill7kcbqxm" path="res://script/map_2.gd" id="1_3gmdo"]
 [ext_resource type="PackedScene" uid="uid://b1r3ou0teun5w" path="res://scene/tesplayer.tscn" id="2_2vu4k"]
-[ext_resource type="Texture2D" uid="uid://ds7gxtifuco0r" path="res://aset/map/map2/background.png" id="2_x6071"]
+[ext_resource type="Texture2D" uid="uid://c176tx1ta0re0" path="res://aset/maps/2/2.png" id="2_bv86p"]
 [ext_resource type="PackedScene" uid="uid://bh2q8ixmwj1xd" path="res://scene/pickup_item.tscn" id="3_4uhhv"]
 [ext_resource type="Script" uid="uid://d3pfikmcoxfj3" path="res://script/portal.gd" id="4_67ifn"]
 [ext_resource type="Resource" uid="uid://71m8pbrb5vl1" path="res://items/mushroom1.tres" id="4_bv86p"]
@@ -13,6 +13,12 @@
 [ext_resource type="Script" uid="uid://sv606lj0a6w" path="res://script/npc_walker.gd" id="6_tv6bo"]
 [ext_resource type="Texture2D" uid="uid://b5vmmckvvxn26" path="res://aset/objek/shadow.png" id="7_gpxrc"]
 [ext_resource type="PackedScene" uid="uid://bswht2qg1o063" path="res://scene/teshud.tscn" id="7_ttrcm"]
+[ext_resource type="Texture2D" uid="uid://c5tueydert36d" path="res://aset/maps/2/2/layer.png" id="12_glwif"]
+[ext_resource type="Texture2D" uid="uid://csavs4peoqm1a" path="res://aset/maps/2/2/1.png" id="12_kg6u7"]
+[ext_resource type="Texture2D" uid="uid://cklbdxtge37yc" path="res://aset/maps/2/2/2.png" id="13_kg6u7"]
+[ext_resource type="Texture2D" uid="uid://bievqs6aiy1ia" path="res://aset/maps/2/2/3.png" id="14_c3xav"]
+[ext_resource type="Texture2D" uid="uid://b3qgrmhghnkcf" path="res://aset/maps/2/2/4.png" id="15_xp0yw"]
+[ext_resource type="Texture2D" uid="uid://bjkm1wrr3at56" path="res://aset/maps/2/2/5.png" id="16_vwl8v"]
 
 [sub_resource type="Resource" id="Resource_mgy4a"]
 script = ExtResource("5_glwif")
@@ -103,8 +109,7 @@ map_title = "Lab Entrance"
 [node name="background" type="Sprite2D" parent="." unique_id=319621978]
 modulate = Color(1, 1, 0.9019608, 1)
 scale = Vector2(0.67, 0.67)
-texture = ExtResource("2_x6071")
-flip_h = true
+texture = ExtResource("2_bv86p")
 
 [node name="Mushroom" parent="." unique_id=428338828 instance=ExtResource("3_4uhhv")]
 modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
@@ -122,17 +127,37 @@ position = Vector2(-288.2397, 118.471115)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Border" unique_id=1135508133]
 position = Vector2(-96.760315, 27.528885)
-polygon = PackedVector2Array(-30, 271, 802, 267, 785, -251, 781, 72, 748, 73, 735.5668, 113.70056, 601, 176, 588, 261, 162, 258, -27, 144, -35, -26)
+polygon = PackedVector2Array(-30, 271, 802, 267, 785, -251, 781, 72, 748, 73, 735.5668, 113.70056, 546, 190, 579, 262, 162, 258, -27, 144, -35, -26)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Border" unique_id=875584216]
 polygon = PackedVector2Array(333.2397, -87.471115, 499.2397, -186.47112, 708.2397, -177.47112, 641.2397, -138.47112, 582.2397, -157.47112, 533.2397, -129.47112, 503.2397, -144.47112, 480.2397, -136.47112, 454.2397, -143.47112, 373.2397, -99.471115, 338.2397, -69.471115, 339.2397, -15.471115, 230.23969, 42.528885, 204.23969, 38.528885, 110.239685, 91.528885, -134.76031, 19.528885, 221.23969, -38.471115)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Border" unique_id=131017993]
+position = Vector2(-46.760315, 99.528885)
+polygon = PackedVector2Array(6, -17, 29, -4, -7, 13, -44, 2, -23, -12)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Border" unique_id=1280773838]
+position = Vector2(352.2397, 74.528885)
+polygon = PackedVector2Array(4, -14, 28, -8, 6, 7, -34, 8, -21, -6)
+
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Border" unique_id=984880585]
+position = Vector2(648.2397, -84.471115)
+polygon = PackedVector2Array(34, -7, 6, 8, -13, 3, 11, -5)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Border" unique_id=2047780970]
+position = Vector2(73.78201, 104.398605)
+polygon = PackedVector2Array(3.457672, -3.8697205, 22.457672, -1.8697205, 11.457672, 7.1302795, -4.542328, 6.1302795)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Border" unique_id=1905957174]
+position = Vector2(439.15057, 254.64864)
+polygon = PackedVector2Array(-6.9108887, -2.119751, 31.089111, -2.119751, 18.089111, 3.880249, -18.910889, 3.880249)
 
 [node name="world" type="Node2D" parent="." unique_id=1219928262]
 y_sort_enabled = true
 
 [node name="player" parent="world" unique_id=178593524 instance=ExtResource("2_2vu4k")]
 z_index = 1
-position = Vector2(224.99998, 41.000015)
+position = Vector2(73.3083, 339.75143)
 scale = Vector2(0.1, 0.1)
 
 [node name="Sprite2D" type="Sprite2D" parent="world" unique_id=384104674]
@@ -187,6 +212,46 @@ z_as_relative = false
 scale = Vector2(1, 1.5)
 texture = ExtResource("7_gpxrc")
 offset = Vector2(0, -20)
+
+[node name="Node2D" type="Node2D" parent="world" unique_id=1874863062]
+z_index = 1
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="world/Node2D" unique_id=931298618]
+position = Vector2(154, 369)
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("12_kg6u7")
+offset = Vector2(1.4925385, -28.358276)
+
+[node name="Sprite2D2" type="Sprite2D" parent="world/Node2D" unique_id=1349352780]
+position = Vector2(-207.05565, 220.36884)
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("13_kg6u7")
+offset = Vector2(1.4925385, -28.358276)
+
+[node name="Sprite2D3" type="Sprite2D" parent="world/Node2D" unique_id=635568471]
+position = Vector2(-344.9036, 221.34235)
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("14_c3xav")
+offset = Vector2(1.4925385, -28.358276)
+
+[node name="Sprite2D4" type="Sprite2D" parent="world/Node2D" unique_id=990813571]
+position = Vector2(55.999996, 199)
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("15_xp0yw")
+offset = Vector2(1.4925385, -28.358276)
+
+[node name="Sprite2D5" type="Sprite2D" parent="world/Node2D" unique_id=1964755355]
+position = Vector2(369.00003, 38)
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("16_vwl8v")
+offset = Vector2(1.1154633, -13.679329)
+
+[node name="layer" type="Sprite2D" parent="." unique_id=634747733]
+modulate = Color(1, 1, 0.9019608, 1)
+z_index = 1
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("12_glwif")
 
 [node name="From_Map_3" type="Marker2D" parent="." unique_id=915159251]
 position = Vector2(-17.522125, 366.41412)

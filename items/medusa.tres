@@ -6,10 +6,11 @@
 [resource]
 script = ExtResource("2_gpaj1")
 id = &"medusa"
-display_name = "medusa"
+display_name = "Medusa"
 icon = ExtResource("1_028pk")
+description = "Recovers a small amount of energy."
 max_stack = 30
 item_type = &"crop"
-can_use = false
-sell_price = 30
+orb_refill = 20.0
+sell_price = 35
 metadata/_custom_type_script = "uid://b8ckm0jrb2bvr"
