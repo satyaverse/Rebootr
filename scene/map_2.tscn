@@ -31,6 +31,12 @@ script = ExtResource("6_kg6u7")
 baris = Array[ExtResource("5_glwif")]([SubResource("Resource_mgy4a")])
 metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_c3xav"]
+radius = 54.47835
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xp0yw"]
+radius = 44.481003
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2oftn"]
 shader = ExtResource("4_wo7gy")
 shader_parameter/foot_y = 16.0
@@ -121,6 +127,38 @@ respawn_minutes = 1.0
 world_size = 40.0
 sprite_lift = 0.0
 dialog_ambil = SubResource("Resource_6a2h1")
+
+[node name="Mushroom2" parent="." unique_id=574599081 instance=ExtResource("3_4uhhv")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+z_index = 2
+position = Vector2(195.32014, 332.31628)
+scale = Vector2(0.4, 0.4)
+pickup_id = "Mushroom_1"
+item = ExtResource("4_bv86p")
+respawn_minutes = 1.0
+world_size = 40.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_6a2h1")
+
+[node name="CollisionShape2D" parent="Mushroom2" index="1" unique_id=1452424956]
+position = Vector2(-31.666656, 34.99994)
+shape = SubResource("CircleShape2D_c3xav")
+
+[node name="Mushroom3" parent="." unique_id=1594311915 instance=ExtResource("3_4uhhv")]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
+z_index = 2
+position = Vector2(203.32013, 332.31628)
+scale = Vector2(0.6, 0.6)
+pickup_id = "Mushroom_1"
+item = ExtResource("4_bv86p")
+respawn_minutes = 1.0
+world_size = 40.0
+sprite_lift = 0.0
+dialog_ambil = SubResource("Resource_6a2h1")
+
+[node name="CollisionShape2D" parent="Mushroom3" index="1" unique_id=1452424956]
+position = Vector2(-24.99997, 26.666626)
+shape = SubResource("CircleShape2D_xp0yw")
 
 [node name="Border" type="StaticBody2D" parent="." unique_id=369124784]
 position = Vector2(-288.2397, 118.471115)
@@ -236,10 +274,10 @@ texture = ExtResource("14_c3xav")
 offset = Vector2(1.4925385, -28.358276)
 
 [node name="Sprite2D4" type="Sprite2D" parent="world/Node2D" unique_id=990813571]
-position = Vector2(55.999996, 199)
+position = Vector2(68, 193.99998)
 scale = Vector2(0.67, 0.67)
 texture = ExtResource("15_xp0yw")
-offset = Vector2(1.4925385, -28.358276)
+offset = Vector2(-16.417915, -20.895569)
 
 [node name="Sprite2D5" type="Sprite2D" parent="world/Node2D" unique_id=1964755355]
 position = Vector2(369.00003, 38)
@@ -311,3 +349,6 @@ position = Vector2(209, 125)
 
 [node name="Marker2D2" type="Marker2D" parent="rute2" unique_id=507403429]
 position = Vector2(121, 170)
+
+[editable path="Mushroom2"]
+[editable path="Mushroom3"]

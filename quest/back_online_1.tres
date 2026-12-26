@@ -19,7 +19,7 @@ metadata/_custom_type_script = "uid://cnbuo4c0yv8u7"
 [sub_resource type="Resource" id="Resource_pwlkb"]
 script = ExtResource("1_qu3bi")
 nama = "{nama}"
-teks = "“Here's a Power Core. Now fix it!”"
+teks = "Here's a Power Core. Now fix it!"
 metadata/_custom_type_script = "uid://by1sx1d7ovqp6"
 
 [sub_resource type="Resource" id="Resource_i5cxk"]
